@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Landlight</title>
-<meta name="claude:search" content="Landlight is a renewable energy site-finding tool: an interactive US county map that ranks places where solar, wind or battery projects may make sense, using public power plant, project and resource data. People pick a technology, adjust what matters to them, click a county to see why it ranks where it does, revisit cancelled projects, follow recent changes, test project economics and ask an AI assistant. It opens on an illustrated landing page of solar panels, wind turbines and power lines at golden hour, with a dark green sidebar, serif headlines and a green county map.">
+<meta name="claude:search" content="Landlight is a renewable energy site-finding tool: an interactive US county map that ranks places where solar, wind, battery, geothermal, bioenergy or hydro projects may make sense, using public power plant, project and resource data. People pick a technology, adjust what matters to them, click a county to see why it ranks where it does, revisit cancelled projects, follow recent changes, test project economics and ask an AI assistant. It opens on an illustrated landing page of solar panels, wind turbines and power lines at golden hour, with a dark green sidebar, serif headlines and a green county map.">
 <meta name="description" content="Landlight ranks every US county for solar, wind and battery projects using public data, and shows what changed: retiring plants, cancelled projects and new proposals.">
 <meta property="og:title" content="Landlight: find the land the grid is ready for">
 <meta property="og:description" content="Renewable energy site intelligence for every US county, built on public data.">
@@ -206,13 +206,13 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <div class="copy">
 <span class="pill"><i></i>Renewable site intelligence for the United States</span>
 <h1>Find the land <em>the grid is ready for.</em></h1>
-<p>Landlight ranks every US county for solar, wind and batteries, then shows you what changed: fossil plants retiring, projects that failed where conditions have shifted, and fresh activity in the pipeline.</p>
+<p>Landlight ranks every US county for solar, wind, batteries, geothermal, bioenergy and hydropower, then shows you what changed: fossil plants retiring, projects that failed where conditions have shifted, and fresh activity in the pipeline.</p>
 <div class="ctas"><a class="a1" href="#map">Open the map</a><a class="a2" href="#revisit">See cancelled projects</a></div>
 </div>
 </div>
 <div class="stats" id="hstats">
 <div class="stat"><div class="n">3,143</div><div class="l">US counties scored</div></div>
-<div class="stat"><div class="n" id="hs1">…</div><div class="l">cancelled solar, wind & battery projects</div></div>
+<div class="stat"><div class="n" id="hs1">…</div><div class="l">cancelled clean energy projects</div></div>
 <div class="stat"><div class="n" id="hs2">…</div><div class="l">fossil plants retiring or recently retired</div></div>
 <div class="stat"><div class="n" id="hs3">…</div><div class="l">pipeline changes in the last 12 months</div></div>
 </div>
@@ -228,7 +228,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <div class="ld">
 <h2>Everything in <em>one place</em></h2>
 <div class="feats" style="margin-top:18px">
-<a class="feat" href="#map"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 28l7-14 6 9 4-5 4 10z" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Opportunity map</h3><p>Rank counties for solar, wind or batteries and toggle plants, retirements and projects.</p></a>
+<a class="feat" href="#map"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 28l7-14 6 9 4-5 4 10z" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Opportunity map</h3><p>Rank counties for six clean technologies and toggle plants, retirements and projects.</p></a>
 <a class="feat" href="#revisit"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M13 21a8 8 0 1 0 3-6.2M13 11v5h5" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Second-look projects</h3><p>Projects that dropped off the federal list, and what has changed near them since.</p></a>
 <a class="feat" href="#changes"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M10 25h6l3-9 4 15 3-6h6" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Change alerts</h3><p>A monthly feed and a watchlist of counties you care about.</p></a>
 <a class="feat" href="#economics"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 30V20M19 30V14M26 30V22M33 30V11" stroke="var(--moss)" stroke-width="3" stroke-linecap="round"/></svg><h3>Project economics</h3><p>NPV, IRR and cost per MWh with NREL defaults, and a cheap-land vs good-grid comparison.</p></a>
@@ -249,15 +249,16 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <section class="view" id="v-map">
 <div class="vh">
 <h1>Where could new clean power <em>make sense?</em></h1>
-<p class="lead">Pick a technology, tell Landlight what matters to you, and every US county is ranked.</p><div class="explain"><b>What am I looking at?</b> Darker green counties rank higher for the technology you picked. Dots show existing large power plants and fossil plants that are retiring. <b>Click any county</b> to see why it ranks there, what could go wrong, and what to check next.</div>
+<p class="lead">Pick a technology, tell Landlight what matters to you, and every US county is ranked.</p><div class="explain"><b>What am I looking at?</b> Darker green counties rank higher for the technology you picked. Solar and wind use measured resource data; geothermal, bioenergy and hydro use proxies based on existing plants (see How it works). Dots show existing large power plants and fossil plants that are retiring. <b>Click any county</b> to see why it ranks there, what could go wrong, and what to check next.</div>
 </div>
 <div class="seg" id="techSeg" role="group" aria-label="Technology">
-<button data-t="solar" aria-pressed="true">Solar farms</button><button data-t="wind" aria-pressed="false">Wind farms</button><button data-t="storage" aria-pressed="false">Battery storage</button>
+<button data-t="solar" aria-pressed="true">Solar farms</button><button data-t="wind" aria-pressed="false">Wind farms</button><button data-t="storage" aria-pressed="false">Battery storage</button><button data-t="geothermal" aria-pressed="false">Geothermal</button><button data-t="bio" aria-pressed="false">Bioenergy</button><button data-t="hydro" aria-pressed="false">Hydropower</button>
 </div>
 <div class="layers" id="layers">
 <label><input type="checkbox" data-l="plants" checked><span class="dot" style="background:var(--ink)"></span>Existing large power plants</label>
 <label><input type="checkbox" data-l="retire" checked><span class="dot" style="background:var(--copper)"></span>Fossil plants retiring or retired</label>
 <label><input type="checkbox" data-l="wd"><span class="dot" style="background:var(--mag)"></span>Cancelled projects</label>
+<label><input type="checkbox" data-l="cleanx"><span class="dot" style="background:#d0532b"></span>Geothermal <span class="dot" style="background:#7a5bd1"></span>bioenergy <span class="dot" style="background:#1f6fb8"></span>hydro plants</label>
 <label><input type="checkbox" data-l="pipe"><span class="dot" style="background:var(--teal)"></span>Projects being built or planned</label>
 </div>
 <div class="mapwrap">
@@ -271,7 +272,8 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <p class="small">Scores compare counties with each other. They are a starting point for research, not a judgement that any piece of land can be developed. Data: EIA-860/860M via PUDL, Vibrant Clean Energy county resource profiles, US Census.</p>
 </div>
 <div class="side">
-<div class="card" id="detail"><h3>Click a county</h3><p class="small">You'll see its score, the reasons behind it, open risks and suggested next steps.</p><h3 style="margin-top:14px">Top counties right now</h3><ol class="rank" id="toplist"></ol></div>
+<div class="card" id="detail"><h3>Click a county</h3><p class="small">You'll see its score, the reasons behind it, open risks and suggested next steps.</p></div>
+<div class="card"><h3>Top counties right now</h3><ol class="rank" id="toplist"></ol></div>
 <div class="card">
 <h3>What matters to you?</h3>
 <p class="small">Slide to change how much each factor counts. The map updates instantly.</p>
@@ -288,7 +290,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <div class="note">A project leaving the list does not mean its land is free, its rights have expired, or its grid problems are solved. Reasons for cancellation are not in this data. Treat each row as a lead for research.</div>
 <div class="kpis" id="wdK"></div>
 <div class="filters">
-<label>Technology<select id="wdTech"><option value="ren">Solar, wind & batteries</option><option value="solar">Solar</option><option value="wind">Wind</option><option value="storage">Batteries</option><option value="all">All technologies</option></select></label>
+<label>Technology<select id="wdTech"><option value="ren">All clean energy</option><option value="solar">Solar</option><option value="wind">Wind</option><option value="storage">Batteries</option><option value="geothermal">Geothermal</option><option value="bio">Bioenergy</option><option value="hydro">Hydropower</option><option value="all">All technologies</option></select></label>
 <label>State<select id="wdState"><option value="">All states</option></select></label>
 <label>Sort by<select id="wdSort"><option value="sig">Strongest change signal</option><option value="mw">Size</option><option value="last">Most recently dropped</option></select></label>
 <label style="flex:1">Search<input type="search" id="wdQ" placeholder="Project, county or company"></label>
@@ -320,7 +322,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <div class="note">This is not an investment-grade valuation. Grid upgrade costs in particular are unknown until the utility completes a formal interconnection study.</div>
 <div class="grid2" style="margin-top:14px">
 <div class="card">
-<div class="seg" id="ecoTech" style="margin-bottom:12px"><button data-t="solar" aria-pressed="true">Solar</button><button data-t="wind" aria-pressed="false">Wind</button><button data-t="storage" aria-pressed="false">Battery</button></div>
+<div class="seg" id="ecoTech" style="margin-bottom:12px"><button data-t="solar" aria-pressed="true">Solar</button><button data-t="wind" aria-pressed="false">Wind</button><button data-t="storage" aria-pressed="false">Battery</button><button data-t="geothermal" aria-pressed="false">Geothermal</button><button data-t="bio" aria-pressed="false">Bioenergy</button><button data-t="hydro" aria-pressed="false">Hydro</button></div>
 <p class="small" id="ecoFrom"></p>
 <div class="fields" id="ecoF"></div>
 <h3 style="margin-top:16px">Compare two sites</h3>
@@ -374,13 +376,16 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <h2 style="margin-top:28px">Scoring, factor by factor</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>How it's measured</th><th>Type</th></tr></thead><tbody>
 <tr><td>Resource</td><td>Average 2024 hourly capacity factor for utility solar or onshore wind in the county (Vibrant Clean Energy RARE profiles), ranked against all counties. Not used for batteries.</td><td>Preference</td></tr>
+<tr><td>Resource: geothermal</td><td>60% nearness to the closest operating geothermal plant + 40% geothermal MW within 100 km (EIA-860). A proven-area proxy, not a resource measurement.</td><td>Preference (proxy)</td></tr>
+<tr><td>Resource: bioenergy</td><td>Half bioenergy MW (wood, landfill gas, municipal waste, other biomass) within 80 km, half the number of those plants (EIA-860). Shows existing feedstock supply chains, not feedstock tonnage.</td><td>Preference (proxy)</td></tr>
+<tr><td>Resource: hydropower</td><td>60% hydropower MW within 50 km + 40% hydro plants within 25 km (EIA-860). Points to river systems with dams; not a measure of untapped potential.</td><td>Preference (proxy)</td></tr>
 <tr><td>Grid nearness</td><td>Distance from the county's internal point to the nearest existing plant of 100 MW or more, plus large-plant capacity within 50 km. A proxy for transmission nearby. It says nothing about available interconnection capacity.</td><td>Preference (proxy)</td></tr>
 <tr><td>Open land</td><td>People per km² (2010 Census), lower ranks higher. Counties above 1,000 people per km² are screened out; above 300 they are flagged.</td><td>Hard exclusion + preference</td></tr>
 <tr><td>Reuse potential</td><td>Fossil capacity within 80 km that retired since 2019 or has a planned retirement date. Retiring plants can free grid connections and land, which is a hypothesis to check, not a given.</td><td>Preference</td></tr>
 <tr><td>Less crowded</td><td>Capacity of projects currently planned in the county (EIA-860M). More planned capacity means more competition for land and grid.</td><td>Preference</td></tr>
 <tr><td>Second look</td><td>Capacity of planned projects in the county that dropped off EIA-860M without being built. Shows past developer interest. The original obstacle may or may not have changed.</td><td>Preference</td></tr>
 </tbody></table></div>
-<p>Each factor is turned into a 0–100 percentile across counties, then combined using your weights. Scores are relative rankings, not probabilities of success. No model in Landlight has yet been trained or calibrated on historical project outcomes, so none is presented as a probability.</p>
+<p>Each factor is turned into a 0–100 percentile across counties, then combined using your weights. For geothermal, bioenergy and hydro, the combined score is then multiplied by 0.25 + 0.75 × the resource percentile, because those projects can't happen far from a proven resource however good the other factors are. Scores are relative rankings, not probabilities of success. No model in Landlight has yet been trained or calibrated on historical project outcomes, so none is presented as a probability.</p>
 <h2 style="margin-top:28px">What Landlight does not know yet</h2>
 <ul class="clean">
 <li>Parcel boundaries, ownership and land prices. No parcel data is loaded, so nothing is shown below county level.</li>
@@ -389,6 +394,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <li>Zoning, moratoria and setbacks. The Local rules reader helps you capture them one document at a time.</li>
 <li>Full interconnection queues (Berkeley Lab "Queued Up", ISO queues). EIA-860M covers only projects far enough along to be reported, so smaller and early-stage withdrawals are missing.</li>
 <li>Alaska, Hawaii and territories lack resource data here and are left grey for solar and wind.</li>
+<li>Geothermal: no heat-flow, temperature-at-depth or enhanced-geothermal (EGS) potential maps yet (SMU heat flow, NREL/USGS assessments). The score uses nearness to operating geothermal plants, so it favors proven areas in the West.</li>
+<li>Bioenergy: no feedstock tonnage yet (DOE Billion-Ton county data, USDA crop residues, EPA landfill and manure data). The score uses existing bioenergy plants as a sign of supply chains.</li>
+<li>Hydropower: no non-powered dam or new stream-reach potential yet (ORNL HydroSource, National Inventory of Dams). The score uses existing hydropower nearby, which points to upgrade and add-power-to-dam opportunities.</li>
 </ul>
 <h2 style="margin-top:28px">Built for the next step</h2>
 <p>The prototype is designed to add parcel data for a case-study region, HIFLD/OpenStreetMap transmission, FEMA, NWI and PAD-US layers, and a backtest that scores counties using only data available at a past date (to avoid look-ahead bias) and checks it against which projects were later built or cancelled.</p>
@@ -406,13 +414,15 @@ const fmt=(n,d=0)=>n==null||isNaN(n)?'–':Number(n).toLocaleString('en-US',{max
 const money=n=>(n<0?'−$':'$')+(Math.abs(n)>=1e6?fmt(Math.abs(n)/1e6,1)+'M':fmt(Math.abs(n)));
 const ST={'01':'AL','02':'AK','04':'AZ','05':'AR','06':'CA','08':'CO','09':'CT','10':'DE','11':'DC','12':'FL','13':'GA','15':'HI','16':'ID','17':'IL','18':'IN','19':'IA','20':'KS','21':'KY','22':'LA','23':'ME','24':'MD','25':'MA','26':'MI','27':'MN','28':'MS','29':'MO','30':'MT','31':'NE','32':'NV','33':'NH','34':'NJ','35':'NM','36':'NY','37':'NC','38':'ND','39':'OH','40':'OK','41':'OR','42':'PA','44':'RI','45':'SC','46':'SD','47':'TN','48':'TX','49':'UT','50':'VT','51':'VA','53':'WA','54':'WV','55':'WI','56':'WY'};
 const SN={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
-const TN={solar:'Solar',wind:'Wind',storage:'Battery storage',gas:'Gas',other:'Other'};
+const TN={solar:'Solar',wind:'Wind',storage:'Battery storage',geothermal:'Geothermal',bio:'Bioenergy',hydro:'Hydropower',gas:'Gas',other:'Other'};
+const REN=['solar','wind','storage','geothermal','bio','hydro'];
+const TCOL={geothermal:'#d0532b',bio:'#7a5bd1',hydro:'#1f6fb8'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('landlight:'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('landlight:'+k,JSON.stringify(v))}catch(e){}}};
 function hav(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742.0176*Math.asin(Math.sqrt(x))}
 
 let D,COUNTIES=[],byF={},topo,proj,S={tech:'solar',sel:null,state:''};
 const FACT=[
- {k:'res',n:'Sun or wind quality',d:30},{k:'grid',n:'Near existing big plants',d:25},{k:'land',n:'Open, less crowded land',d:20},
+ {k:'res',n:'Resource quality',d:30},{k:'grid',n:'Near existing big plants',d:25},{k:'land',n:'Open, less crowded land',d:20},
  {k:'reuse',n:'Retiring fossil plants nearby',d:10},{k:'crowd',n:'Fewer competing projects',d:10},{k:'again',n:'Past cancelled projects',d:5}];
 let W=store.get('weights',Object.fromEntries(FACT.map(f=>[f.k,f.d])));
 
@@ -463,18 +473,20 @@ function prep(){
  for(const c of COUNTIES)byF[c.fips]=c;
  const pS=pctRank(COUNTIES,c=>c.sol),pW=pctRank(COUNTIES,c=>c.win),pD=pctRank(COUNTIES,c=>-c.dbig),pM=pctRank(COUNTIES,c=>c.mw50),
   pL=pctRank(COUNTIES,c=>-c.dens),pR=pctRank(COUNTIES.filter(c=>c.ret80>0),c=>c.ret80),pC=pctRank(COUNTIES,c=>-c.pp_mw),pA=pctRank(COUNTIES.filter(c=>c.wd_mw>0),c=>c.wd_mw);
- for(const c of COUNTIES){c.p={sol:pS(c.sol),win:pW(c.win),grid:.6*pD(-c.dbig)+.4*pM(c.mw50),land:pL(-c.dens),reuse:c.ret80>0?pR(c.ret80):0,crowd:pC(-c.pp_mw),again:c.wd_mw>0?pA(c.wd_mw):0}}
+ const pG=pctRank(COUNTIES,c=>-c.geo_d),pGm=pctRank(COUNTIES,c=>c.geo_mw),pB=pctRank(COUNTIES,c=>c.bio_mw),pBn=pctRank(COUNTIES,c=>c.bio_n),pH=pctRank(COUNTIES,c=>c.hyd_mw),pHn=pctRank(COUNTIES,c=>c.hyd_n);
+ for(const c of COUNTIES){c.p={sol:pS(c.sol),win:pW(c.win),grid:.6*pD(-c.dbig)+.4*pM(c.mw50),land:pL(-c.dens),reuse:c.ret80>0?pR(c.ret80):0,crowd:pC(-c.pp_mw),again:c.wd_mw>0?pA(c.wd_mw):0,geo:.6*pG(-c.geo_d)+.4*pGm(c.geo_mw),bio:.5*pB(c.bio_mw)+.5*pBn(c.bio_n),hyd:.6*pH(c.hyd_mw)+.4*pHn(c.hyd_n)}}
  proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
 }
 function comps(c,t){
- const res=t==='solar'?c.p.sol:t==='wind'?c.p.win:null;
+ const res=t==='solar'?c.p.sol:t==='wind'?c.p.win:t==='geothermal'?c.p.geo:t==='bio'?c.p.bio:t==='hydro'?c.p.hyd:null;
  return {res,grid:c.p.grid,land:c.p.land,reuse:c.p.reuse,crowd:c.p.crowd,again:c.p.again};
 }
 function score(c,t=S.tech){
  if(c.dens>1000)return {s:null,why:'Mostly urban (over 1,000 people per km²)'};
  const v=comps(c,t);if(t!=='storage'&&v.res==null)return {s:null,why:'No resource data for this county'};
  let s=0,w=0;for(const f of FACT){const x=v[f.k];if(x==null||!W[f.k])continue;s+=x*W[f.k];w+=W[f.k]}
- return {s:w?s/w:0,v};
+ let out=w?s/w:0;if(['geothermal','bio','hydro'].includes(t))out*=.25+.75*(v.res??0)/100;
+ return {s:out,v};
 }
 const RAMP=['#f1efdc','#e2e8c0','#ccdb9e','#adc77a','#8bb05a','#6a9443','#4f7d33','#2d5a2b','#173d24'];
 function col(s){if(s==null)return 'color-mix(in srgb,var(--ink) 12%,var(--land))';return RAMP[Math.min(8,Math.floor(s/100*9))]}
@@ -524,8 +536,9 @@ function layersDraw(){
  if(on.plants)for(const p of D.P)if(p[5]>=100)P(p[3],p[4],Math.max(1.2,Math.sqrt(p[5])/16),'color-mix(in srgb,var(--ink) 60%,transparent)','none',`${p[1]} (${p[2]}) · ${fmt(p[5])} MW ${p[6]} · existing`);
  if(on.retire){for(const r of D.RR)if(r[5]>=50)P(r[3],r[4],Math.max(2,Math.sqrt(r[5])/9),'none','#c26a1f',`${r[1]} (${r[2]}) · ${fmt(r[5])} MW ${r[7]} retired ${r[6]}`);
   for(const r of D.RP)P(r[2],r[3],Math.max(2,Math.sqrt(r[4])/9),'#c26a1f','none',`${r[1]} · ${fmt(r[4])} MW ${r[6]} planned retirement ${r[5]}`)}
- if(on.wd)for(const w of D.W)if(['solar','wind','storage'].includes(w[1]))P(w[5],w[6],Math.max(1.8,Math.sqrt(w[7])/7),'var(--mag)','none',`${w[2]} (${w[4]}, ${w[3]}) · ${fmt(w[7])} MW ${TN[w[1]]} · dropped ${String(w[10]).slice(0,7)}`);
- if(on.pipe)for(const a of D.A)if(['solar','wind','storage'].includes(a[1]))P(a[5],a[6],Math.max(1.5,Math.sqrt(a[7])/8),'var(--teal)','none',`${a[2]} (${a[4]}, ${a[3]}) · ${fmt(a[7])} MW ${TN[a[1]]} · planned`);
+ if(on.cleanx)for(const q of D.PT)P(q[3],q[4],Math.max(1.4,Math.sqrt(q[5])/9),TCOL[q[0]],'none',`${q[1]} (${q[2]}) · ${fmt(q[5])} MW ${TN[q[0]].toLowerCase()} · existing`);
+ if(on.wd)for(const w of D.W)if(REN.includes(w[1]))P(w[5],w[6],Math.max(1.8,Math.sqrt(w[7])/7),'var(--mag)','none',`${w[2]} (${w[4]}, ${w[3]}) · ${fmt(w[7])} MW ${TN[w[1]]} · dropped ${String(w[10]).slice(0,7)}`);
+ if(on.pipe)for(const a of D.A)if(REN.includes(a[1]))P(a[5],a[6],Math.max(1.5,Math.sqrt(a[7])/8),'var(--teal)','none',`${a[2]} (${a[4]}, ${a[3]}) · ${fmt(a[7])} MW ${TN[a[1]]} · planned`);
  $('#pg').innerHTML=out.join('');setVB();
 }
 function topList(){
@@ -537,7 +550,7 @@ function select(f){
  renderDetail();
 }
 function nearby(c){
- const wd=D.W.filter(w=>hav(c.lat,c.lon,w[5],w[6])<=50&&['solar','wind','storage'].includes(w[1]));
+ const wd=D.W.filter(w=>hav(c.lat,c.lon,w[5],w[6])<=50&&REN.includes(w[1]));
  const ret=D.RP.filter(r=>hav(c.lat,c.lon,r[2],r[3])<=80),rr=D.RR.filter(r=>hav(c.lat,c.lon,r[3],r[4])<=80);
  const big=D.P.filter(p=>p[5]>=100).map(p=>[p,hav(c.lat,c.lon,p[3],p[4])]).sort((a,b)=>a[1]-b[1])[0];
  const pipe=D.A.filter(a=>a[11]===c.fips);
@@ -548,24 +561,28 @@ function renderDetail(){
  const v=sc.v||comps(c,t);
  const rows=FACT.filter(f=>!(f.k==='res'&&t==='storage')).map(f=>`<div class="comp"><span>${f.n}</span><div class="bar"><i style="width:${v[f.k]??0}%"></i></div><b>${v[f.k]==null?'–':Math.round(v[f.k])}</b></div>`).join('');
  const good=[],risk=[];
- if(t!=='storage'){const cf=t==='solar'?c.sol:c.win;if(v.res>=70)good.push(`Strong ${t} resource: about ${fmt(cf*100,1)}% average capacity factor (top ${100-Math.round(v.res)}% of counties).`);else if(v.res<35)risk.push(`Weaker ${t} resource (${fmt(cf*100,1)}% capacity factor) lowers output and revenue.`)}
+ if(t==='geothermal'){(v.res>=70?good:risk).push(c.geo_d<=100?`${fmt(c.geo_mw)} MW of operating geothermal within 100 km (nearest ${fmt(c.geo_d)} km away): a proven hot-water resource is nearby.`:`Nearest operating geothermal plant is ${fmt(c.geo_d)} km away. Conventional geothermal needs a proven reservoir; newer enhanced systems (EGS) may work elsewhere but aren't mapped here.`)}
+ if(t==='bio'){(v.res>=60?good:risk).push(c.bio_n?`${c.bio_n} bioenergy plant(s) (${fmt(c.bio_mw)} MW: wood, landfill gas, waste) within 80 km, a sign of existing feedstock supply chains.`:'No bioenergy plants within 80 km, so feedstock supply chains are unproven here.')}
+ if(t==='hydro'){(v.res>=60?good:risk).push(c.hyd_n||c.hyd_mw?`${fmt(c.hyd_mw)} MW of hydropower within 50 km and ${c.hyd_n} hydro plant(s) within 25 km. Look at upgrades, adding power to existing dams, or pumped storage.`:'No hydropower nearby. New hydro usually needs an existing dam or a strong river site.')}
+ if(t==='solar'||t==='wind'){const cf=t==='solar'?c.sol:c.win;if(v.res>=70)good.push(`Strong ${t} resource: about ${fmt(cf*100,1)}% average capacity factor (top ${100-Math.round(v.res)}% of counties).`);else if(v.res<35)risk.push(`Weaker ${t} resource (${fmt(cf*100,1)}% capacity factor) lowers output and revenue.`)}
  if(n.big)(n.big[1]<25?good:risk).push(`Nearest large plant: ${n.big[0][1]} (${fmt(n.big[0][5])} MW), ${fmt(n.big[1])} km away. Being near one suggests transmission nearby, not that the grid has room.`);
  if(c.ret80>0)good.push(`${fmt(c.ret80)} MW of fossil capacity within 80 km has retired since 2019 or plans to retire${n.ret.length?', e.g. '+n.ret.slice(0,2).map(r=>`${r[1]} (${fmt(r[4])} MW, ${r[5]})`).join(', '):''}. Retirements can free up grid connections.`);
  if(c.pp_mw>200)risk.push(`${fmt(c.pp_mw)} MW of other projects are already planned in this county, so competition for land and grid capacity may be high.`);
  else if(c.pp_mw===0)good.push('No other projects are currently reported as planned in this county.');
  if(c.wd_mw>0)good.push(`${fmt(c.wd_n)} planned project(s) totalling ${fmt(c.wd_mw)} MW here were dropped without being built: someone found this area promising before. Check why they stopped.`);
  if(c.dens>300)risk.push(`Fairly dense (${fmt(c.dens)} people per km²): less open land and more neighbours to consult.`);
- const conf=c.sol==null?'Low':'Medium-low';
+ const conf=c.sol==null||['geothermal','bio','hydro'].includes(t)?'Low':'Medium-low';
+ const gap={geothermal:'Heat-flow and reservoir data, drilling depth, water rights, ',bio:'Feedstock tonnage and cost (crop residues, forest waste, manure), haul distances, air permits, ',hydro:'Dam locations without power (non-powered dams), river flows, FERC licensing and fish passage, '}[t]||'';
  $('#detail').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3 style="margin:0">${esc(c.county)}, ${esc(SN[c.abbr]||c.abbr)}</h3><span class="small">${fmt(c.pop)} people · ${fmt(c.akm)} km² land</span></div><button id="star" aria-pressed="${starred}" title="Watch this county">${starred?'★ Watching':'☆ Watch'}</button></div>
  <div style="display:flex;align-items:end;gap:12px;margin:12px 0"><span class="big">${sc.s==null?'–':Math.round(sc.s)}</span><span class="small">${sc.s==null?esc(sc.why):`${TN[t]} score out of 100,<br>compared with all US counties`}</span></div>
  ${rows}
  ${good.length?`<h3 style="margin-top:14px">Why it shows up</h3><ul class="clean">${good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  ${risk.length?`<h3>Watch out for</h3><ul class="clean">${risk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
- <h3>Not checked yet</h3><p class="small">Parcels and prices, substations and grid capacity, zoning and moratoria, wetlands, flood zones, habitat, farmland quality. Confidence: <b>${conf}</b> (county-level screen).</p>
- <h3>Next steps</h3><ul class="clean"><li>Look up the county's zoning rules for ${t==='storage'?'battery storage':t+' farms'} and any moratorium; paste them into the <a href="#rules">Local rules reader</a>.</li><li>Ask the local utility or grid operator about hosting capacity near the substations serving ${n.big?esc(n.big[0][1]):'the area'}.</li><li>Screen candidate parcels against FEMA flood maps, the National Wetlands Inventory and PAD-US protected areas.</li>${c.wd_mw>0?'<li>Review the <a href="#revisit">cancelled projects</a> here and find out why they stopped.</li>':''}<li>Talk with local residents and officials early about concerns.</li></ul>
+ <h3>Not checked yet</h3><p class="small">${gap}parcels and prices, substations and grid capacity, zoning and moratoria, wetlands, flood zones, habitat, farmland quality. Confidence: <b>${conf}</b> (county-level screen).</p>
+ <h3>Next steps</h3><ul class="clean"><li>Look up the county's zoning rules for ${{storage:'battery storage',solar:'solar farms',wind:'wind farms',geothermal:'geothermal plants',bio:'bioenergy plants',hydro:'hydropower'}[t]} and any moratorium; paste them into the <a href="#rules">Local rules reader</a>.</li><li>Ask the local utility or grid operator about hosting capacity near the substations serving ${n.big?esc(n.big[0][1]):'the area'}.</li><li>Screen candidate parcels against FEMA flood maps, the National Wetlands Inventory and PAD-US protected areas.</li>${c.wd_mw>0?'<li>Review the <a href="#revisit">cancelled projects</a> here and find out why they stopped.</li>':''}<li>Talk with local residents and officials early about concerns.</li></ul>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="runNums">Run the numbers here</button><button id="askHere">Ask about this county</button></div>`;
  $('#star').onclick=()=>{let w=store.get('watch',[]);w=w.includes(c.fips)?w.filter(x=>x!==c.fips):[...w,c.fips];store.set('watch',w);renderDetail();renderWatch()};
- $('#runNums').onclick=()=>{ECO.tech=t==='storage'?'storage':t;ECO.fips=c.fips;ecoDefaults();location.hash='economics'};
+ $('#runNums').onclick=()=>{ECO.tech=t;ECO.fips=c.fips;ecoDefaults();location.hash='economics'};
  $('#askHere').onclick=()=>{location.hash='ask';ask(`Tell me about ${c.county}, ${c.abbr} for ${TN[t].toLowerCase()} development. What looks promising, what are the risks, and what should I check next?`)};
 }
 function weightsUI(){
@@ -578,7 +595,7 @@ let WDN=40;
 function wdSig(w){return (w[16]>0?2:0)+(w[17]>0?1:0)+(w[18]>0?1:0)}
 function renderWD(){
  const t=$('#wdTech').value,st=$('#wdState').value,q=$('#wdQ').value.toLowerCase(),so=$('#wdSort').value;
- let L=D.W.filter(w=>(t==='all'||(t==='ren'?['solar','wind','storage'].includes(w[1]):w[1]===t))&&(!st||w[3]===st)&&(!q||`${w[2]} ${w[4]} ${w[8]}`.toLowerCase().includes(q)));
+ let L=D.W.filter(w=>(t==='all'||(t==='ren'?REN.includes(w[1]):w[1]===t))&&(!st||w[3]===st)&&(!q||`${w[2]} ${w[4]} ${w[8]}`.toLowerCase().includes(q)));
  L.sort(so==='mw'?(a,b)=>b[7]-a[7]:so==='last'?(a,b)=>String(b[10]).localeCompare(a[10]):(a,b)=>wdSig(b)-wdSig(a)||b[7]-a[7]);
  const tot=L.reduce((s,w)=>s+w[7],0);
  $('#wdK').innerHTML=[[fmt(L.length),'projects dropped'],[fmt(tot/1000,1)+' GW','combined size'],[fmt(L.filter(w=>w[16]>0).length),'have similar projects built nearby since'],[fmt(L.filter(w=>w[14]).length),'may have been re-filed at the same site']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
@@ -608,14 +625,18 @@ const ECO={tech:'solar',fips:null};
 const EF={
  solar:[['mw','Size (MW)',100],['cf','Capacity factor (%)',24],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',55],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',6],['lease','Land lease ($/acre/yr)',800],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',60],['curt','Curtailment (%)',3],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
  wind:[['mw','Size (MW)',100],['cf','Capacity factor (%)',35],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',50],['esc','Price growth (%/yr)',2],['acres','Land leased (acres/MW)',40],['lease','Land lease ($/acre/yr)',150],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',80],['curt','Curtailment (%)',5],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
+ geothermal:[['mw','Size (MW)',30],['cf','Capacity factor (%)',80],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',85],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',2],['lease','Land lease ($/acre/yr)',300],['grid','Grid upgrade ($/kW)',150],['dev','Exploration & permitting ($/kW)',400],['disc','Discount rate (%)',8],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
+ bio:[['mw','Size (MW)',25],['cf','Capacity factor (%)',60],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',110],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',1],['lease','Land lease ($/acre/yr)',500],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',150],['disc','Discount rate (%)',8],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
+ hydro:[['mw','Size (MW)',10],['cf','Capacity factor (%)',43],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',75],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',300],['grid','Grid upgrade ($/kW)',150],['dev','Licensing & environmental studies ($/kW)',500],['disc','Discount rate (%)',7],['life','Life (years)',50],['itc','Tax credit (% of build cost)',0]],
  storage:[['mw','Size (MW, 4 hours)',100],['rev','Revenue ($/kW-yr)',110],['esc','Revenue growth (%/yr)',1],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',2000],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',50],['disc','Discount rate (%)',8],['life','Life (years)',20],['itc','Tax credit (% of build cost)',0]]};
 let EV={},EB={lease:0,grid:0};
 function ecoDefaults(){
  const t=ECO.tech,a=D.atb[t];EV={};for(const[k,,d]of EF[t])EV[k]=d;EV.capex=a.capex;EV.fom=a.fom;
  const c=byF[ECO.fips];
- if(c&&t!=='storage'){const cf=t==='solar'?c.sol:c.win;if(cf)EV.cf=+(cf*100).toFixed(1)}
+ if(a.cf!=null)EV.cf=a.cf;if(a.vom!=null)EV.vom=a.vom;
+ if(c&&(t==='solar'||t==='wind')){const cf=t==='solar'?c.sol:c.win;if(cf)EV.cf=+(cf*100).toFixed(1)}
  EB={lease:Math.round(EV.lease*1.5),grid:Math.round(EV.grid/3)};
- $('#ecoFrom').textContent=(c?`Capacity factor from ${c.county}, ${c.abbr} (VCE ${D.meta.vce_year} profile). `:'')+`Build and operating cost: NREL ATB 2025, ${t==='storage'?'4-hour lithium-ion':t==='solar'?'utility tracking PV':'land-based wind'}, moderate scenario. Everything else is an editable assumption.`;
+ $('#ecoFrom').textContent=(c&&(t==='solar'||t==='wind')?`Capacity factor from ${c.county}, ${c.abbr} (VCE ${D.meta.vce_year} profile). `:'')+`Build and operating cost: NREL ATB 2025, ${{storage:'4-hour lithium-ion',solar:'utility tracking PV',wind:'land-based wind',geothermal:'hydrothermal binary geothermal (capacity factor too)',bio:'dedicated biopower (capacity factor and fuel cost too)',hydro:'non-powered dam class 2 (capacity factor too)'}[t]}, moderate scenario. Everything else is an editable assumption.`;
  ecoUI();
 }
 function ecoUI(){
@@ -632,8 +653,8 @@ function model(v,t){
  for(let y=1;y<=yrs;y++){
   let rev,mwh=0;
   if(t==='storage')rev=kw*v.rev*(1+v.esc/100)**(y-1);
-  else{mwh=v.mw*8760*v.cf/100*(1-(v.curt||0)/100)*(1-(t==='solar'?.005:.002))**(y-1);rev=mwh*v.ppa*(1+v.esc/100)**(y-1)}
-  const cost=kw*v.fom*1.025**(y-1)+v.mw*v.acres*v.lease*1.02**(y-1);
+  else{mwh=v.mw*8760*v.cf/100*(1-(v.curt||0)/100)*(1-(t==='solar'?.005:t==='wind'?.002:0))**(y-1);rev=mwh*v.ppa*(1+v.esc/100)**(y-1)}
+  const cost=kw*v.fom*1.025**(y-1)+v.mw*v.acres*v.lease*1.02**(y-1)+mwh*(v.vom||0)*1.02**(y-1);
   fl.push(rev-cost);pvE+=mwh/(1+r)**y;pvC+=cost/(1+r)**y;
  }
  const npv=fl.reduce((s,c,i)=>s+c/(1+r)**i,0);
@@ -661,7 +682,7 @@ function findCounty(q){q=q.toLowerCase();const m=q.match(/,\s*([a-z]{2})$/);let 
 function stOf(s){if(!s)return null;s=s.trim();if(s.length===2)return s.toUpperCase();return Object.keys(SN).find(k=>SN[k].toLowerCase()===s.toLowerCase())||null}
 const TOOLS=[
  {name:'find_county',description:'Look up counties by name, optionally "Name, ST". Returns facts and scores.',inputSchema:{type:'object',properties:{query:{type:'string'}},required:['query']},execute:({query})=>findCounty(query).map(countyFacts)},
- {name:'top_counties',description:'Top-ranked counties for a technology (solar, wind, storage) using the current weights, optionally within a state (2-letter code or name).',inputSchema:{type:'object',properties:{tech:{type:'string',enum:['solar','wind','storage']},state:{type:'string'},n:{type:'number'}},required:['tech']},execute:({tech,state,n})=>{const st=stOf(state);return COUNTIES.filter(c=>!st||c.abbr===st).map(c=>[c,score(c,tech).s]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,Math.min(n||8,15)).map(([c])=>countyFacts(c))}},
+ {name:'top_counties',description:'Top-ranked counties for a technology (solar, wind, storage, geothermal, bio, hydro) using the current weights, optionally within a state (2-letter code or name).',inputSchema:{type:'object',properties:{tech:{type:'string',enum:['solar','wind','storage','geothermal','bio','hydro']},state:{type:'string'},n:{type:'number'}},required:['tech']},execute:({tech,state,n})=>{const st=stOf(state);return COUNTIES.filter(c=>!st||c.abbr===st).map(c=>[c,score(c,tech).s]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,Math.min(n||8,15)).map(([c])=>countyFacts(c))}},
  {name:'cancelled_projects',description:'Planned projects that dropped off EIA-860M without being built, with what changed nearby. Filter by state and/or tech.',inputSchema:{type:'object',properties:{state:{type:'string'},tech:{type:'string'}}},execute:({state,tech})=>{const st=stOf(state);return D.W.filter(w=>(!st||w[3]===st)&&(!tech||w[1]===tech)).sort((a,b)=>wdSig(b)-wdSig(a)||b[7]-a[7]).slice(0,15).map(w=>({name:w[2],tech:w[1],county:w[4],state:w[3],MW:w[7],developer:w[8],first_listed:w[9],last_listed:w[10],last_status_code:w[11],same_tech_MW_built_within_50km_since:w[16],fossil_MW_retiring_within_80km:w[17],MW_planned_within_50km_now:w[18],possible_refiling:w[14]}))}},
  {name:'retiring_plants',description:'Fossil plants with planned retirement dates or retired since 2019, optionally in a state.',inputSchema:{type:'object',properties:{state:{type:'string'}}},execute:({state})=>{const st=stOf(state);const pst=Object.fromEntries(D.P.map(p=>[p[0],p[2]]));return [...D.RP.filter(r=>!st||pst[r[0]]===st).map(r=>({plant:r[1],state:pst[r[0]],MW_retiring:r[4],planned_year:r[5],fuel:r[6]})),...D.RR.filter(r=>!st||r[2]===st).map(r=>({plant:r[1],state:r[2],MW_retired:r[5],retired_year:r[6],fuel:r[7]}))].slice(0,25)}},
  {name:'recent_changes',description:'EIA-860M changes in the last 12 months (new, dropped, delay, retire), optionally by state.',inputSchema:{type:'object',properties:{state:{type:'string'},kind:{type:'string'}}},execute:({state,kind})=>{const st=stOf(state);return D.E.filter(e=>(!st||e[3]===st)&&(!kind||e[1]===kind)).slice(0,25).map(e=>({month:e[0],kind:e[1],project:e[2],state:e[3],county:e[4],MW:e[5],tech:e[6],detail:e[9]}))}}];
@@ -714,7 +735,7 @@ async function init(){
  for(const id of['#evType','#evState','#evWatch'])$(id).onchange=renderEv;
  $('#watch').onclick=e=>{const a=e.target.closest('a[data-f]');if(a)select(a.dataset.f)};
  $$('#ecoTech button').forEach(b=>b.onclick=()=>{ECO.tech=b.dataset.t;ecoDefaults()});
- $$('.asof2').forEach(x=>x.textContent=D.meta.eia860m.slice(0,7));$('#hs1').textContent=fmt(D.W.filter(w=>['solar','wind','storage'].includes(w[1])).length);$('#hs2').textContent=fmt(D.RP.length+D.RR.length);$('#hs3').textContent=fmt(D.E.length);
+ $$('.asof2').forEach(x=>x.textContent=D.meta.eia860m.slice(0,7));$('#hs1').textContent=fmt(D.W.filter(w=>REN.includes(w[1])).length);$('#hs2').textContent=fmt(D.RP.length+D.RR.length);$('#hs3').textContent=fmt(D.E.length);
  $('#asof').textContent=`EIA-860M ${D.meta.eia860m.slice(0,7)}, EIA-860 ${D.meta.eia_gen.slice(0,4)}`;
  $('#srcT').innerHTML=[
   ['EIA-860 & 860M via PUDL (Catalyst Cooperative)','Existing plants ≥20 MW, planned retirements, retirements since 2019, planned and dropped projects, monthly change history','Generator / plant point','Monthly (860M), annual (860)','Public domain (EIA); PUDL CC-BY-4.0','https://catalyst.coop/pudl/'],

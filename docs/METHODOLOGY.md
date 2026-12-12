@@ -31,3 +31,10 @@ Annual cash flows over the project life: revenue = MWh × price (escalated), wit
 ## AI components
 - Assistant: Claude, called through the artifact's `sample` capability, with five tool functions over Landlight's data. Instructed never to invent numbers and to name missing data.
 - Local rules reader: Claude extracts jurisdiction, date, status (proposed / adopted / in effect …), affected technologies, requirements, implications and a verbatim quote from pasted text. Not legal review.
+
+## Geothermal, bioenergy and hydropower (added 2026-12-12)
+No county resource dataset for these three was reachable, so their resource factor is a proxy built from EIA-860 operating plants:
+- Geothermal: 60% percentile of distance to the nearest operating geothermal plant (closer is better) + 40% geothermal MW within 100 km.
+- Bioenergy: 50% bioenergy MW (wood, landfill gas, municipal solid waste, other waste biomass) within 80 km + 50% count of those plants.
+- Hydropower: 60% hydro MW within 50 km + 40% hydro plants within 25 km.
+Because these projects need a proven resource, the final score is multiplied by 0.25 + 0.75 × resource percentile. Economics defaults: NREL ATB 2025 moderate, 2026 — hydrothermal binary geothermal, dedicated biopower (with fuel cost), and non-powered-dam class 2 hydropower.

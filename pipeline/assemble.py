@@ -20,8 +20,20 @@ cur['od']=pd.to_datetime(cur.generator_operating_date)
 def tech(f,t):
     t=str(t)
     if 'Batter' in t: return 'storage'
+    if 'Geothermal' in t: return 'geothermal'
+    if 'Hydroelectric' in t: return 'hydro'
+    if any(k in t for k in ('Landfill','Wood','Municipal Solid','Waste Biomass','Biomass')): return 'bio'
     return f
 cur['tech']=[tech(f,t) for f,t in zip(cur.fuel_type_code_pudl,cur.technology_description)]
+# new-technology proxies per county
+pt=cur.groupby(['plant_id_eia','tech']).agg(name=('plant_name_eia','first'),st=('state','first'),lat=('latitude','first'),lon=('longitude','first'),mw=('capacity_mw','sum')).reset_index()
+GEO=pt[pt.tech=='geothermal'];BIO=pt[pt.tech=='bio'];HYD=pt[(pt.tech=='hydro')]
+xs=[]
+for r in co.itertuples():
+    dg=hav(r.lat,r.lon,GEO.lat.values,GEO.lon.values);db=hav(r.lat,r.lon,BIO.lat.values,BIO.lon.values);dh=hav(r.lat,r.lon,HYD.lat.values,HYD.lon.values)
+    xs.append(dict(fips=r.fips,geo_d=round(float(dg.min()),1),geo_mw=round(float(GEO.mw.values[dg<=100].sum())),bio_mw=round(float(BIO.mw.values[db<=80].sum()),1),bio_n=int((db<=80).sum()),hyd_mw=round(float(HYD.mw.values[dh<=50].sum())),hyd_n=int((dh<=25).sum())))
+co=co.merge(pd.DataFrame(xs),on='fips')
+PT=pt[pt.tech.isin(['geothermal','bio','hydro'])&(pt.mw>=1)]
 rpl=rp.merge(pl[['plant_id_eia','lat','lon','name']],on='plant_id_eia')
 nbb=[];nbr=[];nba=[]
 for r in wd.itertuples():
@@ -67,9 +79,13 @@ def atb(t,d2=None):
     if d2: s=s[s.technology_description_detail_2==d2]
     s=s[s.cost_recovery_period_years==30]
     return dict(capex=round(float(s.capex_per_kw.median())),grid=round(float(s.capex_grid_connection_per_kw.median())),fom=round(float(s.opex_fixed_per_kw.median()),1))
-ATB={'solar':atb('UtilityPV'),'wind':atb('LandbasedWind'),'storage':atb('Utility-Scale Battery Storage','Lithium Ion - 4 Hr')}
+ATB={'solar':atb('UtilityPV'),'wind':atb('LandbasedWind'),'storage':atb('Utility-Scale Battery Storage','Lithium Ion - 4 Hr'),'geothermal':atb('Geothermal','Hydro / Binary'),'bio':atb('Biopower'),'hydro':atb('Hydropower','NPD 2')}
+for k,t,d2 in [('geothermal','Geothermal','Hydro / Binary'),('bio','Biopower',None),('hydro','Hydropower','NPD 2')]:
+    s2=a[(a.technology_description==t)&(a.scenario_atb=='Moderate')&(a.projection_year==2026)&(a.model_case_nrelatb=='R&D')&(a.cost_recovery_period_years==30)]
+    if d2: s2=s2[s2.technology_description_detail_2==d2]
+    ATB[k]['cf']=round(float(s2.capacity_factor.median())*100,1); ATB[k]['vom']=round(float(s2.opex_variable_per_mwh.fillna(0).median()+s2.fuel_cost_per_mwh.fillna(0).median()),1)
 print(ATB)
-cols=['fips','county','st','lat','lon','pop','dens','akm','sol','win','dbig','mw50','ret80','wd_n','wd_mw','pp_n','pp_mw']
+cols=['fips','county','st','lat','lon','pop','dens','akm','sol','win','dbig','mw50','ret80','wd_n','wd_mw','pp_n','pp_mw','geo_d','geo_mw','bio_mw','bio_n','hyd_mw','hyd_n']
 co=co[co.st.astype(int)<=56]
 out=dict(
  meta=dict(eia_gen=str(g.report_date.max())[:10], eia860m=str(mx), vce_year=V['year'], built='2026-12-12'),
@@ -80,6 +96,7 @@ out=dict(
  W=wd[['plant_id_eia','tech','name','st','county','lat','lon','mw','dev','first','last','status','ncod','cod','refiled','fips','nb_built','nb_ret','nb_active']].round(4).values.tolist(),
  A=ac[['plant_id_eia','tech','name','st','county','lat','lon','mw','dev','status','cod','fips']].round(4).values.tolist(),
  E=E[['d','t','n','st','co','mw','tech','lat','lon','x']].round(4).values.tolist(),
+ PT=PT[['tech','name','st','lat','lon','mw']].round(3).values.tolist(),
  ocf=R['ocf'], atb=ATB)
 s=json.dumps(out,default=lambda o: None if o is None else str(o),separators=(',',':')).replace('NaN','null')
 open('/tmp/build/data.json','w').write(s); print(len(s))

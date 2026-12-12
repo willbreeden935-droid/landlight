@@ -48,6 +48,9 @@ def tech(t):
     if 'Wind' in t: return 'wind'
     if 'Batter' in t: return 'storage'
     if 'Natural Gas' in t: return 'gas'
+    if 'Geothermal' in t: return 'geothermal'
+    if 'Hydroelectric' in t: return 'hydro'
+    if any(k in t for k in ('Landfill','Wood','Municipal Solid','Waste Biomass','Biomass')): return 'bio'
     return 'other'
 def agg_proj(df, extra):
     df=df.copy(); df['tech']=df.technology_description.map(tech)

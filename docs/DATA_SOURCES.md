@@ -16,3 +16,9 @@
 4. County parcel data for one case-study region (e.g. a North Carolina county with open GIS parcels).
 5. County agendas, minutes and ordinances (collected with the Local rules reader, then automated).
 6. USDA NASS land values for cost per acre.
+
+## Gaps for geothermal, bioenergy and hydropower
+- Geothermal: SMU heat flow, NREL temperature-at-depth and EGS supply curves, USGS hydrothermal assessments.
+- Bioenergy: DOE Billion-Ton county feedstocks, USDA crop residue, EPA LMOP landfills and AgSTAR manure digesters.
+- Hydropower: ORNL HydroSource non-powered dams and new stream-reach potential, USACE National Inventory of Dams.
+Until these are added, the three technologies are scored with plant-proximity proxies (see METHODOLOGY.md).
