@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landlight</title>
+<meta name="claude:search" content="Landlight is a renewable energy site-finding tool: an interactive US county map that ranks places where solar, wind or battery projects may make sense, using public power plant, project and resource data. People pick a technology, adjust what matters to them, click a county to see why it ranks where it does, revisit cancelled projects, follow recent changes, test project economics and ask an AI assistant. It opens on an illustrated landing page of solar panels, wind turbines and power lines at golden hour, with a dark green sidebar, serif headlines and a green county map.">
+<meta name="description" content="Landlight ranks every US county for solar, wind and battery projects using public data, and shows what changed: retiring plants, cancelled projects and new proposals.">
+<meta property="og:title" content="Landlight: find the land the grid is ready for">
+<meta property="og:description" content="Renewable energy site intelligence for every US county, built on public data.">
+<meta property="og:image" content="icon-512.png">
+<meta name="theme-color" content="#12261d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ec,#0f1a15);--panel:light-dark(#ffffff,#16251e);--panel2:light-dark(#eef1e6,#1b2d24);
+--ink:light-dark(#16201b,#ecf0e8);--soft:light-dark(#56635b,#a9b8ad);--line:light-dark(#e2e3d6,#2a3d33);
+--forest:#12261d;--forest2:#1c3a2b;--moss:light-dark(#5c7f2a,#9cc25a);--sage:light-dark(#e7eed8,#22361f);
+--copper:#c26a1f;--mag:light-dark(#b8336a,#e2709c);--teal:light-dark(#1f7a8c,#5cc3d3);--ok:light-dark(#2f7d4a,#6fcf8e);
+--serif:Fraunces,Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+--shadow:0 1px 2px rgba(18,38,29,.05),0 22px 44px -30px rgba(18,38,29,.45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:600}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--moss)}
+a{color:var(--teal)}p{margin:.3em 0 .8em}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--forest);color:#e6ede2;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:25px;color:#f3f1e6;text-decoration:none;padding:0 8px 14px}
+.brand i{font-style:italic;color:#b9d47e}
+nav{display:flex;flex-direction:column;gap:2px}
+nav .g{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8fa596;margin:14px 10px 4px;font-weight:700}
+nav a{flex:none;color:#d4ddd3;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:600;font-size:15px;display:flex;gap:10px}
+nav a span{font-family:var(--mono);font-size:13px;color:#8fa596;width:1.2em}
+nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+nav a[aria-current]{background:#3d5a2a;color:#fff}nav a[aria-current] span{color:#cfe39c}
+.aside-foot{margin-top:auto;font-size:13px;color:#8fa596;padding:14px 10px 0;line-height:1.5}
+#install{margin:10px 8px 0;background:transparent;color:#f3f1e6;border-color:#5b7464}
+.topbar{display:none}
+@media(max-width:980px){.shell{grid-template-columns:minmax(0,1fr)}aside{display:none}
+ .topbar{display:block;position:sticky;top:0;z-index:20;background:var(--forest)}
+ .topbar .in{display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto}
+ .topbar .brand{padding:0 8px 0 0;font-size:22px;flex:none}
+ .topbar a.l{flex:none;color:#d4ddd3;text-decoration:none;padding:9px 11px;border-radius:9px;font-weight:600;font-size:14.5px;white-space:nowrap}
+ .topbar a.l[aria-current]{background:#3d5a2a;color:#fff}}
+main{max-width:1320px;width:100%;margin:0 auto;padding:0 28px 60px}
+@media(max-width:600px){main{padding:0 16px 50px}}
+section.view{display:none}section.view.on{display:block}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px)}
+button.pri{background:var(--forest);color:#f3f1e6;border-color:var(--forest)}
+:root[data-theme=dark] button.pri{background:#b9d47e;color:#12261d;border-color:#b9d47e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{background:#b9d47e;color:#12261d;border-color:#b9d47e}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+select,input[type=number],input[type=text],input[type=search],textarea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;width:100%}
+input[type=number]{font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--moss);min-height:30px}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap;background:var(--panel2);padding:4px;border-radius:999px}
+.seg button{border:0;background:transparent}.seg button[aria-pressed=true]{background:var(--forest);color:#f3f1e6;box-shadow:var(--shadow)}
+.lead{font-size:18px;color:var(--soft);max-width:68ch}
+.small{font-size:14px;color:var(--soft)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sage);color:var(--moss);white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.m{background:color-mix(in srgb,var(--mag) 13%,transparent);color:var(--mag)}
+.tag.t{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.tag.c{background:color-mix(in srgb,var(--copper) 14%,transparent);color:var(--copper)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.vh{padding:36px 0 14px}
+.vh .badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.explain{background:var(--sage);border:1px solid color-mix(in srgb,var(--moss) 25%,transparent);border-radius:14px;padding:14px 18px;margin:14px 0 18px;font-size:15.5px;max-width:980px}
+.explain b{color:var(--ink)}
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;align-items:start}
+@media(max-width:1180px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:light-dark(#dfece9,#0c2027);border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+#mapsvg{display:block;width:100%;height:auto;aspect-ratio:975/610;touch-action:none;cursor:grab}
+#mapsvg path.c{stroke:light-dark(rgba(255,255,255,.55),rgba(0,0,0,.35));stroke-width:.3;vector-effect:non-scaling-stroke}
+#mapsvg path.c:hover{stroke:var(--ink);stroke-width:1.3}
+#mapsvg path.sel{stroke:var(--mag)!important;stroke-width:2.8!important}
+#mapsvg .st{fill:none;stroke:light-dark(#fff,#0f1a15);stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+#mapsvg circle{vector-effect:non-scaling-stroke}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:44px;padding:0;font-size:20px;border-radius:12px}
+.legend{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;font-size:13px;max-width:calc(100% - 80px);box-shadow:var(--shadow)}
+.ramp{height:10px;border-radius:5px;background:linear-gradient(90deg,#f1efdc,#d9e3b3,#adc77a,#7ba24a,#4f7d33,#2d5a2b,#173d24);width:190px;margin:4px 0 2px}
+.tip{position:absolute;pointer-events:none;background:var(--forest);color:#f3f1e6;padding:6px 10px;border-radius:9px;font-size:14px;display:none;max-width:260px;z-index:5}
+.layers{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.layers label{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;font-size:14.5px;cursor:pointer;font-weight:600}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.w{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:2px 10px;align-items:center;font-size:15px}
+.w output{font-weight:700;text-align:end;font-family:var(--mono)}
+.bar{height:8px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--moss);border-radius:5px}
+.comp{display:grid;grid-template-columns:9em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.comp b{font-family:var(--mono);font-weight:500;text-align:end}
+.big{font-family:var(--mono);font-size:58px;font-weight:600;line-height:1;letter-spacing:-.04em}
+ul.clean{padding-left:1.1em;margin:.3em 0}ul.clean li{margin:.3em 0}
+.rank{list-style:none;padding:0;margin:0}
+.rank li{display:grid;grid-template-columns:2em minmax(0,1fr) 3em;gap:8px;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center;border-radius:8px}
+.rank li:hover{background:var(--sage)}
+.rank li>span:last-child{font-family:var(--mono);font-weight:600;text-align:end}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 10px;box-shadow:var(--shadow)}
+tr.clk{cursor:pointer}tr.clk:hover{background:var(--sage)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.filters>label{display:flex;flex-direction:column;font-size:14px;color:var(--soft);gap:4px;min-width:160px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .v{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.03em}.kpi .l{font-size:14px;color:var(--soft)}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.ev .small:first-child{font-family:var(--mono)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;font-size:14px;color:var(--soft);gap:4px;font-weight:600}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto;padding:6px}
+.msg{padding:11px 15px;border-radius:16px;max-width:85%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--forest);color:#f3f1e6}
+.msg.a{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.note{border-left:3px solid var(--copper);padding:10px 14px;background:color-mix(in srgb,var(--copper) 8%,transparent);border-radius:0 12px 12px 0;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font-size:14px;min-height:40px;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-align:center;font-size:14px;color:var(--soft)}
+#loading{padding:40px 28px;font-size:18px}
+.hide{display:none!important}
+/* landing */
+.hero{position:relative;margin:0 -28px;min-height:min(86vh,760px);color:#f6f4ec;overflow:hidden;display:flex;align-items:flex-end}
+@media(max-width:600px){.hero{margin:0 -16px;min-height:640px}}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,18,.05) 30%,rgba(10,24,18,.78) 100%)}
+.hero .copy{position:relative;z-index:2;padding:0 clamp(20px,5vw,64px) 56px;max-width:900px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;background:rgba(246,244,236,.16);border:1px solid rgba(246,244,236,.3);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.pill i{width:7px;height:7px;border-radius:50%;background:#b9d47e}
+.hero h1{font-size:clamp(44px,7vw,88px);line-height:.98;color:#fbfaf3;margin-bottom:18px}
+.hero h1 em{color:#cfe39c}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:56ch;color:#e3e8dc}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ctas a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.ctas .a1{background:#cfe39c;color:#12261d}.ctas .a2{border:1px solid rgba(246,244,236,.5);color:#f6f4ec;backdrop-filter:blur(6px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:-40px 0 0;position:relative;z-index:3}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.stat .n{font-family:var(--mono);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:-.03em;color:var(--moss)}
+.stat .l{font-size:14px;color:var(--soft);font-weight:600}
+.ld{padding:64px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step .k{font-family:var(--mono);color:var(--moss);font-weight:600;font-size:13px;margin-bottom:10px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s}
+.feat:hover{transform:translateY(-2px)}
+.feat svg{width:42px;height:42px;margin-bottom:12px}
+.feat p{color:var(--soft);margin:0;font-size:15px}
+.faq details{border-bottom:1px solid var(--line);max-width:820px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:16.5px}
+.faq .a{padding:0 0 16px;color:var(--soft)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rotor{animation:spin 7s linear infinite}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.cloud{animation:drift 30s ease-in-out infinite alternate}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}
+ .legend{position:static;max-width:none;border-radius:0;box-shadow:none}.mapctl button{width:40px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="shell">
+<aside>
+<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#b9d47e"/><path d="M4 19c4-3 7-3 11 0s7 3 11 0" stroke="#12261d" stroke-width="2.2" fill="none"/><circle cx="15" cy="11" r="4" fill="#12261d"/></svg><span>Land<i>light</i></span></a>
+<nav id="nav">
+<div class="g">Explore</div>
+<a href="#home"><span>0</span>Start here</a><a href="#map"><span>1</span>Find sites</a><a href="#revisit"><span>2</span>Cancelled projects</a>
+<div class="g">Watch</div>
+<a href="#changes"><span>3</span>What changed</a>
+<div class="g">Decide</div>
+<a href="#economics"><span>4</span>Run the numbers</a><a href="#rules"><span>5</span>Local rules reader</a><a href="#ask"><span>6</span>Ask Landlight</a>
+<div class="g">Trust</div>
+<a href="#method"><span>7</span>How it works</a>
+</nav>
+<button id="install" class="hide">Install app</button>
+<div class="aside-foot">Data through <span class="asof2">…</span><br>3,143 US counties · public data</div>
+</aside>
+<div>
+<div class="topbar"><div class="in"><a class="brand" href="#home" style="color:#f3f1e6">Land<i>light</i></a><a class="l" href="#home">Start</a><a class="l" href="#map">Find sites</a><a class="l" href="#revisit">Cancelled</a><a class="l" href="#changes">Changes</a><a class="l" href="#economics">Numbers</a><a class="l" href="#rules">Local rules</a><a class="l" href="#ask">Ask</a><a class="l" href="#method">How it works</a></div></div>
+<main>
+<div id="loading">Loading national data… <span id="prog"></span></div>
+
+<section class="view" id="v-home">
+<div class="hero">
+<svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="copy">
+<span class="pill"><i></i>Renewable site intelligence for the United States</span>
+<h1>Find the land <em>the grid is ready for.</em></h1>
+<p>Landlight ranks every US county for solar, wind and batteries, then shows you what changed: fossil plants retiring, projects that failed where conditions have shifted, and fresh activity in the pipeline.</p>
+<div class="ctas"><a class="a1" href="#map">Open the map</a><a class="a2" href="#revisit">See cancelled projects</a></div>
+</div>
+</div>
+<div class="stats" id="hstats">
+<div class="stat"><div class="n">3,143</div><div class="l">US counties scored</div></div>
+<div class="stat"><div class="n" id="hs1">…</div><div class="l">cancelled solar, wind & battery projects</div></div>
+<div class="stat"><div class="n" id="hs2">…</div><div class="l">fossil plants retiring or recently retired</div></div>
+<div class="stat"><div class="n" id="hs3">…</div><div class="l">pipeline changes in the last 12 months</div></div>
+</div>
+<div class="ld">
+<h2>Cheap land isn't the same as <em>good land.</em></h2>
+<p class="lead">The cheapest acres often hide expensive grid upgrades, weak sun or wind, or a local moratorium. Landlight looks for places becoming viable because something changed, and is honest about what it doesn't know.</p>
+<div class="steps" style="margin-top:22px">
+<div class="step"><div class="k">01 · Screen</div><h3>Every county, scored</h3><p class="small">Sun and wind quality, nearness to big power plants, open land, retiring fossil plants and pipeline crowding, combined with weights you set.</p></div>
+<div class="step"><div class="k">02 · Explain</div><h3>Plain reasons, real risks</h3><p class="small">Click any county to see why it ranks, what could go wrong, and exactly what to check next.</p></div>
+<div class="step"><div class="k">03 · Watch</div><h3>Changes, monthly</h3><p class="small">New proposals, cancellations, delays and retirement dates from the federal plant report, near the places you follow.</p></div>
+</div>
+</div>
+<div class="ld">
+<h2>Everything in <em>one place</em></h2>
+<div class="feats" style="margin-top:18px">
+<a class="feat" href="#map"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 28l7-14 6 9 4-5 4 10z" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Opportunity map</h3><p>Rank counties for solar, wind or batteries and toggle plants, retirements and projects.</p></a>
+<a class="feat" href="#revisit"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M13 21a8 8 0 1 0 3-6.2M13 11v5h5" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Second-look projects</h3><p>Projects that dropped off the federal list, and what has changed near them since.</p></a>
+<a class="feat" href="#changes"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M10 25h6l3-9 4 15 3-6h6" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Change alerts</h3><p>A monthly feed and a watchlist of counties you care about.</p></a>
+<a class="feat" href="#economics"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 30V20M19 30V14M26 30V22M33 30V11" stroke="var(--moss)" stroke-width="3" stroke-linecap="round"/></svg><h3>Project economics</h3><p>NPV, IRR and cost per MWh with NREL defaults, and a cheap-land vs good-grid comparison.</p></a>
+<a class="feat" href="#rules"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M14 11h11l5 5v15H14z M18 20h8M18 25h8" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Local rules reader</h3><p>Paste county minutes or an ordinance and get the facts that matter, with status.</p></a>
+<a class="feat" href="#ask"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 14h20v12H20l-5 4v-4h-4z" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Ask Landlight</h3><p>An AI research assistant that only answers from Landlight's data.</p></a>
+</div>
+</div>
+<div class="ld faq">
+<h2>Questions people <em>ask</em></h2>
+<details><summary>Can I buy or lease a site Landlight shows?</summary><div class="a">Landlight works at county level and doesn't know who owns land or whether it is for sale. Use it to decide where to look, then check parcels, ownership and local rules.</div></details>
+<details><summary>Does near a power plant mean the grid has room?</summary><div class="a">No. It suggests transmission is nearby. Only the utility or grid operator's interconnection study can say whether capacity is available and what upgrades cost.</div></details>
+<details><summary>Where does the data come from?</summary><div class="a">Federal EIA power plant reports (via the open PUDL project), Vibrant Clean Energy county solar and wind profiles, NREL's cost baseline and the US Census. See <a href="#method">How it works</a>.</div></details>
+<details><summary>Is the score a probability of success?</summary><div class="a">No. It's a ranking of counties against each other on the factors you weight. No model has been calibrated on project outcomes yet.</div></details>
+</div>
+</section>
+
+
+<section class="view" id="v-map">
+<div class="vh">
+<h1>Where could new clean power <em>make sense?</em></h1>
+<p class="lead">Pick a technology, tell Landlight what matters to you, and every US county is ranked.</p><div class="explain"><b>What am I looking at?</b> Darker green counties rank higher for the technology you picked. Dots show existing large power plants and fossil plants that are retiring. <b>Click any county</b> to see why it ranks there, what could go wrong, and what to check next.</div>
+</div>
+<div class="seg" id="techSeg" role="group" aria-label="Technology">
+<button data-t="solar" aria-pressed="true">Solar farms</button><button data-t="wind" aria-pressed="false">Wind farms</button><button data-t="storage" aria-pressed="false">Battery storage</button>
+</div>
+<div class="layers" id="layers">
+<label><input type="checkbox" data-l="plants" checked><span class="dot" style="background:var(--ink)"></span>Existing large power plants</label>
+<label><input type="checkbox" data-l="retire" checked><span class="dot" style="background:var(--copper)"></span>Fossil plants retiring or retired</label>
+<label><input type="checkbox" data-l="wd"><span class="dot" style="background:var(--mag)"></span>Cancelled projects</label>
+<label><input type="checkbox" data-l="pipe"><span class="dot" style="background:var(--teal)"></span>Projects being built or planned</label>
+</div>
+<div class="mapwrap">
+<div>
+<div class="mapbox" id="mapbox">
+<svg id="mapsvg" viewBox="0 0 975 610" role="img" aria-label="Map of US counties shaded by opportunity score"><g id="zoomg"><g id="cg"></g><path class="st" id="stp"/><g id="pg"></g></g></svg>
+<div class="mapctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="font-size:15px">⌂</button></div>
+<div class="legend"><b id="legT">Solar opportunity score</b><div class="ramp"></div><div style="display:flex;justify-content:space-between;width:180px"><span>Bottom</span><span>Top counties</span></div><div class="small" style="margin-top:4px">Grey: no data or screened out</div></div>
+<div class="tip" id="tip"></div>
+</div>
+<p class="small">Scores compare counties with each other. They are a starting point for research, not a judgement that any piece of land can be developed. Data: EIA-860/860M via PUDL, Vibrant Clean Energy county resource profiles, US Census.</p>
+</div>
+<div class="side">
+<div class="card" id="detail"><h3>Click a county</h3><p class="small">You'll see its score, the reasons behind it, open risks and suggested next steps.</p><h3 style="margin-top:14px">Top counties right now</h3><ol class="rank" id="toplist"></ol></div>
+<div class="card">
+<h3>What matters to you?</h3>
+<p class="small">Slide to change how much each factor counts. The map updates instantly.</p>
+<div id="weights"></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="wreset">Reset</button><select id="stateFilter" aria-label="Limit to a state" style="flex:1"><option value="">All states</option></select></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-revisit">
+<div class="vh"><h1>Cancelled projects worth <em>a second look</em></h1>
+<p class="lead">These are proposed power projects that dropped off the federal planned-projects list (EIA-860M) without ever being built. For each one, Landlight checks what has changed nearby since: new projects of the same kind finished, fossil plants retiring, and current activity.</p></div>
+<div class="note">A project leaving the list does not mean its land is free, its rights have expired, or its grid problems are solved. Reasons for cancellation are not in this data. Treat each row as a lead for research.</div>
+<div class="kpis" id="wdK"></div>
+<div class="filters">
+<label>Technology<select id="wdTech"><option value="ren">Solar, wind & batteries</option><option value="solar">Solar</option><option value="wind">Wind</option><option value="storage">Batteries</option><option value="all">All technologies</option></select></label>
+<label>State<select id="wdState"><option value="">All states</option></select></label>
+<label>Sort by<select id="wdSort"><option value="sig">Strongest change signal</option><option value="mw">Size</option><option value="last">Most recently dropped</option></select></label>
+<label style="flex:1">Search<input type="search" id="wdQ" placeholder="Project, county or company"></label>
+</div>
+<div class="scroll tbl"><table class="stack" id="wdT"><thead><tr><th>Project</th><th>Where</th><th>Size</th><th>On the list</th><th>What changed nearby</th><th>Signal</th></tr></thead><tbody></tbody></table></div>
+<p class="small" id="wdMore"></p>
+</section>
+
+<section class="view" id="v-changes">
+<div class="vh"><h1>What changed in the <em>last 12 months</em></h1>
+<p class="lead">Landlight reads the monthly federal power plant report and flags events that can change where projects make sense: new proposals, cancellations, delays, and fossil plants announcing retirement dates.</p></div>
+<div class="kpis" id="evK"></div>
+<div class="grid2">
+<div>
+<div class="filters">
+<label>Kind of change<select id="evType"><option value="">Everything</option><option value="new">New proposals</option><option value="dropped">Dropped proposals</option><option value="delay">Delays</option><option value="retire">Retirement dates set or changed</option></select></label>
+<label>State<select id="evState"><option value="">All states</option></select></label>
+<label><span>&nbsp;</span><span style="display:flex;gap:6px;align-items:center;min-height:44px;color:var(--ink)"><input type="checkbox" id="evWatch"> Only my watchlist</span></label>
+</div>
+<div id="evList"></div><p class="small" id="evMore"></p>
+</div>
+<div><div class="card"><h3>My watchlist</h3><p class="small">Star counties from the map. Changes within 50 km of them show up here. Saved in this browser only.</p><div id="watch"></div></div></div>
+</div>
+</section>
+
+<section class="view" id="v-economics">
+<div class="vh"><h1>Run the <em>numbers</em></h1>
+<p class="lead">A quick, screening-level look at whether a project could pay off. Defaults come from NREL's 2025 Annual Technology Baseline (moderate case, 2026). Land, grid and price inputs are your assumptions: replace them with local quotes.</p></div>
+<div class="note">This is not an investment-grade valuation. Grid upgrade costs in particular are unknown until the utility completes a formal interconnection study.</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card">
+<div class="seg" id="ecoTech" style="margin-bottom:12px"><button data-t="solar" aria-pressed="true">Solar</button><button data-t="wind" aria-pressed="false">Wind</button><button data-t="storage" aria-pressed="false">Battery</button></div>
+<p class="small" id="ecoFrom"></p>
+<div class="fields" id="ecoF"></div>
+<h3 style="margin-top:16px">Compare two sites</h3>
+<p class="small">Cheap land can lose to pricier land when the grid connection is costly. Enter a second site to compare.</p>
+<div class="fields" id="ecoB"></div>
+</div>
+<div>
+<div class="kpis" id="ecoK"></div>
+<div class="card"><h3>What moves the answer most</h3><p class="small">Change in Site A's net present value when each input is 20% worse or better.</p><div id="tornado"></div></div>
+<div class="card" style="margin-top:12px"><h3>Site A vs Site B</h3><div id="cmp"></div></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-rules">
+<div class="vh"><h1>Local rules <em>reader</em></h1>
+<p class="lead">Paste text from a county meeting agenda, minutes, zoning ordinance or public notice. Landlight's AI pulls out what matters for solar, wind or battery projects and whether it is proposed, adopted or in effect.</p></div>
+<div class="note">AI summaries are not legal advice. Always read the official document and confirm with the county or a land-use attorney.</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card">
+<label class="small" for="rTxt">Document text</label>
+<textarea id="rTxt" rows="12" placeholder="Paste the agenda item, ordinance section or minutes here…"></textarea>
+<div class="fields" style="margin-top:10px"><label>Link to the official document<input type="text" id="rUrl" placeholder="https://…"></label></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pri" id="rGo">Extract key facts</button><span class="small" id="rStat"></span></div>
+</div>
+<div><div id="rOut"></div><h3 style="margin-top:16px">Saved items</h3><div id="rSaved" class="small">None yet.</div></div>
+</div>
+</section>
+
+<section class="view" id="v-ask">
+<div class="vh"><h1>Ask <em>Landlight</em></h1>
+<p class="lead">Ask about a state, a county, cancelled projects or retiring plants. Answers come only from Landlight's data, and say so when the data can't answer.</p></div>
+<div class="card">
+<div class="chips" id="sugg"></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<form id="askF" style="display:flex;gap:8px;margin-top:10px"><input type="text" id="askQ" placeholder="e.g. Which Texas counties look best for batteries, and why?" aria-label="Your question"><button class="pri">Ask</button></form>
+<p class="small hide" id="askNo">The AI assistant isn't connected on this public version yet. Everything else on the site works; see How it works for what's coming.</p>
+</div>
+</section>
+
+<section class="view" id="v-method">
+<div class="vh"><h1>How Landlight <em>works</em></h1>
+<p class="lead">Landlight looks for places that may be becoming attractive for clean power because something changed: a fossil plant is retiring, a cancelled project's obstacle may have moved, or the local pipeline is thin. It combines public data, scores counties in the open, and tells you what it doesn't know.</p></div>
+<div class="grid3">
+<div class="card"><h3>1. Screen</h3><p>Every county gets a score from resource quality, nearness to existing large power plants, population density, retiring fossil capacity nearby, how crowded the local project pipeline is, and past cancelled projects.</p></div>
+<div class="card"><h3>2. Explain</h3><p>Each score shows its parts, the data behind it, what's missing, and the next due-diligence steps. You control the weights.</p></div>
+<div class="card"><h3>3. Watch</h3><p>Monthly federal data is compared month to month to spot new proposals, cancellations, delays and retirements near places you follow.</p></div>
+</div>
+<h2 style="margin-top:28px">Data sources</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>What Landlight uses</th><th>Resolution</th><th>Updated</th><th>Licence</th></tr></thead><tbody id="srcT"></tbody></table></div>
+<h2 style="margin-top:28px">Scoring, factor by factor</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>How it's measured</th><th>Type</th></tr></thead><tbody>
+<tr><td>Resource</td><td>Average 2024 hourly capacity factor for utility solar or onshore wind in the county (Vibrant Clean Energy RARE profiles), ranked against all counties. Not used for batteries.</td><td>Preference</td></tr>
+<tr><td>Grid nearness</td><td>Distance from the county's internal point to the nearest existing plant of 100 MW or more, plus large-plant capacity within 50 km. A proxy for transmission nearby. It says nothing about available interconnection capacity.</td><td>Preference (proxy)</td></tr>
+<tr><td>Open land</td><td>People per km² (2010 Census), lower ranks higher. Counties above 1,000 people per km² are screened out; above 300 they are flagged.</td><td>Hard exclusion + preference</td></tr>
+<tr><td>Reuse potential</td><td>Fossil capacity within 80 km that retired since 2019 or has a planned retirement date. Retiring plants can free grid connections and land, which is a hypothesis to check, not a given.</td><td>Preference</td></tr>
+<tr><td>Less crowded</td><td>Capacity of projects currently planned in the county (EIA-860M). More planned capacity means more competition for land and grid.</td><td>Preference</td></tr>
+<tr><td>Second look</td><td>Capacity of planned projects in the county that dropped off EIA-860M without being built. Shows past developer interest. The original obstacle may or may not have changed.</td><td>Preference</td></tr>
+</tbody></table></div>
+<p>Each factor is turned into a 0–100 percentile across counties, then combined using your weights. Scores are relative rankings, not probabilities of success. No model in Landlight has yet been trained or calibrated on historical project outcomes, so none is presented as a probability.</p>
+<h2 style="margin-top:28px">What Landlight does not know yet</h2>
+<ul class="clean">
+<li>Parcel boundaries, ownership and land prices. No parcel data is loaded, so nothing is shown below county level.</li>
+<li>Substations, transmission lines and hosting capacity. Existing large plants stand in as a rough proxy.</li>
+<li>Wetlands, flood zones, protected areas, critical habitat, slope and cropland quality.</li>
+<li>Zoning, moratoria and setbacks. The Local rules reader helps you capture them one document at a time.</li>
+<li>Full interconnection queues (Berkeley Lab "Queued Up", ISO queues). EIA-860M covers only projects far enough along to be reported, so smaller and early-stage withdrawals are missing.</li>
+<li>Alaska, Hawaii and territories lack resource data here and are left grey for solar and wind.</li>
+</ul>
+<h2 style="margin-top:28px">Built for the next step</h2>
+<p>The prototype is designed to add parcel data for a case-study region, HIFLD/OpenStreetMap transmission, FEMA, NWI and PAD-US layers, and a backtest that scores counties using only data available at a past date (to avoid look-ahead bias) and checks it against which projects were later built or cancelled.</p>
+</section>
+</main>
+<footer>Landlight · Screening-level research tool. Not legal, engineering or investment advice. Data as of <span id="asof"></span>.</footer>
+</div></div>
+
+<script src="lib/geo.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>n==null||isNaN(n)?'–':Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=n=>(n<0?'−$':'$')+(Math.abs(n)>=1e6?fmt(Math.abs(n)/1e6,1)+'M':fmt(Math.abs(n)));
+const ST={'01':'AL','02':'AK','04':'AZ','05':'AR','06':'CA','08':'CO','09':'CT','10':'DE','11':'DC','12':'FL','13':'GA','15':'HI','16':'ID','17':'IL','18':'IN','19':'IA','20':'KS','21':'KY','22':'LA','23':'ME','24':'MD','25':'MA','26':'MI','27':'MN','28':'MS','29':'MO','30':'MT','31':'NE','32':'NV','33':'NH','34':'NJ','35':'NM','36':'NY','37':'NC','38':'ND','39':'OH','40':'OK','41':'OR','42':'PA','44':'RI','45':'SC','46':'SD','47':'TN','48':'TX','49':'UT','50':'VT','51':'VA','53':'WA','54':'WV','55':'WI','56':'WY'};
+const SN={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+const TN={solar:'Solar',wind:'Wind',storage:'Battery storage',gas:'Gas',other:'Other'};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('landlight:'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('landlight:'+k,JSON.stringify(v))}catch(e){}}};
+function hav(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742.0176*Math.asin(Math.sqrt(x))}
+
+let D,COUNTIES=[],byF={},topo,proj,S={tech:'solar',sel:null,state:''};
+const FACT=[
+ {k:'res',n:'Sun or wind quality',d:30},{k:'grid',n:'Near existing big plants',d:25},{k:'land',n:'Open, less crowded land',d:20},
+ {k:'reuse',n:'Retiring fossil plants nearby',d:10},{k:'crowd',n:'Fewer competing projects',d:10},{k:'again',n:'Past cancelled projects',d:5}];
+let W=store.get('weights',Object.fromEntries(FACT.map(f=>[f.k,f.d])));
+
+async function getJSON(u,lab){
+ const r=await fetch(u);const rd=r.body.getReader();let got=0,ch=[];
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#prog').textContent=lab+' '+fmt(got/1e6,1)+' MB'}
+ return JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));
+}
+function pctRank(arr,get){const v=arr.map(get).filter(x=>x!=null).sort((a,b)=>a-b);const n=v.length;
+ return x=>{if(x==null)return null;let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;v[m]<x?lo=m+1:hi=m}let h=lo;while(h<n&&v[h]===x)h++;return 100*((lo+h)/2)/n}}
+
+function scene(){
+ const W=1600,H=900,o=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const hill=(y0,amp,f,ph,fill)=>{let d=`M0 ${H} L0 ${y0}`;for(let x=0;x<=W;x+=20)d+=` L${x} ${(y0-amp*Math.sin(x/f+ph)-amp*.4*Math.sin(x/(f*.37)+ph*2)).toFixed(1)}`;return `<path d="${d} L${W} ${H}Z" fill="${fill}"/>`};
+ const yAt=(y0,amp,f,ph,x)=>y0-amp*Math.sin(x/f+ph)-amp*.4*Math.sin(x/(f*.37)+ph*2);
+ o.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9fb4"/><stop offset=".5" stop-color="#c9d6c4"/><stop offset=".78" stop-color="#f2d6a2"/><stop offset="1" stop-color="#f6c98a"/></linearGradient>
+ <radialGradient id="sun" cx="0.72" cy="0.5" r="0.45"><stop offset="0" stop-color="#fff3d1" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe0a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffe0a3" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3c4"/><stop offset=".45" stop-color="#2f4d72"/><stop offset="1" stop-color="#1c3150"/></linearGradient>
+ <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcae" stop-opacity="0"/><stop offset="1" stop-color="#f3dcae" stop-opacity=".55"/></linearGradient></defs>`);
+ o.push(`<rect width="${W}" height="${H}" fill="url(#sky)"/><rect width="${W}" height="${H}" fill="url(#sun)"/><circle cx="1150" cy="455" r="46" fill="#fff6dc"/>`);
+ o.push(`<g class="cloud" opacity=".7">`+[[220,150,1.2],[640,110,.8],[1320,190,1],[980,80,.7]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fbf4e4"><ellipse cx="0" cy="0" rx="90" ry="18"/><ellipse cx="40" cy="-12" rx="55" ry="20"/><ellipse cx="-35" cy="-6" rx="40" ry="14"/></g>`).join('')+`</g>`);
+ o.push(hill(520,26,260,1.3,'#9fb39a'));
+ // wind turbines on far ridge
+ const tur=[[180,.7],[330,.85],[470,.62],[1380,.8],[1500,.66],[620,.55]];
+ for(const[x,s]of tur){const y=yAt(560,30,300,.4,x),h=150*s;o.push(`<g opacity=".92"><path d="M${x-2.4*s} ${y} L${x-1.1*s} ${y-h} L${x+1.1*s} ${y-h} L${x+2.4*s} ${y}Z" fill="#f4f2ea"/><g transform="translate(${x} ${y-h})"><g class="rotor" style="animation-duration:${5+rnd()*4}s;transform-origin:0 0">${[0,120,240].map(a=>`<path transform="rotate(${a+rnd()*20})" d="M0 0 L${-3*s} ${-8*s} L0 ${-68*s} L${2.2*s} ${-8*s}Z" fill="#fbfaf4"/>`).join('')}</g><circle r="${3.2*s}" fill="#e9e6da"/></g></g>`)}
+ o.push(hill(560,30,300,.4,'#86a07a'));
+ // transmission line
+ const tw=[[90,640],[520,615],[950,628],[1380,600],[1700,610]];
+ let line='';for(let i=0;i<tw.length-1;i++){const[a,b]=tw[i],[c,d]=tw[i+1];for(const dy of[-88,-74]){line+=`<path d="M${a} ${b+dy} Q${(a+c)/2} ${(b+d)/2+dy+28} ${c} ${d+dy}" stroke="#3b4a44" stroke-width="1.2" fill="none" opacity=".55"/>`}}
+ o.push(hill(640,22,210,2.1,'#6f8f5a'));
+ for(const[x,y]of tw)o.push(`<path d="M${x-14} ${y} L${x-3} ${y-90} L${x+3} ${y-90} L${x+14} ${y} M${x-22} ${y-86} L${x+22} ${y-86} M${x-18} ${y-72} L${x+18} ${y-72} M${x-10} ${y-40} L${x+10} ${y-60} M${x+10} ${y-40} L${x-10} ${y-60}" stroke="#3b4a44" stroke-width="2" fill="none" opacity=".75"/>`);
+ o.push(line);
+ o.push(`<rect y="420" width="${W}" height="300" fill="url(#haze)"/>`);
+ o.push(hill(700,18,330,.9,'#5a7c45'));
+ // solar field in perspective
+ const vx=980,vy=470;
+ for(let r=0;r<11;r++){const t=r/10,y=700+Math.pow(t,1.6)*230,hh=6+t*22,gap=4+t*14;const spread=(y-vy)/(900-vy);
+  for(let c=-7;c<=7;c++){const x0=vx+(c-.45)*640*spread*.32,x1=vx+(c+.45)*640*spread*.32;if(x1<-50||x0>W+50)continue;
+   o.push(`<path d="M${x0.toFixed(1)} ${y.toFixed(1)} L${x1.toFixed(1)} ${y.toFixed(1)} L${(x1+2*spread).toFixed(1)} ${(y+hh).toFixed(1)} L${(x0-2*spread).toFixed(1)} ${(y+hh).toFixed(1)}Z" fill="url(#pv)" stroke="#a9c3db" stroke-width="${.4+t}" stroke-opacity=".5"/>`)}
+  o.push(`<rect x="0" y="${(y+hh).toFixed(1)}" width="${W}" height="${gap.toFixed(1)}" fill="#4c6b3a" opacity=".55"/>`)}
+ o.push(`<path d="M0 ${H} L0 860 Q400 820 800 850 T1600 840 L1600 ${H}Z" fill="#2f4a28"/>`);
+ $('#scene').innerHTML=o.join('');
+}
+
+function prep(){
+ const ix=Object.fromEntries(D.Ccols.map((c,i)=>[c,i]));
+ COUNTIES=D.C.map(r=>{const o={};for(const k in ix)o[k]=r[ix[k]];o.abbr=ST[o.fips.slice(0,2)];return o}).filter(o=>o.abbr);
+ for(const c of COUNTIES)byF[c.fips]=c;
+ const pS=pctRank(COUNTIES,c=>c.sol),pW=pctRank(COUNTIES,c=>c.win),pD=pctRank(COUNTIES,c=>-c.dbig),pM=pctRank(COUNTIES,c=>c.mw50),
+  pL=pctRank(COUNTIES,c=>-c.dens),pR=pctRank(COUNTIES.filter(c=>c.ret80>0),c=>c.ret80),pC=pctRank(COUNTIES,c=>-c.pp_mw),pA=pctRank(COUNTIES.filter(c=>c.wd_mw>0),c=>c.wd_mw);
+ for(const c of COUNTIES){c.p={sol:pS(c.sol),win:pW(c.win),grid:.6*pD(-c.dbig)+.4*pM(c.mw50),land:pL(-c.dens),reuse:c.ret80>0?pR(c.ret80):0,crowd:pC(-c.pp_mw),again:c.wd_mw>0?pA(c.wd_mw):0}}
+ proj=d3.geoAlbersUsa().scale(1300).translate([487.5,305]);
+}
+function comps(c,t){
+ const res=t==='solar'?c.p.sol:t==='wind'?c.p.win:null;
+ return {res,grid:c.p.grid,land:c.p.land,reuse:c.p.reuse,crowd:c.p.crowd,again:c.p.again};
+}
+function score(c,t=S.tech){
+ if(c.dens>1000)return {s:null,why:'Mostly urban (over 1,000 people per km²)'};
+ const v=comps(c,t);if(t!=='storage'&&v.res==null)return {s:null,why:'No resource data for this county'};
+ let s=0,w=0;for(const f of FACT){const x=v[f.k];if(x==null||!W[f.k])continue;s+=x*W[f.k];w+=W[f.k]}
+ return {s:w?s/w:0,v};
+}
+const RAMP=['#f1efdc','#e2e8c0','#ccdb9e','#adc77a','#8bb05a','#6a9443','#4f7d33','#2d5a2b','#173d24'];
+function col(s){if(s==null)return 'color-mix(in srgb,var(--ink) 12%,var(--land))';return RAMP[Math.min(8,Math.floor(s/100*9))]}
+
+// ---------- map ----------
+let feats=[],pathEls={};
+function drawMap(){
+ const path=d3.geoPath();
+ feats=topojson.feature(topo,topo.objects.counties).features;
+ $('#cg').innerHTML=feats.map(f=>`<path class="c" data-f="${f.id}" d="${path(f)}"/>`).join('');
+ $('#stp').setAttribute('d',path(topojson.mesh(topo,topo.objects.states,(a,b)=>a!==b))+path(topojson.feature(topo,topo.objects.nation)));
+ for(const el of $$('#cg path'))pathEls[el.dataset.f]=el;
+ const cg=$('#cg'),tip=$('#tip'),box=$('#mapbox');
+ cg.addEventListener('mousemove',e=>{const f=e.target.dataset?.f;if(!f){tip.style.display='none';return}const c=byF[f];if(!c)return;const sc=score(c);
+  tip.textContent=`${c.county}, ${c.abbr} · ${sc.s==null?sc.why:'Score '+Math.round(sc.s)}`;const b=box.getBoundingClientRect();tip.style.display='block';
+  tip.style.left=Math.min(e.clientX-b.left+12,b.width-200)+'px';tip.style.top=(e.clientY-b.top+12)+'px'});
+ cg.addEventListener('mouseleave',()=>tip.style.display='none');
+ cg.addEventListener('click',e=>{if(moved)return;const f=e.target.dataset?.f;if(f&&byF[f])select(f)});
+ zoomSetup();
+}
+let VB=[0,0,975,610],moved=false;
+function setVB(){$('#mapsvg').setAttribute('viewBox',VB.join(' '));const k=975/VB[2];$$('#pg circle').forEach(c=>c.setAttribute('r',c.dataset.r/Math.sqrt(k)))}
+function zoomAt(f,cx,cy){const w=Math.min(975,Math.max(60,VB[2]/f)),h=w*610/975;cx??=VB[0]+VB[2]/2;cy??=VB[1]+VB[3]/2;const rx=(cx-VB[0])/VB[2],ry=(cy-VB[1])/VB[3];VB=[cx-rx*w,cy-ry*h,w,h];setVB()}
+function zoomSetup(){
+ const svg=$('#mapsvg');const pt=e=>{const b=svg.getBoundingClientRect();return[VB[0]+(e.clientX-b.left)/b.width*VB[2],VB[1]+(e.clientY-b.top)/b.height*VB[3]]};
+ svg.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=pt(e);zoomAt(e.deltaY<0?1.25:0.8,x,y)},{passive:false});
+ let drag=null;const ptrs=new Map();let pinch=null;
+ svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,e);moved=false;drag={x:e.clientX,y:e.clientY,vb:[...VB]};if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;ptrs.set(e.pointerId,e);
+  if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);zoomAt(d/pinch);pinch=d;moved=true;return}
+  const b=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/b.width*drag.vb[2],dy=(e.clientY-drag.y)/b.height*drag.vb[3];
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4){moved=true;svg.setPointerCapture?.(e.pointerId)}
+  if(moved){VB=[drag.vb[0]-dx,drag.vb[1]-dy,VB[2],VB[3]];setVB()}});
+ const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ $('#zin').onclick=()=>zoomAt(1.5);$('#zout').onclick=()=>zoomAt(1/1.5);$('#zreset').onclick=()=>{VB=[0,0,975,610];setVB()};
+}
+function paint(){
+ const sc={};for(const c of COUNTIES)if(!S.state||c.abbr===S.state)sc[c.fips]=score(c).s;const srt=Object.values(sc).filter(x=>x!=null).sort((a,b)=>a-b),rk=pctRank(srt.map(x=>({x})),o=>o.x);
+ for(const f in pathEls){const c=byF[f];const s=c?sc[f]:null;pathEls[f].style.fill=col(s==null?null:rk(s));pathEls[f].style.opacity=c&&S.state&&c.abbr!==S.state?.35:1}
+ $('#legT').textContent=TN[S.tech]+' opportunity score';
+ topList();
+}
+function layersDraw(){
+ const on=Object.fromEntries($$('#layers input').map(i=>[i.dataset.l,i.checked]));const out=[];
+ const P=(lat,lon,r,fill,stroke,title)=>{const p=proj([lon,lat]);if(!p)return;out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" data-r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1"><title>${esc(title)}</title></circle>`)};
+ if(on.plants)for(const p of D.P)if(p[5]>=100)P(p[3],p[4],Math.max(1.2,Math.sqrt(p[5])/16),'color-mix(in srgb,var(--ink) 60%,transparent)','none',`${p[1]} (${p[2]}) · ${fmt(p[5])} MW ${p[6]} · existing`);
+ if(on.retire){for(const r of D.RR)if(r[5]>=50)P(r[3],r[4],Math.max(2,Math.sqrt(r[5])/9),'none','#c26a1f',`${r[1]} (${r[2]}) · ${fmt(r[5])} MW ${r[7]} retired ${r[6]}`);
+  for(const r of D.RP)P(r[2],r[3],Math.max(2,Math.sqrt(r[4])/9),'#c26a1f','none',`${r[1]} · ${fmt(r[4])} MW ${r[6]} planned retirement ${r[5]}`)}
+ if(on.wd)for(const w of D.W)if(['solar','wind','storage'].includes(w[1]))P(w[5],w[6],Math.max(1.8,Math.sqrt(w[7])/7),'var(--mag)','none',`${w[2]} (${w[4]}, ${w[3]}) · ${fmt(w[7])} MW ${TN[w[1]]} · dropped ${String(w[10]).slice(0,7)}`);
+ if(on.pipe)for(const a of D.A)if(['solar','wind','storage'].includes(a[1]))P(a[5],a[6],Math.max(1.5,Math.sqrt(a[7])/8),'var(--teal)','none',`${a[2]} (${a[4]}, ${a[3]}) · ${fmt(a[7])} MW ${TN[a[1]]} · planned`);
+ $('#pg').innerHTML=out.join('');setVB();
+}
+function topList(){
+ const L=COUNTIES.filter(c=>!S.state||c.abbr===S.state).map(c=>[c,score(c).s]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('#toplist').innerHTML=L.map(([c,s],i)=>`<li data-f="${c.fips}" tabindex="0"><span class="small">${i+1}</span><b>${esc(c.county)}, ${c.abbr}</b><span style="text-align:end;font-weight:800">${Math.round(s)}</span></li>`).join('');
+}
+function select(f){
+ S.sel=f;$$('#cg path.sel').forEach(p=>p.classList.remove('sel'));pathEls[f]?.classList.add('sel');pathEls[f]?.parentNode.appendChild(pathEls[f]);
+ renderDetail();
+}
+function nearby(c){
+ const wd=D.W.filter(w=>hav(c.lat,c.lon,w[5],w[6])<=50&&['solar','wind','storage'].includes(w[1]));
+ const ret=D.RP.filter(r=>hav(c.lat,c.lon,r[2],r[3])<=80),rr=D.RR.filter(r=>hav(c.lat,c.lon,r[3],r[4])<=80);
+ const big=D.P.filter(p=>p[5]>=100).map(p=>[p,hav(c.lat,c.lon,p[3],p[4])]).sort((a,b)=>a[1]-b[1])[0];
+ const pipe=D.A.filter(a=>a[11]===c.fips);
+ return {wd,ret,rr,big,pipe};
+}
+function renderDetail(){
+ const c=byF[S.sel];if(!c)return;const sc=score(c),n=nearby(c),t=S.tech;const watch=store.get('watch',[]);const starred=watch.includes(c.fips);
+ const v=sc.v||comps(c,t);
+ const rows=FACT.filter(f=>!(f.k==='res'&&t==='storage')).map(f=>`<div class="comp"><span>${f.n}</span><div class="bar"><i style="width:${v[f.k]??0}%"></i></div><b>${v[f.k]==null?'–':Math.round(v[f.k])}</b></div>`).join('');
+ const good=[],risk=[];
+ if(t!=='storage'){const cf=t==='solar'?c.sol:c.win;if(v.res>=70)good.push(`Strong ${t} resource: about ${fmt(cf*100,1)}% average capacity factor (top ${100-Math.round(v.res)}% of counties).`);else if(v.res<35)risk.push(`Weaker ${t} resource (${fmt(cf*100,1)}% capacity factor) lowers output and revenue.`)}
+ if(n.big)(n.big[1]<25?good:risk).push(`Nearest large plant: ${n.big[0][1]} (${fmt(n.big[0][5])} MW), ${fmt(n.big[1])} km away. Being near one suggests transmission nearby, not that the grid has room.`);
+ if(c.ret80>0)good.push(`${fmt(c.ret80)} MW of fossil capacity within 80 km has retired since 2019 or plans to retire${n.ret.length?', e.g. '+n.ret.slice(0,2).map(r=>`${r[1]} (${fmt(r[4])} MW, ${r[5]})`).join(', '):''}. Retirements can free up grid connections.`);
+ if(c.pp_mw>200)risk.push(`${fmt(c.pp_mw)} MW of other projects are already planned in this county, so competition for land and grid capacity may be high.`);
+ else if(c.pp_mw===0)good.push('No other projects are currently reported as planned in this county.');
+ if(c.wd_mw>0)good.push(`${fmt(c.wd_n)} planned project(s) totalling ${fmt(c.wd_mw)} MW here were dropped without being built: someone found this area promising before. Check why they stopped.`);
+ if(c.dens>300)risk.push(`Fairly dense (${fmt(c.dens)} people per km²): less open land and more neighbours to consult.`);
+ const conf=c.sol==null?'Low':'Medium-low';
+ $('#detail').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3 style="margin:0">${esc(c.county)}, ${esc(SN[c.abbr]||c.abbr)}</h3><span class="small">${fmt(c.pop)} people · ${fmt(c.akm)} km² land</span></div><button id="star" aria-pressed="${starred}" title="Watch this county">${starred?'★ Watching':'☆ Watch'}</button></div>
+ <div style="display:flex;align-items:end;gap:12px;margin:12px 0"><span class="big">${sc.s==null?'–':Math.round(sc.s)}</span><span class="small">${sc.s==null?esc(sc.why):`${TN[t]} score out of 100,<br>compared with all US counties`}</span></div>
+ ${rows}
+ ${good.length?`<h3 style="margin-top:14px">Why it shows up</h3><ul class="clean">${good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${risk.length?`<h3>Watch out for</h3><ul class="clean">${risk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <h3>Not checked yet</h3><p class="small">Parcels and prices, substations and grid capacity, zoning and moratoria, wetlands, flood zones, habitat, farmland quality. Confidence: <b>${conf}</b> (county-level screen).</p>
+ <h3>Next steps</h3><ul class="clean"><li>Look up the county's zoning rules for ${t==='storage'?'battery storage':t+' farms'} and any moratorium; paste them into the <a href="#rules">Local rules reader</a>.</li><li>Ask the local utility or grid operator about hosting capacity near the substations serving ${n.big?esc(n.big[0][1]):'the area'}.</li><li>Screen candidate parcels against FEMA flood maps, the National Wetlands Inventory and PAD-US protected areas.</li>${c.wd_mw>0?'<li>Review the <a href="#revisit">cancelled projects</a> here and find out why they stopped.</li>':''}<li>Talk with local residents and officials early about concerns.</li></ul>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="runNums">Run the numbers here</button><button id="askHere">Ask about this county</button></div>`;
+ $('#star').onclick=()=>{let w=store.get('watch',[]);w=w.includes(c.fips)?w.filter(x=>x!==c.fips):[...w,c.fips];store.set('watch',w);renderDetail();renderWatch()};
+ $('#runNums').onclick=()=>{ECO.tech=t==='storage'?'storage':t;ECO.fips=c.fips;ecoDefaults();location.hash='economics'};
+ $('#askHere').onclick=()=>{location.hash='ask';ask(`Tell me about ${c.county}, ${c.abbr} for ${TN[t].toLowerCase()} development. What looks promising, what are the risks, and what should I check next?`)};
+}
+function weightsUI(){
+ $('#weights').innerHTML=FACT.map(f=>`<label class="w" ${f.k==='res'&&S.tech==='storage'?'style="opacity:.4"':''}><span>${f.n}</span><output id="o-${f.k}">${W[f.k]}</output><input type="range" min="0" max="50" value="${W[f.k]}" data-k="${f.k}" aria-label="${f.n}" style="grid-column:1/3"></label>`).join('');
+ $$('#weights input').forEach(i=>i.oninput=()=>{W[i.dataset.k]=+i.value;$('#o-'+i.dataset.k).textContent=i.value;store.set('weights',W);paint();if(S.sel)renderDetail()});
+}
+
+// ---------- cancelled projects ----------
+let WDN=40;
+function wdSig(w){return (w[16]>0?2:0)+(w[17]>0?1:0)+(w[18]>0?1:0)}
+function renderWD(){
+ const t=$('#wdTech').value,st=$('#wdState').value,q=$('#wdQ').value.toLowerCase(),so=$('#wdSort').value;
+ let L=D.W.filter(w=>(t==='all'||(t==='ren'?['solar','wind','storage'].includes(w[1]):w[1]===t))&&(!st||w[3]===st)&&(!q||`${w[2]} ${w[4]} ${w[8]}`.toLowerCase().includes(q)));
+ L.sort(so==='mw'?(a,b)=>b[7]-a[7]:so==='last'?(a,b)=>String(b[10]).localeCompare(a[10]):(a,b)=>wdSig(b)-wdSig(a)||b[7]-a[7]);
+ const tot=L.reduce((s,w)=>s+w[7],0);
+ $('#wdK').innerHTML=[[fmt(L.length),'projects dropped'],[fmt(tot/1000,1)+' GW','combined size'],[fmt(L.filter(w=>w[16]>0).length),'have similar projects built nearby since'],[fmt(L.filter(w=>w[14]).length),'may have been re-filed at the same site']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+ $('#wdT tbody').innerHTML=L.slice(0,WDN).map(w=>{const ch=[];if(w[16]>0)ch.push(`${fmt(w[16])} MW of ${TN[w[1]].toLowerCase()} built within 50 km since`);if(w[17]>0)ch.push(`${fmt(w[17])} MW fossil retiring/retired within 80 km`);if(w[18]>0)ch.push(`${fmt(w[18])} MW now planned within 50 km`);if(w[14])ch.push('same site has other active or built units (possible re-filing)');
+  const s=wdSig(w);return `<tr class="clk" data-f="${esc(w[15])}"><td><b>${esc(w[2])}</b><br><span class="small">${esc(w[8])}</span></td><td>${esc(w[4])}, ${esc(w[3])}</td><td>${fmt(w[7])} MW<br><span class="tag ${w[1]==='storage'?'t':w[1]==='wind'?'':'m'}">${esc(TN[w[1]])}</span></td><td class="small">${esc(String(w[9]).slice(0,7))} to ${esc(String(w[10]).slice(0,7))}${w[12]>1?`<br>start date moved ${w[12]-1}×`:''}</td><td class="small">${ch.length?esc(ch.join('; ')):'No change found in Landlight data'}</td><td>${s>=3?'<span class="tag m">Strong</span>':s>=1?'<span class="tag">Some</span>':'<span class="small">None</span>'}</td></tr>`}).join('');
+ $('#wdMore').innerHTML=(L.length>WDN?`Showing ${WDN} of ${fmt(L.length)}. <button id="wdMoreB">Show 40 more</button> `:'')+'Click a row to see its county on the map.';const mb=$('#wdMoreB');if(mb)mb.onclick=()=>{WDN+=40;renderWD()};
+}
+
+// ---------- changes ----------
+const EVN={new:'New proposal',dropped:'Dropped proposal',delay:'Delayed',retire:'Retirement date set/changed'};
+function renderEv(){
+ const t=$('#evType').value,st=$('#evState').value,onlyW=$('#evWatch').checked,watch=store.get('watch',[]).map(f=>byF[f]).filter(Boolean);
+ let L=D.E.filter(e=>(!t||e[1]===t)&&(!st||e[3]===st));
+ if(onlyW)L=L.filter(e=>watch.some(c=>hav(c.lat,c.lon,e[7],e[8])<=50));
+ const cnt=k=>D.E.filter(e=>e[1]===k&&(!st||e[3]===st));
+ $('#evK').innerHTML=['new','dropped','delay','retire'].map(k=>{const a=cnt(k);return `<div class="kpi"><div class="v">${fmt(a.length)}</div><div class="l">${EVN[k]}s · ${fmt(a.reduce((s,e)=>s+e[5],0)/1000,1)} GW</div></div>`}).join('');
+ $('#evList').innerHTML=L.slice(0,40).map(e=>`<div class="ev"><div class="small">${esc(String(e[0]).slice(0,7))}<br><span class="tag ${e[1]==='new'?'t':e[1]==='dropped'?'m':''}">${EVN[e[1]]}</span></div><div><b>${esc(e[2])}</b> · ${fmt(e[5],1)} MW ${esc(e[6])}<br><span class="small">${esc(e[4])} County, ${esc(e[3])}${e[9]&&e[9]!==e[2]?' · '+esc(e[1]==='retire'?'planned retirement '+String(e[9]).slice(0,7):'start date '+e[9]):''}</span></div></div>`).join('')||'<p class="small">No changes match.</p>';
+ $('#evMore').textContent=`Showing ${fmt(Math.min(40,L.length))} of ${fmt(L.length)}. Source: EIA-860M monthly reports through ${D.meta.eia860m.slice(0,7)}.`;
+}
+function renderWatch(){
+ const w=store.get('watch',[]);
+ $('#watch').innerHTML=w.length?w.map(f=>{const c=byF[f];if(!c)return'';const s=score(c).s;const n=D.E.filter(e=>hav(c.lat,c.lon,e[7],e[8])<=50).length;return `<div class="ev"><div><b>${s==null?'–':Math.round(s)}</b><br><span class="small">${TN[S.tech]}</span></div><div><a href="#map" data-f="${f}">${esc(c.county)}, ${c.abbr}</a><br><span class="small">${n} change${n===1?'':'s'} within 50 km in 12 months</span></div></div>`}).join(''):'<p class="small">Nothing yet. Open a county on the map and press ☆ Watch.</p>';
+}
+
+// ---------- economics ----------
+const ECO={tech:'solar',fips:null};
+const EF={
+ solar:[['mw','Size (MW)',100],['cf','Capacity factor (%)',24],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',55],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',6],['lease','Land lease ($/acre/yr)',800],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',60],['curt','Curtailment (%)',3],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
+ wind:[['mw','Size (MW)',100],['cf','Capacity factor (%)',35],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',50],['esc','Price growth (%/yr)',2],['acres','Land leased (acres/MW)',40],['lease','Land lease ($/acre/yr)',150],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',80],['curt','Curtailment (%)',5],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
+ storage:[['mw','Size (MW, 4 hours)',100],['rev','Revenue ($/kW-yr)',110],['esc','Revenue growth (%/yr)',1],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',2000],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',50],['disc','Discount rate (%)',8],['life','Life (years)',20],['itc','Tax credit (% of build cost)',0]]};
+let EV={},EB={lease:0,grid:0};
+function ecoDefaults(){
+ const t=ECO.tech,a=D.atb[t];EV={};for(const[k,,d]of EF[t])EV[k]=d;EV.capex=a.capex;EV.fom=a.fom;
+ const c=byF[ECO.fips];
+ if(c&&t!=='storage'){const cf=t==='solar'?c.sol:c.win;if(cf)EV.cf=+(cf*100).toFixed(1)}
+ EB={lease:Math.round(EV.lease*1.5),grid:Math.round(EV.grid/3)};
+ $('#ecoFrom').textContent=(c?`Capacity factor from ${c.county}, ${c.abbr} (VCE ${D.meta.vce_year} profile). `:'')+`Build and operating cost: NREL ATB 2025, ${t==='storage'?'4-hour lithium-ion':t==='solar'?'utility tracking PV':'land-based wind'}, moderate scenario. Everything else is an editable assumption.`;
+ ecoUI();
+}
+function ecoUI(){
+ $$('#ecoTech button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ECO.tech));
+ $('#ecoF').innerHTML=EF[ECO.tech].map(([k,l])=>`<label>${l}<input type="number" step="any" data-k="${k}" value="${EV[k]}"></label>`).join('');
+ $('#ecoB').innerHTML=`<label>Site B land lease ($/acre/yr)<input type="number" step="any" data-b="lease" value="${EB.lease}"></label><label>Site B grid upgrade ($/kW)<input type="number" step="any" data-b="grid" value="${EB.grid}"></label>`;
+ $$('#ecoF input').forEach(i=>i.oninput=()=>{EV[i.dataset.k]=+i.value;ecoCalc()});$$('#ecoB input').forEach(i=>i.oninput=()=>{EB[i.dataset.b]=+i.value;ecoCalc()});
+ ecoCalc();
+}
+function model(v,t){
+ const kw=v.mw*1000,yrs=v.life|0,r=v.disc/100;
+ const capex=kw*(v.capex+v.grid+v.dev)*(1-v.itc/100*v.capex/(v.capex+v.grid+v.dev));
+ const fl=[-capex];let pvE=0,pvC=capex;
+ for(let y=1;y<=yrs;y++){
+  let rev,mwh=0;
+  if(t==='storage')rev=kw*v.rev*(1+v.esc/100)**(y-1);
+  else{mwh=v.mw*8760*v.cf/100*(1-(v.curt||0)/100)*(1-(t==='solar'?.005:.002))**(y-1);rev=mwh*v.ppa*(1+v.esc/100)**(y-1)}
+  const cost=kw*v.fom*1.025**(y-1)+v.mw*v.acres*v.lease*1.02**(y-1);
+  fl.push(rev-cost);pvE+=mwh/(1+r)**y;pvC+=cost/(1+r)**y;
+ }
+ const npv=fl.reduce((s,c,i)=>s+c/(1+r)**i,0);
+ let lo=-.99,hi=1,irr=null;const f=x=>fl.reduce((s,c,i)=>s+c/(1+x)**i,0);if(f(lo)*f(hi)<0){for(let i=0;i<100;i++){const m=(lo+hi)/2;f(lo)*f(m)<=0?hi=m:lo=m}irr=(lo+hi)/2}
+ let cum=0,pb=null;for(let i=0;i<fl.length;i++){cum+=fl[i];if(cum>=0&&pb==null&&i>0)pb=i}
+ return {npv,irr,lcoe:pvE?pvC/pvE:null,pb,capex};
+}
+function ecoCalc(){
+ const t=ECO.tech,m=model(EV,t);
+ $('#ecoK').innerHTML=[[money(m.npv),'Net present value'],[m.irr==null?'–':fmt(m.irr*100,1)+'%','Internal rate of return'],[t==='storage'?'–':'$'+fmt(m.lcoe,0)+'/MWh','Levelized cost of power'],[m.pb?m.pb+' yrs':'Never','Simple payback'],[money(m.capex),'Up-front cost after credits']].map(([v,l],i)=>`<div class="kpi"><div class="v" style="${i===0?`color:${m.npv>=0?'var(--ok)':'var(--mag)'}`:''}">${v}</div><div class="l">${l}</div></div>`).join('');
+ const keys=(t==='storage'?[['rev','Revenue'],['capex','Build cost'],['grid','Grid upgrade'],['disc','Discount rate'],['lease','Land lease']]:[['ppa','Power price'],['cf','Capacity factor'],['capex','Build cost'],['grid','Grid upgrade'],['disc','Discount rate'],['lease','Land lease']]);
+ const bad=k=>['capex','grid','disc','lease','fom'].includes(k);
+ const T=keys.map(([k,l])=>{const a={...EV},b={...EV};a[k]*=bad(k)?1.2:.8;b[k]*=bad(k)?.8:1.2;return [l,model(a,t).npv-m.npv,model(b,t).npv-m.npv]}).sort((x,y)=>(y[2]-y[1])-(x[2]-x[1]));
+ const mx=Math.max(...T.map(x=>Math.max(Math.abs(x[1]),Math.abs(x[2]))))||1;
+ $('#tornado').innerHTML=T.map(([l,lo,hi])=>`<div class="comp" style="grid-template-columns:8.5em minmax(0,1fr) 5.5em"><span>${l}</span><div style="position:relative;height:16px"><i style="position:absolute;right:50%;width:${Math.abs(lo)/mx*50}%;height:100%;background:var(--mag);border-radius:4px 0 0 4px"></i><i style="position:absolute;left:50%;width:${Math.abs(hi)/mx*50}%;height:100%;background:var(--ok);border-radius:0 4px 4px 0"></i></div><span class="small">±${money(Math.max(Math.abs(lo),Math.abs(hi)))}</span></div>`).join('')+'<p class="small">Pink: 20% worse. Green: 20% better.</p>';
+ const mb=model({...EV,lease:EB.lease,grid:EB.grid},t);const better=mb.npv>m.npv;
+ $('#cmp').innerHTML=`<div class="comp" style="grid-template-columns:5em minmax(0,1fr) 6em"><span>Site A</span><div class="bar"><i style="width:${Math.max(2,Math.abs(m.npv)/Math.max(Math.abs(m.npv),Math.abs(mb.npv),1)*100)}%;background:${m.npv<0?'var(--mag)':'var(--brown)'}"></i></div><b>${money(m.npv)}</b></div><div class="comp" style="grid-template-columns:5em minmax(0,1fr) 6em"><span>Site B</span><div class="bar"><i style="width:${Math.max(2,Math.abs(mb.npv)/Math.max(Math.abs(m.npv),Math.abs(mb.npv),1)*100)}%;background:${mb.npv<0?'var(--mag)':'var(--teal)'}"></i></div><b>${money(mb.npv)}</b></div><p class="small">Bar length shows size; pink means a loss.</p><p>${better?`Site B comes out ahead by ${money(mb.npv-m.npv)} even though its land costs ${money(EB.lease)}/acre a year versus ${money(EV.lease)}, because its grid connection is cheaper.`:`Site A comes out ahead by ${money(m.npv-mb.npv)}.`}</p>`;
+}
+
+// ---------- AI ----------
+let sample=null;
+function countyFacts(c){const s=t=>{const x=score(c,t).s;return x==null?null:Math.round(x)};return {county:c.county,state:c.abbr,fips:c.fips,population:c.pop,people_per_km2:c.dens,solar_capacity_factor_pct:c.sol&&+(c.sol*100).toFixed(1),wind_capacity_factor_pct:c.win&&+(c.win*100).toFixed(1),km_to_nearest_100MW_plant:c.dbig,MW_large_plants_within_50km:c.mw50,MW_fossil_retiring_or_retired_within_80km:c.ret80,MW_planned_in_county:c.pp_mw,MW_dropped_planned_projects_in_county:c.wd_mw,scores:{solar:s('solar'),wind:s('wind'),storage:s('storage')}}}
+function findCounty(q){q=q.toLowerCase();const m=q.match(/,\s*([a-z]{2})$/);let st=m?m[1].toUpperCase():null;const nm=q.replace(/,.*$/,'').replace(/ county$/,'').trim();
+ return COUNTIES.filter(c=>c.county.toLowerCase().replace(/ county$/,'').startsWith(nm)&&(!st||c.abbr===st)).slice(0,5)}
+function stOf(s){if(!s)return null;s=s.trim();if(s.length===2)return s.toUpperCase();return Object.keys(SN).find(k=>SN[k].toLowerCase()===s.toLowerCase())||null}
+const TOOLS=[
+ {name:'find_county',description:'Look up counties by name, optionally "Name, ST". Returns facts and scores.',inputSchema:{type:'object',properties:{query:{type:'string'}},required:['query']},execute:({query})=>findCounty(query).map(countyFacts)},
+ {name:'top_counties',description:'Top-ranked counties for a technology (solar, wind, storage) using the current weights, optionally within a state (2-letter code or name).',inputSchema:{type:'object',properties:{tech:{type:'string',enum:['solar','wind','storage']},state:{type:'string'},n:{type:'number'}},required:['tech']},execute:({tech,state,n})=>{const st=stOf(state);return COUNTIES.filter(c=>!st||c.abbr===st).map(c=>[c,score(c,tech).s]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,Math.min(n||8,15)).map(([c])=>countyFacts(c))}},
+ {name:'cancelled_projects',description:'Planned projects that dropped off EIA-860M without being built, with what changed nearby. Filter by state and/or tech.',inputSchema:{type:'object',properties:{state:{type:'string'},tech:{type:'string'}}},execute:({state,tech})=>{const st=stOf(state);return D.W.filter(w=>(!st||w[3]===st)&&(!tech||w[1]===tech)).sort((a,b)=>wdSig(b)-wdSig(a)||b[7]-a[7]).slice(0,15).map(w=>({name:w[2],tech:w[1],county:w[4],state:w[3],MW:w[7],developer:w[8],first_listed:w[9],last_listed:w[10],last_status_code:w[11],same_tech_MW_built_within_50km_since:w[16],fossil_MW_retiring_within_80km:w[17],MW_planned_within_50km_now:w[18],possible_refiling:w[14]}))}},
+ {name:'retiring_plants',description:'Fossil plants with planned retirement dates or retired since 2019, optionally in a state.',inputSchema:{type:'object',properties:{state:{type:'string'}}},execute:({state})=>{const st=stOf(state);const pst=Object.fromEntries(D.P.map(p=>[p[0],p[2]]));return [...D.RP.filter(r=>!st||pst[r[0]]===st).map(r=>({plant:r[1],state:pst[r[0]],MW_retiring:r[4],planned_year:r[5],fuel:r[6]})),...D.RR.filter(r=>!st||r[2]===st).map(r=>({plant:r[1],state:r[2],MW_retired:r[5],retired_year:r[6],fuel:r[7]}))].slice(0,25)}},
+ {name:'recent_changes',description:'EIA-860M changes in the last 12 months (new, dropped, delay, retire), optionally by state.',inputSchema:{type:'object',properties:{state:{type:'string'},kind:{type:'string'}}},execute:({state,kind})=>{const st=stOf(state);return D.E.filter(e=>(!st||e[3]===st)&&(!kind||e[1]===kind)).slice(0,25).map(e=>({month:e[0],kind:e[1],project:e[2],state:e[3],county:e[4],MW:e[5],tech:e[6],detail:e[9]}))}}];
+const SYS=`You are Landlight's research assistant for renewable energy site screening in the US. Use the tools to get data; never invent numbers, parcels, owners, prices, grid capacity or legal rules. Landlight's data: EIA-860/860M (via PUDL) power plants, planned and dropped projects, retirements; Vibrant Clean Energy ${'2024'} county capacity factors; 2010 Census population. Scores are 0-100 relative county rankings, not probabilities. Proximity to large plants is a proxy, not proof of grid capacity. Landlight has no parcel, zoning, substation, wetland, flood or habitat data: say so when relevant and suggest next due-diligence steps. Be concise and plain-spoken for a non-expert. Use short paragraphs or bullets, no tables, no markdown headers.`;
+let hist=[];
+function addMsg(role,text){const d=document.createElement('div');d.className='msg '+(role==='user'?'u':'a');d.textContent=text;$('#chat').appendChild(d);$('#chat').scrollTop=1e9;return d}
+async function ask(q){
+ if(!q)return;if(!sample){addMsg('assistant','The AI assistant isn\'t connected on this public version yet. The map, cancelled projects, changes and economics all work.');return}
+ addMsg('user',q);hist.push({role:'user',content:q});const el=addMsg('assistant','Thinking…');
+ try{const r=await sample([{role:'user',content:SYS+'\n\nConversation so far follows.'},{role:'assistant',content:'Understood.'},...hist],{tools:TOOLS,cache:false,onText:({text})=>{el.textContent=text}});el.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+ catch(e){el.textContent=e.code==='rate_limited'?'Too many questions at once. Please wait a moment and try again.':e.code==='not_granted'?'The assistant isn\'t enabled for this viewer.':'Something went wrong: '+(e.message||'unknown error');hist.pop()}
+}
+$('#askF').onsubmit=e=>{e.preventDefault();const q=$('#askQ').value.trim();$('#askQ').value='';ask(q)};
+$('#sugg').innerHTML=['Which counties in Texas look best for battery storage, and why?','Are there cancelled solar projects in North Carolina worth revisiting?','What coal plants in Indiana are retiring, and where could solar replace them?','What changed in Virginia in the last year?'].map(s=>`<button>${esc(s)}</button>`).join('');
+$('#sugg').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+
+// rules reader
+function renderSaved(){const L=store.get('rules',[]);$('#rSaved').innerHTML=L.length?L.map((r,i)=>`<div class="ev"><div class="small">${esc(r.date||'')}</div><div><b>${esc(r.jurisdiction||'Unknown jurisdiction')}</b> · <span class="tag ${r.effect==='opportunity'?'t':r.effect==='constraint'?'m':''}">${esc(r.legal_status||'')}</span><br>${esc(r.proposed_action||'')}<br><button data-del="${i}" style="min-height:34px;padding:4px 10px;margin-top:4px;font-size:14px">Remove</button></div></div>`).join(''):'None yet.';
+ $$('#rSaved [data-del]').forEach(b=>b.onclick=()=>{const L=store.get('rules',[]);L.splice(+b.dataset.del,1);store.set('rules',L);renderSaved()})}
+$('#rGo').onclick=async()=>{
+ const txt=$('#rTxt').value.trim();if(!txt){$('#rStat').textContent='Paste some text first.';return}
+ if(!sample){$('#rStat').textContent='The AI reader isn\'t connected on this public version yet.';return}
+ $('#rStat').textContent='Reading…';
+ try{const v=await sample.json(`Extract facts relevant to utility-scale solar, wind or battery storage development from this local government text. Use only what the text says; use null when not stated. Return JSON with keys: jurisdiction, date, technologies (array), proposed_action, legal_status (one of "proposed","under consideration","adopted","in effect","rejected","unclear"), geographic_area, effect ("opportunity","constraint","mixed","unclear"), key_requirements (array of short strings, e.g. setbacks, size caps, decommissioning bonds), implications (one or two plain sentences for a developer), quote (the single most important sentence, verbatim).\n\nTEXT:\n${txt.slice(0,30000)}`);
+  v.url=/^https:\/\//.test($('#rUrl').value)?$('#rUrl').value:'';
+  $('#rStat').textContent='';
+  $('#rOut').innerHTML=`<div class="card"><h3>${esc(v.jurisdiction||'Jurisdiction not stated')}</h3><p><span class="tag ${v.effect==='opportunity'?'t':v.effect==='constraint'?'m':''}">${esc(v.legal_status||'unclear')}</span> <span class="small">${esc(v.date||'date not stated')} · ${esc((v.technologies||[]).join(', '))}</span></p><p><b>${esc(v.proposed_action||'')}</b></p>${(v.key_requirements||[]).length?`<ul class="clean">${v.key_requirements.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p>${esc(v.implications||'')}</p>${v.quote?`<p class="note">“${esc(v.quote)}”</p>`:''}${v.url?`<p><a href="${esc(v.url)}">Official document</a></p>`:''}<button id="rSave">Save</button></div>`;
+  $('#rSave').onclick=()=>{const L=store.get('rules',[]);L.unshift(v);store.set('rules',L.slice(0,100));renderSaved();$('#rSave').textContent='Saved'};
+ }catch(e){$('#rStat').textContent=e.code==='rate_limited'?'Please wait a moment and try again.':'Could not read that: '+(e.message||'error')}
+};
+
+// routing
+const VIEWS=['home','map','revisit','changes','economics','rules','ask','method'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a,.topbar a.l').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));if(v==='changes'){renderEv();renderWatch()}if(VIEWS.includes(h))scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+async function init(){
+ try{[topo,D]=await Promise.all([getJSON('counties.json','map'),getJSON('data.json','data')])}catch(e){$('#loading').textContent='Could not load data. Please reload.';return}
+ $('#loading').remove();prep();drawMap();weightsUI();
+ const sts=Object.keys(SN).sort((a,b)=>SN[a].localeCompare(SN[b])).map(k=>`<option value="${k}">${SN[k]}</option>`).join('');
+ for(const id of['#stateFilter','#wdState','#evState'])$(id).insertAdjacentHTML('beforeend',sts);
+ $$('#techSeg button').forEach(b=>b.onclick=()=>{S.tech=b.dataset.t;$$('#techSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));weightsUI();paint();if(S.sel)renderDetail();renderWatch()});
+ $('#wreset').onclick=()=>{W=Object.fromEntries(FACT.map(f=>[f.k,f.d]));store.set('weights',W);weightsUI();paint();if(S.sel)renderDetail()};
+ $('#stateFilter').onchange=e=>{S.state=e.target.value;paint()};
+ $$('#layers input').forEach(i=>i.onchange=layersDraw);
+ $('#toplist').onclick=e=>{const li=e.target.closest('li');if(li)select(li.dataset.f)};
+ $('#toplist').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter')select(li.dataset.f)};
+ for(const id of['#wdTech','#wdState','#wdSort'])$(id).onchange=()=>{WDN=40;renderWD()};$('#wdQ').oninput=()=>{WDN=40;renderWD()};
+ $('#wdT').onclick=e=>{const tr=e.target.closest('tr[data-f]');if(tr&&byF[tr.dataset.f]){location.hash='map';const l=$('#layers input[data-l=wd]');if(!l.checked){l.checked=true;layersDraw()}select(tr.dataset.f)}};
+ for(const id of['#evType','#evState','#evWatch'])$(id).onchange=renderEv;
+ $('#watch').onclick=e=>{const a=e.target.closest('a[data-f]');if(a)select(a.dataset.f)};
+ $$('#ecoTech button').forEach(b=>b.onclick=()=>{ECO.tech=b.dataset.t;ecoDefaults()});
+ $$('.asof2').forEach(x=>x.textContent=D.meta.eia860m.slice(0,7));$('#hs1').textContent=fmt(D.W.filter(w=>['solar','wind','storage'].includes(w[1])).length);$('#hs2').textContent=fmt(D.RP.length+D.RR.length);$('#hs3').textContent=fmt(D.E.length);
+ $('#asof').textContent=`EIA-860M ${D.meta.eia860m.slice(0,7)}, EIA-860 ${D.meta.eia_gen.slice(0,4)}`;
+ $('#srcT').innerHTML=[
+  ['EIA-860 & 860M via PUDL (Catalyst Cooperative)','Existing plants ≥20 MW, planned retirements, retirements since 2019, planned and dropped projects, monthly change history','Generator / plant point','Monthly (860M), annual (860)','Public domain (EIA); PUDL CC-BY-4.0','https://catalyst.coop/pudl/'],
+  ['Vibrant Clean Energy RARE profiles via PUDL','County average hourly capacity factor for utility solar and onshore wind, '+D.meta.vce_year,'County','Annual','CC-BY-4.0','https://catalystcoop-pudl.readthedocs.io/'],
+  ['NREL Annual Technology Baseline 2025 via PUDL','Build, grid connection and operating cost defaults for solar, wind and 4-hour batteries','National','Annual','CC-BY-4.0','https://atb.nrel.gov/'],
+  ['US Census 2010 (DP1) via PUDL','County population, land area and internal point','County','Decennial','Public domain','https://www.census.gov/'],
+  ['US Atlas (Census cartographic boundaries)','County and state outlines for the map','1:10m','Static','ISC / public domain','https://github.com/topojson/us-atlas']].map(r=>`<tr><td><a href="${r[5]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+ paint();layersDraw();renderWD();renderSaved();renderWatch();ecoDefaults();route();
+}
+scene();
+init();
+let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=$('#install');b.textContent='Install app';b.classList.remove('hide');b.onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;b.classList.add('hide')}});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+(async()=>{
+ const smp=await window.claude?.use?.('sample').catch(()=>null);sample=smp||null;if(!sample){$('#askNo').classList.remove('hide');$('#sugg').classList.add('hide');$('#askF').classList.add('hide')}
+ const dk=await window.claude?.use?.('desktop').catch(()=>null);
+ try{const st=await dk?.install?.state();if(st==='available'){const b=$('#install');b.classList.remove('hide');b.onclick=()=>dk.install.request()}else if(st==='installed'&&dk.install.open){const b=$('#install');b.textContent='Open app';b.classList.remove('hide');b.onclick=()=>dk.install.open()}}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
