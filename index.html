@@ -208,12 +208,12 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 .src{font-size:12.5px;color:var(--soft);margin-top:2px}
 .bl2 li,.dd li{margin:4px 0}
 #rzMap{width:100%;max-width:280px;height:auto;display:block;margin:6px auto}
-.rzc path{stroke:var(--panel);stroke-width:.35;cursor:pointer}
-.rzc text{font-size:3.1px;text-anchor:middle;font-family:var(--mono);pointer-events:none;font-weight:700}
+.rzc path{stroke:var(--panel);stroke-width:.8;cursor:pointer}
+.rzc text{text-anchor:middle;font-family:var(--mono);pointer-events:none;font-weight:700}
 .rzc.l0 path{fill:var(--panel2)}.rzc.l0 text{fill:var(--soft)}
 .rzc.l1 path{fill:#dbe7c4}.rzc.l2 path{fill:#9cbf68}.rzc.l1 text,.rzc.l2 text{fill:#16201b}
 .rzc.l3 path{fill:#2d5a2b}.rzc.l3 text{fill:#fff}
-.rzc.on path{stroke:var(--ink);stroke-width:1}
+.rzc.on path{stroke:var(--ink);stroke-width:2.5}
 .rzleg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);justify-content:center}
 .rzleg i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
 .fcbig{font:600 52px/1 var(--mono);letter-spacing:-.03em;margin:8px 0 4px}
@@ -296,7 +296,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <h2>Everything in <em>one place</em></h2>
 <div class="feats" style="margin-top:18px">
 <a class="feat" href="#map"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 28l7-14 6 9 4-5 4 10z" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Opportunity map</h3><p>Rank counties for six clean technologies and toggle plants, retirements and projects.</p></a>
-<a class="feat" href="#resurrect"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 29h18M15 29V19l6-5 6 5v10M21 14V9m-3 2 3-2 3 2" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Revive withdrawn projects</h3><p>Indiana pilot: every withdrawn solar, wind and battery grid request, with what changed in its county since.</p></a><a class="feat" href="#forecast"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 30a10 10 0 1 1 20 0" fill="none" stroke="var(--moss)" stroke-width="2.2"/><path d="M21 30l6-8" stroke="var(--moss)" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Odds of success</h3><p>A tested model of how often grid requests like yours actually get built, with its accuracy shown.</p></a><a class="feat" href="#revisit"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M13 21a8 8 0 1 0 3-6.2M13 11v5h5" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Second-look projects</h3><p>Projects that dropped off the federal list, and what has changed near them since.</p></a>
+<a class="feat" href="#resurrect"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 29h18M15 29V19l6-5 6 5v10M21 14V9m-3 2 3-2 3 2" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Revive withdrawn projects</h3><p>Every withdrawn solar, wind and battery grid request in the US, with what changed in its county since.</p></a><a class="feat" href="#forecast"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 30a10 10 0 1 1 20 0" fill="none" stroke="var(--moss)" stroke-width="2.2"/><path d="M21 30l6-8" stroke="var(--moss)" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Odds of success</h3><p>A tested model of how often grid requests like yours actually get built, with its accuracy shown.</p></a><a class="feat" href="#revisit"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M13 21a8 8 0 1 0 3-6.2M13 11v5h5" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Second-look projects</h3><p>Projects that dropped off the federal list, and what has changed near them since.</p></a>
 <a class="feat" href="#changes"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M10 25h6l3-9 4 15 3-6h6" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Change alerts</h3><p>A monthly feed and a watchlist of counties you care about.</p></a>
 <a class="feat" href="#economics"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 30V20M19 30V14M26 30V22M33 30V11" stroke="var(--moss)" stroke-width="3" stroke-linecap="round"/></svg><h3>Project economics</h3><p>NPV, IRR and cost per MWh with NREL defaults, and a cheap-land vs good-grid comparison.</p></a>
 <a class="feat" href="#rules"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M14 11h11l5 5v15H14z M18 20h8M18 25h8" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Local rules reader</h3><p>Paste county minutes or an ordinance and get the facts that matter, with status.</p></a>
@@ -457,19 +457,20 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 
 <section class="view" id="v-resurrect">
 <div class="vh"><h1>Revive <em>withdrawn projects</em></h1>
-<p class="lead">Thousands of clean energy projects asked to connect to the grid and then withdrew. Some failed for reasons that have since changed. For each withdrawn solar, wind and battery request in <b>Indiana</b> (the pilot state, covering parts of MISO and PJM), Landlight compares the county then and now and lists the evidence that conditions shifted.</p></div>
+<p class="lead">Thousands of clean energy projects asked to connect to the grid and then withdrew. Some failed for reasons that have since changed. For every withdrawn solar, wind and battery request in the country, Landlight compares the county then and now and lists the evidence that conditions shifted. Pick a state to start.</p></div>
 <div class="note">Withdrawal reasons are not public in this data, so every reason shows as <b>Unknown</b>. Evidence points count supporting signals; they are not a chance of success. Nothing here means land is available or a landowner wants to lease or sell.</div>
 <div class="kpis" id="rzK"></div>
 <div class="filters">
+<label>State<select id="rzSt"></select></label>
 <label>Technology<select id="rzTech"><option value="">Solar, wind and batteries</option><option value="solar">Solar (incl. solar + battery)</option><option value="wind">Wind (incl. wind + battery)</option><option value="storage">Battery storage</option></select></label>
-<label>Grid operator queue<select id="rzReg"><option value="">All</option><option value="MISO">MISO</option><option value="PJM">PJM</option><option value="LGE-KU">LG&amp;E and KU</option></select></label>
+<label>Grid operator queue<select id="rzReg"><option value="">All</option><option value="MISO">MISO</option><option value="PJM">PJM</option></select></label>
 <label>At least<select id="rzMin"><option value="0">Any evidence</option><option value="1">1+ points</option><option value="3" selected>3+ points</option><option value="5">5+ points</option></select></label>
 <label style="flex:1">Search<input type="search" id="rzQ" placeholder="County, queue ID or substation"></label>
 </div>
 <div class="rzwrap">
 <div class="rzside">
 <div class="card"><h3 style="margin:0">Where they are</h3><p class="small" style="margin:4px 0">Number in each county = withdrawn requests matching your filters. Click a county to filter; click again to clear.</p>
-<svg id="rzMap" role="img" aria-label="Map of Indiana counties with counts of withdrawn requests"></svg>
+<svg id="rzMap" role="img" aria-label="Map of the chosen state's counties with counts of withdrawn requests"></svg>
 <div class="rzleg"><span><i style="background:var(--panel2)"></i>0</span><span><i style="background:#dbe7c4"></i>1–2</span><span><i style="background:#9cbf68"></i>3–5</span><span><i style="background:#2d5a2b"></i>6+</span></div>
 <p class="small" id="rzCty" style="text-align:center;margin:6px 0 0"></p></div>
 <ol id="rzList"></ol><p class="small" id="rzMore"></p>
@@ -532,7 +533,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <li>Substations, transmission lines and hosting capacity. Existing large plants stand in as a rough proxy.</li>
 <li>Wetlands, flood zones, protected areas, critical habitat, slope and cropland quality.</li>
 <li>Zoning, moratoria and setbacks. The Local rules reader helps you capture them one document at a time.</li>
-<li>Queue data outside Indiana in the Revive view. The Berkeley Lab queue file covers the whole country, but the before-and-after analysis is a pilot for Indiana only so far. Withdrawal reasons are not public in any of it.</li>
+<li>Why queue requests were withdrawn. The Berkeley Lab file covers every state but records no reasons, and about 600 withdrawn requests have no state, so they can't be placed on the map.</li>
 <li>Alaska, Hawaii and territories lack resource data here and are left grey for solar and wind.</li>
 <li>Geothermal: no heat-flow, temperature-at-depth or enhanced-geothermal (EGS) potential maps yet (SMU heat flow, NREL/USGS assessments). The score uses nearness to operating geothermal plants, so it favors proven areas in the West.</li>
 <li>Bioenergy: no feedstock tonnage yet (DOE Billion-Ton county data, USDA crop residues, EPA landfill and manure data). The score uses existing bioenergy plants as a sign of supply chains.</li>
@@ -888,10 +889,18 @@ let RZ=null,FC=null,RZsel=null,RZcounty='',RZN=30;
 const FAMN={solar:'Solar',wind:'Wind',storage:'Battery storage'};
 function famIcon(f){return f==='solar'?'<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5"/></svg>':f==='wind'?'<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 11.5 11H.5z"/></svg>':'<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9"/></svg>'}
 function ptsBar(n){let s='';for(let i=0;i<10;i++)s+=`<i class="${i<n?'on':''}"></i>`;return `<span class="pts" title="${n} evidence points (max 10)"><span class="pb" aria-hidden="true">${s}</span><b>${n}</b><span class="sr">evidence points</span></span>`}
+let RZI=null,RZst='IN';
 async function rzLoad(){
- if(RZ){return}
+ if(RZI){return}
  $('#rzList').innerHTML='<li class="small">Loading queue data…</li>';
- try{[RZ,FC]=await Promise.all([fetch('resurrect.json').then(r=>r.json()),FC?FC:fetch('model.json').then(r=>r.json())])}catch(e){$('#rzList').innerHTML='<li class="small">Could not load the queue data. Please reload.</li>';return}
+ try{[RZI,FC]=await Promise.all([fetch('resurrect/index.json').then(r=>r.json()),FC?FC:fetch('model.json').then(r=>r.json())])}catch(e){$('#rzList').innerHTML='<li class="small">Could not load the queue data. Please reload.</li>';return}
+ $('#rzSt').innerHTML=Object.keys(RZI.states).sort((a,b)=>SN[a].localeCompare(SN[b])).map(k=>`<option value="${k}"${k===RZst?' selected':''}>${SN[k]} (${fmt(RZI.states[k].n)})</option>`).join('');
+ $('#rzSt').onchange=e=>rzState(e.target.value);
+ await rzState(RZst);
+}
+async function rzState(st){
+ RZst=st;RZcounty='';RZsel=null;RZN=30;$('#rzList').innerHTML='<li class="small">Loading '+esc(SN[st])+'…</li>';
+ try{RZ=await fetch('resurrect/'+st+'.json').then(r=>r.json())}catch(e){$('#rzList').innerHTML='<li class="small">Could not load this state. Please try again.</li>';return}
  rzMap();rzRender();
 }
 function rzFilt(useCounty=true){const t=$('#rzTech').value,r=$('#rzReg').value,m=+$('#rzMin').value,q=$('#rzQ').value.toLowerCase();
@@ -906,10 +915,10 @@ function rzRender(){
  rzMapPaint();rzDetail();
 }
 function rzMap(){
- const path=d3.geoPath(),fs=feats.filter(f=>String(f.id).startsWith('18'));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ const path=d3.geoPath(),sp=Object.keys(ST).find(k=>ST[k]===RZst),fs=feats.filter(f=>String(f.id).startsWith(sp));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  for(const f of fs){const b=path.bounds(f);x0=Math.min(x0,b[0][0]);y0=Math.min(y0,b[0][1]);x1=Math.max(x1,b[1][0]);y1=Math.max(y1,b[1][1])}
  const svg=$('#rzMap');svg.setAttribute('viewBox',`${x0-1} ${y0-1} ${x1-x0+2} ${y1-y0+2}`);
- svg.innerHTML=fs.map(f=>{const c=path.centroid(f);return `<g data-f="${f.id}" class="rzc l0"><title></title><path d="${path(f)}"/><text x="${c[0].toFixed(1)}" y="${(c[1]+1.1).toFixed(1)}"></text></g>`}).join('');
+ const fz=Math.max(x1-x0,y1-y0)/24;svg.innerHTML=fs.map(f=>{const c=path.centroid(f);return `<g data-f="${f.id}" class="rzc l0"><title></title><path vector-effect="non-scaling-stroke" d="${path(f)}"/><text font-size="${fz.toFixed(2)}" x="${c[0].toFixed(2)}" y="${(c[1]+fz*.35).toFixed(2)}"></text></g>`}).join('');
  svg.onclick=e=>{const g=e.target.closest('g[data-f]');if(!g)return;RZcounty=RZcounty===g.dataset.f?'':g.dataset.f;RZN=30;RZsel=null;rzRender()};
 }
 function rzMapPaint(){
@@ -937,12 +946,12 @@ function rzDetail(){
  const p=RZ.projects.find(x=>x.id===RZsel),el=$('#rzD');if(!p){el.innerHTML='';return}
  const asof=RZ.meta.eia860m_asof.slice(0,7);
  const ba=(lab,b,a)=>{const mx=Math.max(b??0,a??0,1);return `<div class="ba"><div class="bl">${lab}</div><div class="brow"><span>At withdrawal</span><span class="bar"><i class="hatch" style="width:${b==null?0:b/mx*100}%"></i></span><span class="bv">${b==null?'unknown':fmt(b)+' MW'}</span></div><div class="brow"><span>Now</span><span class="bar"><i class="solid" style="width:${a/mx*100}%"></i></span><span class="bv">${fmt(a)} MW</span></div></div>`};
- const reg=p.entity==='LGE-KU'?'Southeast':p.region,pr=FC&&p.mw?fcProb({region:reg,tg:tgOf(p.type),svc:svcOf(p.service),mw:p.mw,fips:p.fips}):null;
+ const reg=p.region,pr=FC&&p.mw&&FC.model.cats.region.includes(reg)?fcProb({region:reg,tg:tgOf(p.type),svc:svcOf(p.service),mw:p.mw,fips:p.fips}):null;
  el.innerHTML=`<div class="card">
 <span class="small">${esc(p.entity)} queue · ${esc(p.region)} · data confidence <b>${p.conf}</b></span>
 <h2>${famIcon(p.fam)} ${esc(p.name||('Request '+p.q_id))}</h2>${ptsBar(p.pts)}
 <h3>1 · Original request<span class="ob">Observed</span></h3>
-<dl class="kv"><dt>Technology</dt><dd>${esc(p.type)}</dd><dt>Size</dt><dd>${p.mw==null?'Unknown':fmt(p.mw,1)+' MW'}</dd><dt>County</dt><dd>${p.county?esc(p.county)+', Indiana':'Unknown (Indiana)'}</dd><dt>Grid connection point</dt><dd>${esc(p.poi||'Unknown')}</dd><dt>Entered queue</dt><dd>${p.q_date||'Unknown'}</dd><dt>Service requested</dt><dd>${esc(p.service||'Unknown')}</dd><dt>Developer</dt><dd>${esc(p.dev||'Not recorded')}</dd><dt>Furthest stage recorded</dt><dd>${esc(p.stage)}</dd></dl>
+<dl class="kv"><dt>Technology</dt><dd>${esc(p.type)}</dd><dt>Size</dt><dd>${p.mw==null?'Unknown':fmt(p.mw,1)+' MW'}</dd><dt>County</dt><dd>${p.county?esc(p.county)+', '+esc(SN[RZst]||RZst):'Unknown ('+esc(SN[RZst]||RZst)+')'}</dd><dt>Grid connection point</dt><dd>${esc(p.poi||'Unknown')}</dd><dt>Entered queue</dt><dd>${p.q_date||'Unknown'}</dd><dt>Service requested</dt><dd>${esc(p.service||'Unknown')}</dd><dt>Developer</dt><dd>${esc(p.dev||'Not recorded')}</dd><dt>Furthest stage recorded</dt><dd>${esc(p.stage)}</dd></dl>
 <h3>2 · Withdrawal<span class="ob">Observed</span></h3>
 <dl class="kv"><dt>Date</dt><dd>${p.wd_date||'Unknown'}</dd><dt>Documented reason</dt><dd><b>Unknown.</b> The Berkeley Lab data does not record why requests were withdrawn.</dd></dl>
 <h3>3 · Before and after in ${p.county?esc(p.county)+' County':'County unknown'}<span class="ob">Observed</span></h3>

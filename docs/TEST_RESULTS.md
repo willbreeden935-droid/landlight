@@ -18,7 +18,7 @@ Last run: 2026-12-13T15:50:31.673Z 67 67. Every view at both widths opens with n
 | cancelled projects table fills | Pass | 40 rows |
 | state filter limits rows to that state | Pass |  |
 | change feed fills | Pass | 40 items |
-| revive list fills (Indiana pilot) | Pass | 30 rows; first:  Solar+Battery · 800 MW |
+| revive list fills (default state Indiana) | Pass | 30 rows; first:  Solar+Battery · 800 MW |
 | Indiana county map draws 92 counties | Pass | 92 |
 | withdrawal reason shown as Unknown | Pass |  |
 | technology filter keeps only wind | Pass |  |
@@ -41,3 +41,7 @@ See MODEL_CARD.md (time-split test set, 7,861 requests).
 - Pipeline scripts are checked by their printed summaries, not unit tests.
 - Dark mode and screen readers were reviewed by eye only.
 - The AI assistant (artifact version only) needs a live model and is not tested here.
+
+
+## 2026-12-13 nationwide Revive
+`tests/smoke.js`: 80 of 80 pass. New checks: state picker lists 48 states; switching to Texas loads its list and draws 254 counties; switching to California draws 58 counties.

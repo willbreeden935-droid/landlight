@@ -6,8 +6,8 @@ Status words: **Functional** (works on real data), **Partial**, **Simulated** (i
 AUDIT.md, smoke test (48/48 passing), this roadmap, competitive analysis.
 
 ## Phase 2: flagship (done on `dev`, awaiting approval to go live)
-1. **Project Resurrection Engine, pilot: Indiana + MISO + PJM.**
-   - Done: 526 withdrawn Indiana requests from LBNL Queued Up (data through 2025). Next: extend to all MISO and PJM states, then ERCOT.
+1. **Project Resurrection Engine: nationwide.**
+   - Done: Indiana pilot (526 requests), then every state: 19,217 withdrawn requests in 48 states (2026-12-13). Next: withdrawal reasons from ISO documents where public.
    - Each candidate: original details, withdrawal date, reason or "Unknown", what changed since (EIA retirements and new builds nearby, ATB cost trend), remaining barriers, data confidence, due-diligence checklist. Ranked by evidence, never by "guaranteed viability".
 2. **Project Success Forecast.** Done (AUC 0.65; see MODEL_CARD.md). Logistic regression and gradient boosting on LBNL outcomes, time-based split (train on earlier queue entry years), censoring handled, calibration curve, Brier score. MODEL_CARD.md.
 3. **Accessibility pass.** Done for map layers and finance charts. Shapes, patterns and text labels on every map layer and chart.
@@ -23,7 +23,7 @@ AUDIT.md, smoke test (48/48 passing), this roadmap, competitive analysis.
 - Backend (DuckDB/PostGIS + small API): `/api/v1/projects/withdrawn`, `/opportunities/resurrection`, `/suitability/calculate`, `/project-finance/simulate`, `/parcels/search`.
 - Scheduled monthly refresh (PUDL, LBNL, ISO queues) with change alerts and watchlists.
 - Permitting assistant with cited ordinance passages (server-side AI key).
-- ERCOT pilot.
+- (ERCOT now included in the nationwide Revive data.)
 
 ## Needs from will
 - Optional free keys later: NREL, EIA, USDA NASS (see API_SETUP.md).

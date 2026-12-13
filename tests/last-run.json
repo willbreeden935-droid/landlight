@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T16:11:21.145Z",
+ "when": "2026-12-13T17:57:49.858Z",
  "results": [
   {
    "name": "[1360px] view #home shows",
@@ -190,6 +190,31 @@
    "name": "technology filter keeps only wind",
    "pass": true,
    "detail": ""
+  },
+  {
+   "name": "state picker lists 40+ states",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "switching to TX loads its list",
+   "pass": true,
+   "detail": "30 rows"
+  },
+  {
+   "name": "TX map draws 254 counties",
+   "pass": true,
+   "detail": "254"
+  },
+  {
+   "name": "switching to CA loads its list",
+   "pass": true,
+   "detail": "30 rows"
+  },
+  {
+   "name": "CA map draws 58 counties",
+   "pass": true,
+   "detail": "58"
   },
   {
    "name": "clicking a row selects it",

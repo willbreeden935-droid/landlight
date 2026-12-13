@@ -41,7 +41,7 @@ Other 33 states and DC: no free statewide service found. The page links to LandW
 | File | Built by | Contents |
 |---|---|---|
 | `data.json` | `pipeline/prep.py`, `assemble.py` | County metrics, plants, retirements, planned and dropped projects, change feed, ATB defaults |
-| `resurrect.json` | `pipeline/resurrect.py` | 526 withdrawn Indiana solar / wind / storage requests with evidence, barriers, before/after |
+| `resurrect/<ST>.json`, `resurrect/index.json` | `pipeline/resurrect.py ... ALL` | 19,217 withdrawn solar / wind / storage requests in 48 states (628 more have no state in the source and are left out), with evidence, barriers, before/after. Loaded one state at a time. |
 | `model.json` | `pipeline/model.py` | Logistic coefficients, test metrics, calibration, county track records |
 
 The raw LBNL workbook is not committed; only derived, cited fields are.

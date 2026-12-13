@@ -5,7 +5,7 @@ Landlight (formerly the working title "TerraScout AI") is a renewable energy sit
 Live app: https://willbreeden935-droid.github.io/landlight/
 
 ## New on the dev branch
-- **Revive withdrawn projects**: Indiana pilot of the Project Resurrection Engine on Berkeley Lab queue data (`pipeline/resurrect.py`, `resurrect.json`).
+- **Revive withdrawn projects**: Project Resurrection Engine for every state, on Berkeley Lab queue data (`pipeline/resurrect.py`, one file per state in `resurrect/`).
 - **Odds of success**: tested completion model (`pipeline/model.py`, `model.json`, `docs/MODEL_CARD.md`).
 - Docs for every master-plan deliverable are in `docs/`.
 

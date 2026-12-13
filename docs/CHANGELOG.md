@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (nationwide Revive)
+- Revive withdrawn projects now covers every state: 19,217 withdrawn requests in 48 states, with a state picker and per-state county maps (data loads one state at a time). 628 requests with no state in the source are left out and disclosed.
+- Service worker cache v6.
+
 ## 2026-12-13 (later, dev branch)
 - **New: Land and owners page** (Parcel Explorer). Click any spot in a county to see the parcel boundary, owner of record, size, value and land use, straight from the state's official public parcel service. 17 states covered (owner names in 11). Largest-parcel search per county. Sale status always "Unknown" with LandWatch and Regrid links. Mailing addresses and contact details are never shown.
 - Links to the land page from county details and from each revive candidate.

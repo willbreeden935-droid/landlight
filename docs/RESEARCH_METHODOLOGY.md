@@ -2,7 +2,9 @@
 
 County scoring is described in `METHODOLOGY.md`. This file covers the two Phase 2 features.
 
-## 1. Project Resurrection Engine (Indiana pilot)
+## 1. Project Resurrection Engine (all states)
+
+**Update 2026-12-13: now nationwide.** The same method below runs for every state (`python3 pipeline/resurrect.py ... ALL`): 19,217 withdrawn solar, wind and storage requests across 48 states, 10,803 with 3 or more evidence points. 628 withdrawn requests have no state in the LBNL file and are left out. Same-POI evidence also counts requests across a state line at the same connection point. The Indiana description below was the pilot and is kept for reference; the numbers in it are Indiana only.
 
 **Population.** Every LBNL queue request located in Indiana with status *withdrawn* and technology Solar, Solar+Battery, Wind, Wind+Battery, Battery or Other Storage: **526 requests** (283 solar, 127 wind, 116 storage; MISO 324, PJM 199, LG&E-KU 3). Indiana was chosen because it sits in both MISO and PJM and has a large fossil retirement wave.
 
