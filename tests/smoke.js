@@ -32,6 +32,9 @@ for(const w of [1360,390]){const pg=await b.newPage();await pg.setViewport({widt
   const cal=await pg.evaluate(()=>document.querySelectorAll('#fcCal circle').length);ok('calibration chart draws',cal>3,`${cal} groups`);
   await pg.evaluate(()=>location.hash='economics');const npv=await pg.evaluate(()=>document.querySelector('#ecoK .v')?.textContent);ok('economics computes an NPV',/\$/.test(npv||''),npv);
   await pg.evaluate(()=>{const i=document.querySelector('#ecoF input[data-k=ppa]');i.value='80';i.dispatchEvent(new Event('input'))});const npv2=await pg.evaluate(()=>document.querySelector('#ecoK .v')?.textContent);ok('raising the power price raises NPV',npv2!==npv,`${npv} → ${npv2}`);
+  const be=await pg.evaluate(()=>[...document.querySelectorAll('#ecoK .kpi')].find(k=>/Break-even/.test(k.textContent))?.querySelector('.v').textContent);const beN=+String(be).replace(/[^0-9.]/g,'');ok('break-even price sits between the two tested prices',beN>55&&beN<80,be);
+  const mc=await pg.evaluate(()=>document.querySelectorAll('#mc rect').length);ok('Monte Carlo histogram draws',mc>=10,`${mc} bars`);
+  await pg.evaluate(()=>{const i=document.querySelector('#ecoF input[data-k=debt]');i.value='60';i.dispatchEvent(new Event('input'))});const ds=await pg.evaluate(()=>/loan coverage/.test(document.querySelector('#ecoK').textContent));ok('a loan adds owner return and loan coverage',ds);
  }
  ok(`[${w}px] no script errors`,errs.length===0,errs.join(' | '));await pg.close()}
 await b.close();srv.close();fs.writeFileSync(path.join(ROOT,'tests','last-run.json'),JSON.stringify({when:new Date().toISOString(),results:res},null,1));process.exit(res.every(r=>r.pass)?0:1)})();

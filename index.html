@@ -307,11 +307,11 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <button data-t="solar" aria-pressed="true">Solar farms</button><button data-t="wind" aria-pressed="false">Wind farms</button><button data-t="storage" aria-pressed="false">Battery storage</button><button data-t="geothermal" aria-pressed="false">Geothermal</button><button data-t="bio" aria-pressed="false">Bioenergy</button><button data-t="hydro" aria-pressed="false">Hydropower</button>
 </div>
 <div class="layers" id="layers">
-<label><input type="checkbox" data-l="plants" checked><span class="dot" style="background:var(--ink)"></span>Existing large power plants</label>
-<label><input type="checkbox" data-l="retire" checked><span class="dot" style="background:var(--copper)"></span>Fossil plants retiring or retired</label>
-<label><input type="checkbox" data-l="wd"><span class="dot" style="background:var(--mag)"></span>Cancelled projects</label>
-<label><input type="checkbox" data-l="cleanx"><span class="dot" style="background:#d0532b"></span>Geothermal <span class="dot" style="background:#7a5bd1"></span>bioenergy <span class="dot" style="background:#1f6fb8"></span>hydro plants</label>
-<label><input type="checkbox" data-l="pipe"><span class="dot" style="background:var(--teal)"></span>Projects being built or planned</label>
+<label><input type="checkbox" data-l="plants" checked><span class="lk" data-s="circle" data-f="var(--ink)"></span>Existing large power plants (dot)</label>
+<label><input type="checkbox" data-l="retire" checked><span class="lk" data-s="circle" data-k="#c26a1f"></span>Fossil plants retired (ring) <span class="lk" data-s="diamond" data-f="#c26a1f"></span>or retiring (diamond)</label>
+<label><input type="checkbox" data-l="wd"><span class="lk" data-s="x" data-k="var(--mag)"></span>Cancelled projects (cross)</label>
+<label><input type="checkbox" data-l="cleanx"><span class="lk" data-s="up" data-f="#d0532b"></span>Geothermal <span class="lk" data-s="square" data-f="#7a5bd1"></span>bioenergy <span class="lk" data-s="down" data-f="#1f6fb8"></span>hydro plants</label>
+<label><input type="checkbox" data-l="pipe"><span class="lk" data-s="square" data-k="var(--teal)"></span>Projects being built or planned (open square)</label>
 </div>
 <div class="mapwrap">
 <div>
@@ -370,7 +370,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 
 <section class="view" id="v-economics">
 <div class="vh"><h1>Run the <em>numbers</em></h1>
-<p class="lead">A quick, screening-level look at whether a project could pay off. Defaults come from NREL's 2025 Annual Technology Baseline (moderate case, 2026). Land, grid and price inputs are your assumptions: replace them with local quotes.</p></div>
+<p class="lead">A quick, screening-level look at whether a project could pay off, including construction time, an optional loan, the break-even price and a range of outcomes. No tax credits are assumed unless you enter one. Defaults come from NREL's 2025 Annual Technology Baseline (moderate case, 2026). Land, grid and price inputs are your assumptions: replace them with local quotes.</p></div>
 <div class="note">This is not an investment-grade valuation. Grid upgrade costs in particular are unknown until the utility completes a formal interconnection study.</div>
 <div class="grid2" style="margin-top:14px">
 <div class="card">
@@ -384,6 +384,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <div>
 <div class="kpis" id="ecoK"></div>
 <div class="card"><h3>What moves the answer most</h3><p class="small">Change in Site A's net present value when each input is 20% worse or better.</p><div id="tornado"></div></div>
+<div class="card" style="margin-top:12px"><h3>Range of outcomes <span class="ob">Simulated</span></h3><div id="mc"></div></div>
 <div class="card" style="margin-top:12px"><h3>Site A vs Site B</h3><div id="cmp"></div></div>
 </div>
 </div>
@@ -608,7 +609,7 @@ function drawMap(){
  zoomSetup();
 }
 let VB=[0,0,975,610],moved=false;
-function setVB(){$('#mapsvg').setAttribute('viewBox',VB.join(' '));const k=975/VB[2];$$('#pg circle').forEach(c=>c.setAttribute('r',c.dataset.r/Math.sqrt(k)))}
+function setVB(){$('#mapsvg').setAttribute('viewBox',VB.join(' '));const k=975/VB[2];$$('#pg path.mk').forEach(c=>c.setAttribute('transform',`translate(${c.dataset.x} ${c.dataset.y}) scale(${c.dataset.r/Math.sqrt(k)})`))}
 function zoomAt(f,cx,cy){const w=Math.min(975,Math.max(60,VB[2]/f)),h=w*610/975;cx??=VB[0]+VB[2]/2;cy??=VB[1]+VB[3]/2;const rx=(cx-VB[0])/VB[2],ry=(cy-VB[1])/VB[3];VB=[cx-rx*w,cy-ry*h,w,h];setVB()}
 function zoomSetup(){
  const svg=$('#mapsvg');const pt=e=>{const b=svg.getBoundingClientRect();return[VB[0]+(e.clientX-b.left)/b.width*VB[2],VB[1]+(e.clientY-b.top)/b.height*VB[3]]};
@@ -630,15 +631,17 @@ function paint(){
  $('#legT').textContent=TN[S.tech]+' opportunity score';
  topList();
 }
+const SH={circle:'M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0Z',diamond:'M0-1.35L1.35 0 0 1.35-1.35 0Z',x:'M-1-1L1 1M1-1L-1 1',up:'M0-1.25L1.15.85H-1.15Z',down:'M0 1.25L1.15-.85H-1.15Z',square:'M-.9-.9H.9V.9H-.9Z'};
+function shapeIcon(sh,fill,stroke){return `<svg class="ico" viewBox="-1.6 -1.6 3.2 3.2" aria-hidden="true" style="width:14px;height:14px"><path d="${SH[sh]}" fill="${fill}" stroke="${stroke}" stroke-width="${sh==='x'?.6:.35}"/></svg>`}
 function layersDraw(){
  const on=Object.fromEntries($$('#layers input').map(i=>[i.dataset.l,i.checked]));const out=[];
- const P=(lat,lon,r,fill,stroke,title)=>{const p=proj([lon,lat]);if(!p)return;out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" data-r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1"><title>${esc(title)}</title></circle>`)};
- if(on.plants)for(const p of D.P)if(p[5]>=100)P(p[3],p[4],Math.max(1.2,Math.sqrt(p[5])/16),'color-mix(in srgb,var(--ink) 60%,transparent)','none',`${p[1]} (${p[2]}) · ${fmt(p[5])} MW ${p[6]} · existing`);
- if(on.retire){for(const r of D.RR)if(r[5]>=50)P(r[3],r[4],Math.max(2,Math.sqrt(r[5])/9),'none','#c26a1f',`${r[1]} (${r[2]}) · ${fmt(r[5])} MW ${r[7]} retired ${r[6]}`);
-  for(const r of D.RP)P(r[2],r[3],Math.max(2,Math.sqrt(r[4])/9),'#c26a1f','none',`${r[1]} · ${fmt(r[4])} MW ${r[6]} planned retirement ${r[5]}`)}
- if(on.cleanx)for(const q of D.PT)P(q[3],q[4],Math.max(1.4,Math.sqrt(q[5])/9),TCOL[q[0]],'none',`${q[1]} (${q[2]}) · ${fmt(q[5])} MW ${TN[q[0]].toLowerCase()} · existing`);
- if(on.wd)for(const w of D.W)if(REN.includes(w[1]))P(w[5],w[6],Math.max(1.8,Math.sqrt(w[7])/7),'var(--mag)','none',`${w[2]} (${w[4]}, ${w[3]}) · ${fmt(w[7])} MW ${TN[w[1]]} · dropped ${String(w[10]).slice(0,7)}`);
- if(on.pipe)for(const a of D.A)if(REN.includes(a[1]))P(a[5],a[6],Math.max(1.5,Math.sqrt(a[7])/8),'var(--teal)','none',`${a[2]} (${a[4]}, ${a[3]}) · ${fmt(a[7])} MW ${TN[a[1]]} · planned`);
+ const P=(lat,lon,r,sh,fill,stroke,title)=>{const p=proj([lon,lat]);if(!p)return;out.push(`<path class="mk" d="${SH[sh]}" data-x="${p[0].toFixed(1)}" data-y="${p[1].toFixed(1)}" data-r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sh==='x'?2:1.2}" vector-effect="non-scaling-stroke"><title>${esc(title)}</title></path>`)};
+ if(on.plants)for(const p of D.P)if(p[5]>=100)P(p[3],p[4],Math.max(1.2,Math.sqrt(p[5])/16),'circle','color-mix(in srgb,var(--ink) 55%,transparent)','none',`${p[1]} (${p[2]}) · ${fmt(p[5])} MW ${p[6]} · existing`);
+ if(on.retire){for(const r of D.RR)if(r[5]>=50)P(r[3],r[4],Math.max(2,Math.sqrt(r[5])/9),'circle','none','#c26a1f',`${r[1]} (${r[2]}) · ${fmt(r[5])} MW ${r[7]} retired ${r[6]}`);
+  for(const r of D.RP)P(r[2],r[3],Math.max(2,Math.sqrt(r[4])/9),'diamond','#c26a1f','none',`${r[1]} · ${fmt(r[4])} MW ${r[6]} planned retirement ${r[5]}`)}
+ if(on.cleanx)for(const q of D.PT)P(q[3],q[4],Math.max(1.4,Math.sqrt(q[5])/9),q[0]==='geothermal'?'up':q[0]==='bio'?'square':'down',TCOL[q[0]],'none',`${q[1]} (${q[2]}) · ${fmt(q[5])} MW ${TN[q[0]].toLowerCase()} · existing`);
+ if(on.wd)for(const w of D.W)if(REN.includes(w[1]))P(w[5],w[6],Math.max(1.8,Math.sqrt(w[7])/7),'x','none','var(--mag)',`${w[2]} (${w[4]}, ${w[3]}) · ${fmt(w[7])} MW ${TN[w[1]]} · dropped ${String(w[10]).slice(0,7)}`);
+ if(on.pipe)for(const a of D.A)if(REN.includes(a[1]))P(a[5],a[6],Math.max(1.5,Math.sqrt(a[7])/8),'square','none','var(--teal)',`${a[2]} (${a[4]}, ${a[3]}) · ${fmt(a[7])} MW ${TN[a[1]]} · planned`);
  $('#pg').innerHTML=out.join('');setVB();
 }
 function topList(){
@@ -723,12 +726,12 @@ function renderWatch(){
 // ---------- economics ----------
 const ECO={tech:'solar',fips:null};
 const EF={
- solar:[['mw','Size (MW)',100],['cf','Capacity factor (%)',24],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',55],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',6],['lease','Land lease ($/acre/yr)',800],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',60],['curt','Curtailment (%)',3],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
- wind:[['mw','Size (MW)',100],['cf','Capacity factor (%)',35],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',50],['esc','Price growth (%/yr)',2],['acres','Land leased (acres/MW)',40],['lease','Land lease ($/acre/yr)',150],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',80],['curt','Curtailment (%)',5],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
- geothermal:[['mw','Size (MW)',30],['cf','Capacity factor (%)',80],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',85],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',2],['lease','Land lease ($/acre/yr)',300],['grid','Grid upgrade ($/kW)',150],['dev','Exploration & permitting ($/kW)',400],['disc','Discount rate (%)',8],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
- bio:[['mw','Size (MW)',25],['cf','Capacity factor (%)',60],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',110],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',1],['lease','Land lease ($/acre/yr)',500],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',150],['disc','Discount rate (%)',8],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0]],
- hydro:[['mw','Size (MW)',10],['cf','Capacity factor (%)',43],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',75],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',300],['grid','Grid upgrade ($/kW)',150],['dev','Licensing & environmental studies ($/kW)',500],['disc','Discount rate (%)',7],['life','Life (years)',50],['itc','Tax credit (% of build cost)',0]],
- storage:[['mw','Size (MW, 4 hours)',100],['rev','Revenue ($/kW-yr)',110],['esc','Revenue growth (%/yr)',1],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',2000],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',50],['disc','Discount rate (%)',8],['life','Life (years)',20],['itc','Tax credit (% of build cost)',0]]};
+ solar:[['mw','Size (MW)',100],['cf','Capacity factor (%)',24],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',55],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',6],['lease','Land lease ($/acre/yr)',800],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',60],['curt','Curtailment (%)',3],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0],['build','Construction time (years)',1],['deg','Output decline (%/yr)',0.5],['debt','Share paid with a loan (%)',0],['rate','Loan interest (%)',6.5],['tenor','Loan length (years)',18]],
+ wind:[['mw','Size (MW)',100],['cf','Capacity factor (%)',35],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['ppa','Power price ($/MWh)',50],['esc','Price growth (%/yr)',2],['acres','Land leased (acres/MW)',40],['lease','Land lease ($/acre/yr)',150],['grid','Grid upgrade ($/kW)',150],['dev','Permitting & development ($/kW)',80],['curt','Curtailment (%)',5],['disc','Discount rate (%)',7],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0],['build','Construction time (years)',1],['deg','Output decline (%/yr)',0.2],['debt','Share paid with a loan (%)',0],['rate','Loan interest (%)',6.5],['tenor','Loan length (years)',18]],
+ geothermal:[['mw','Size (MW)',30],['cf','Capacity factor (%)',80],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',85],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',2],['lease','Land lease ($/acre/yr)',300],['grid','Grid upgrade ($/kW)',150],['dev','Exploration & permitting ($/kW)',400],['disc','Discount rate (%)',8],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0],['build','Construction time (years)',3],['deg','Output decline (%/yr)',0],['debt','Share paid with a loan (%)',0],['rate','Loan interest (%)',6.5],['tenor','Loan length (years)',18]],
+ bio:[['mw','Size (MW)',25],['cf','Capacity factor (%)',60],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',110],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',1],['lease','Land lease ($/acre/yr)',500],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',150],['disc','Discount rate (%)',8],['life','Life (years)',30],['itc','Tax credit (% of build cost)',0],['build','Construction time (years)',2],['deg','Output decline (%/yr)',0],['debt','Share paid with a loan (%)',0],['rate','Loan interest (%)',6.5],['tenor','Loan length (years)',18]],
+ hydro:[['mw','Size (MW)',10],['cf','Capacity factor (%)',43],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['vom','Fuel & variable cost ($/MWh)',0],['ppa','Power price ($/MWh)',75],['esc','Price growth (%/yr)',2],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',300],['grid','Grid upgrade ($/kW)',150],['dev','Licensing & environmental studies ($/kW)',500],['disc','Discount rate (%)',7],['life','Life (years)',50],['itc','Tax credit (% of build cost)',0],['build','Construction time (years)',3],['deg','Output decline (%/yr)',0],['debt','Share paid with a loan (%)',0],['rate','Loan interest (%)',6.5],['tenor','Loan length (years)',18]],
+ storage:[['mw','Size (MW, 4 hours)',100],['rev','Revenue ($/kW-yr)',110],['esc','Revenue growth (%/yr)',1],['capex','Build cost ($/kW)',0],['fom','Operating cost ($/kW-yr)',0],['acres','Land needed (acres/MW)',0.5],['lease','Land lease ($/acre/yr)',2000],['grid','Grid upgrade ($/kW)',100],['dev','Permitting & development ($/kW)',50],['disc','Discount rate (%)',8],['life','Life (years)',20],['itc','Tax credit (% of build cost)',0],['build','Construction time (years)',1],['deg','Usable capacity loss (%/yr)',0],['debt','Share paid with a loan (%)',0],['rate','Loan interest (%)',6.5],['tenor','Loan length (years)',18]]};
 let EV={},EB={lease:0,grid:0};
 function ecoDefaults(){
  const t=ECO.tech,a=D.atb[t];EV={};for(const[k,,d]of EF[t])EV[k]=d;EV.capex=a.capex;EV.fom=a.fom;
@@ -747,31 +750,56 @@ function ecoUI(){
  ecoCalc();
 }
 function model(v,t){
- const kw=v.mw*1000,yrs=v.life|0,r=v.disc/100;
+ const kw=v.mw*1000,yrs=v.life|0,r=v.disc/100,B=Math.max(1,Math.round(v.build||1)),deg=(v.deg||0)/100;
  const capex=kw*(v.capex+v.grid+v.dev)*(1-v.itc/100*v.capex/(v.capex+v.grid+v.dev));
- const fl=[-capex];let pvE=0,pvC=capex;
+ const fl=[],ops=[];for(let i=0;i<B;i++)fl.push(-capex/B);
+ let pvE=0,pvC=0;for(let i=0;i<B;i++)pvC+=capex/B/(1+r)**i;
  for(let y=1;y<=yrs;y++){
-  let rev,mwh=0;
-  if(t==='storage')rev=kw*v.rev*(1+v.esc/100)**(y-1);
-  else{mwh=v.mw*8760*v.cf/100*(1-(v.curt||0)/100)*(1-(t==='solar'?.005:t==='wind'?.002:0))**(y-1);rev=mwh*v.ppa*(1+v.esc/100)**(y-1)}
+  let rev,mwh=0;const i=B-1+y;
+  if(t==='storage')rev=kw*v.rev*(1+v.esc/100)**(y-1)*(1-deg)**(y-1);
+  else{mwh=v.mw*8760*v.cf/100*(1-(v.curt||0)/100)*(1-deg)**(y-1);rev=mwh*v.ppa*(1+v.esc/100)**(y-1)}
   const cost=kw*v.fom*1.025**(y-1)+v.mw*v.acres*v.lease*1.02**(y-1)+mwh*(v.vom||0)*1.02**(y-1);
-  fl.push(rev-cost);pvE+=mwh/(1+r)**y;pvC+=cost/(1+r)**y;
+  fl.push(rev-cost);ops.push(rev-cost);pvE+=mwh/(1+r)**i;pvC+=cost/(1+r)**i;
  }
- const npv=fl.reduce((s,c,i)=>s+c/(1+r)**i,0);
- let lo=-.99,hi=1,irr=null;const f=x=>fl.reduce((s,c,i)=>s+c/(1+x)**i,0);if(f(lo)*f(hi)<0){for(let i=0;i<100;i++){const m=(lo+hi)/2;f(lo)*f(m)<=0?hi=m:lo=m}irr=(lo+hi)/2}
- let cum=0,pb=null;for(let i=0;i<fl.length;i++){cum+=fl[i];if(cum>=0&&pb==null&&i>0)pb=i}
- return {npv,irr,lcoe:pvE?pvC/pvE:null,pb,capex};
+ const npvAt=(f,x)=>f.reduce((s,c,i)=>s+c/(1+x)**i,0),npv=npvAt(fl,r);
+ const irrOf=f=>{let lo=-.99,hi=1;if(npvAt(f,lo)*npvAt(f,hi)>=0)return null;for(let i=0;i<100;i++){const m=(lo+hi)/2;npvAt(f,lo)*npvAt(f,m)<=0?hi=m:lo=m}return (lo+hi)/2};
+ const irr=irrOf(fl);
+ let cum=0,pb=null;for(let i=0;i<fl.length;i++){cum+=fl[i];if(cum>=0&&pb==null&&i>=B)pb=i}
+ // optional loan: borrowed at the end of construction, repaid as an annuity
+ let eirr=null,dscr=null;const D=capex*(v.debt||0)/100;
+ if(D>0){const ir=v.rate/100,n=Math.max(1,v.tenor|0),pay=ir?D*ir/(1-(1+ir)**-n):D/n;const ef=fl.map((c,i)=>i<B?c*(1-v.debt/100):c);
+  ef[B-1]+=0;for(let y=1;y<=Math.min(n,yrs);y++){ef[B-1+y]-=pay;const d=ops[y-1]/pay;dscr=dscr==null?d:Math.min(dscr,d)}eirr=irrOf(ef)}
+ return {npv,irr,lcoe:pvE?pvC/pvE:null,pb,capex,eirr,dscr};
+}
+function breakeven(v,t){const k=t==='storage'?'rev':'ppa';let lo=0,hi=2000;const f=x=>model({...v,[k]:x},t).npv;if(f(hi)<0)return null;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m)<0?lo=m:hi=m}return (lo+hi)/2}
+function montecarlo(v,t,n=1000){
+ let seed=12345;const u=()=>(seed=(seed*16807)%2147483647)/2147483647,nz=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+ const out=[];for(let i=0;i<n;i++){const w={...v};w.capex*=Math.max(.5,1+.10*nz());w.grid*=Math.exp(.35*nz()-.06);w.fom*=Math.max(.5,1+.10*nz());
+  if(t==='storage')w.rev*=Math.max(.2,1+.15*nz());else{w.cf*=Math.max(.5,1+.07*nz());w.ppa*=Math.max(.2,1+.15*nz())}
+  out.push(model(w,t).npv)}
+ return out.sort((a,b)=>a-b);
+}
+function ecoMC(t){
+ const L=montecarlo(EV,t),q=p=>L[Math.min(L.length-1,Math.floor(p*L.length))],pos=L.filter(x=>x>0).length/L.length;
+ const lo=L[0],hi=L[L.length-1],nb=24,w=(hi-lo)/nb||1,bins=Array(nb).fill(0);for(const x of L)bins[Math.min(nb-1,Math.floor((x-lo)/w))]++;
+ const mx=Math.max(...bins),W=420,H=150,bw=W/nb;
+ const bars=bins.map((c,i)=>{const x0=lo+i*w,neg=x0+w<=0;return `<rect x="${(i*bw+1).toFixed(1)}" y="${(H-c/mx*(H-10)).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(c/mx*(H-10)).toFixed(1)}" fill="${neg?'url(#mchatch)':'var(--ink)'}" stroke="var(--ink)" stroke-width="1"><title>${money(x0)} to ${money(x0+w)}: ${c} runs</title></rect>`}).join('');
+ const zx=lo<0&&hi>0?(-lo)/(hi-lo)*W:null;
+ $('#mc').innerHTML=`<svg viewBox="0 0 ${W} ${H+24}" style="width:100%;height:auto" role="img" aria-label="Histogram of simulated net present values"><defs><pattern id="mchatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--panel)"/><rect width="2" height="6" fill="var(--ink)"/></pattern></defs>${bars}${zx==null?'':`<line x1="${zx}" x2="${zx}" y1="0" y2="${H}" stroke="var(--copper)" stroke-width="2" stroke-dasharray="4 3"/><text x="${zx+4}" y="12" font-size="11" fill="var(--soft)">$0</text>`}<text x="0" y="${H+16}" font-size="11" fill="var(--soft)">${money(lo)}</text><text x="${W}" y="${H+16}" font-size="11" text-anchor="end" fill="var(--soft)">${money(hi)}</text></svg>
+ <div class="fcm"><div><b>${Math.round(pos*100)}%</b><span>of 1,000 runs make money (NPV above $0)</span></div><div><b>${money(q(.1))}</b><span>Low case (10th percentile)</span></div><div><b>${money(q(.5))}</b><span>Middle (median)</span></div><div><b>${money(q(.9))}</b><span>High case (90th percentile)</span></div></div>
+ <p class="small">Simulated: each run redraws build cost (±10%), grid upgrade cost (wide, skewed upward), operating cost (±10%), ${t==='storage'?'revenue (±15%)':'output (±7%) and power price (±15%)'} around your inputs. These spreads are Landlight assumptions, not measured uncertainty. Striped bars = runs that lose money. Units: US dollars of NPV.</p>`;
 }
 function ecoCalc(){
- const t=ECO.tech,m=model(EV,t);
- $('#ecoK').innerHTML=[[money(m.npv),'Net present value'],[m.irr==null?'–':fmt(m.irr*100,1)+'%','Internal rate of return'],[t==='storage'?'–':'$'+fmt(m.lcoe,0)+'/MWh','Levelized cost of power'],[m.pb?m.pb+' yrs':'Never','Simple payback'],[money(m.capex),'Up-front cost after credits']].map(([v,l],i)=>`<div class="kpi"><div class="v" style="${i===0?`color:${m.npv>=0?'var(--ok)':'var(--mag)'}`:''}">${v}</div><div class="l">${l}</div></div>`).join('');
+ const t=ECO.tech,m=model(EV,t),be=breakeven(EV,t);
+ $('#ecoK').innerHTML=[[money(m.npv),'Net present value'],[m.irr==null?'–':fmt(m.irr*100,1)+'%','Internal rate of return'],[t==='storage'?'–':'$'+fmt(m.lcoe,0)+'/MWh','Levelized cost of power'],[m.pb?m.pb+' yrs':'Never','Simple payback'],[money(m.capex),'Up-front cost after credits'],[be==null?'Not reached':(t==='storage'?'$'+fmt(be,0)+'/kW-yr':'$'+fmt(be,0)+'/MWh'),t==='storage'?'Break-even revenue':'Break-even power price'],...(EV.debt>0?[[m.eirr==null?'–':fmt(m.eirr*100,1)+'%','Return to owners after loan payments'],[m.dscr==null?'–':fmt(m.dscr,2)+'×','Lowest loan coverage (cash ÷ payment)']]:[])].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+ ecoMC(t);
  const keys=(t==='storage'?[['rev','Revenue'],['capex','Build cost'],['grid','Grid upgrade'],['disc','Discount rate'],['lease','Land lease']]:[['ppa','Power price'],['cf','Capacity factor'],['capex','Build cost'],['grid','Grid upgrade'],['disc','Discount rate'],['lease','Land lease']]);
  const bad=k=>['capex','grid','disc','lease','fom'].includes(k);
  const T=keys.map(([k,l])=>{const a={...EV},b={...EV};a[k]*=bad(k)?1.2:.8;b[k]*=bad(k)?.8:1.2;return [l,model(a,t).npv-m.npv,model(b,t).npv-m.npv]}).sort((x,y)=>(y[2]-y[1])-(x[2]-x[1]));
  const mx=Math.max(...T.map(x=>Math.max(Math.abs(x[1]),Math.abs(x[2]))))||1;
- $('#tornado').innerHTML=T.map(([l,lo,hi])=>`<div class="comp" style="grid-template-columns:8.5em minmax(0,1fr) 5.5em"><span>${l}</span><div style="position:relative;height:16px"><i style="position:absolute;right:50%;width:${Math.abs(lo)/mx*50}%;height:100%;background:var(--mag);border-radius:4px 0 0 4px"></i><i style="position:absolute;left:50%;width:${Math.abs(hi)/mx*50}%;height:100%;background:var(--ok);border-radius:0 4px 4px 0"></i></div><span class="small">±${money(Math.max(Math.abs(lo),Math.abs(hi)))}</span></div>`).join('')+'<p class="small">Pink: 20% worse. Green: 20% better.</p>';
+ $('#tornado').innerHTML=T.map(([l,lo,hi])=>`<div class="comp" style="grid-template-columns:8.5em minmax(0,1fr) 5.5em"><span>${l}</span><div style="position:relative;height:16px"><i style="position:absolute;right:50%;width:${Math.abs(lo)/mx*50}%;height:100%;background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px);outline:1px solid var(--ink);outline-offset:-1px;border-radius:4px 0 0 4px"></i><i style="position:absolute;left:50%;width:${Math.abs(hi)/mx*50}%;height:100%;background:var(--ink);border-radius:0 4px 4px 0"></i></div><span class="small">±${money(Math.max(Math.abs(lo),Math.abs(hi)))}</span></div>`).join('')+'<p class="small">Left, striped: input 20% worse. Right, solid: input 20% better. Change in NPV, US dollars.</p>';
  const mb=model({...EV,lease:EB.lease,grid:EB.grid},t);const better=mb.npv>m.npv;
- $('#cmp').innerHTML=`<div class="comp" style="grid-template-columns:5em minmax(0,1fr) 6em"><span>Site A</span><div class="bar"><i style="width:${Math.max(2,Math.abs(m.npv)/Math.max(Math.abs(m.npv),Math.abs(mb.npv),1)*100)}%;background:${m.npv<0?'var(--mag)':'var(--brown)'}"></i></div><b>${money(m.npv)}</b></div><div class="comp" style="grid-template-columns:5em minmax(0,1fr) 6em"><span>Site B</span><div class="bar"><i style="width:${Math.max(2,Math.abs(mb.npv)/Math.max(Math.abs(m.npv),Math.abs(mb.npv),1)*100)}%;background:${mb.npv<0?'var(--mag)':'var(--teal)'}"></i></div><b>${money(mb.npv)}</b></div><p class="small">Bar length shows size; pink means a loss.</p><p>${better?`Site B comes out ahead by ${money(mb.npv-m.npv)} even though its land costs ${money(EB.lease)}/acre a year versus ${money(EV.lease)}, because its grid connection is cheaper.`:`Site A comes out ahead by ${money(m.npv-mb.npv)}.`}</p>`;
+ $('#cmp').innerHTML=`<div class="comp" style="grid-template-columns:5em minmax(0,1fr) 6em"><span>Site A</span><div class="bar"><i style="width:${Math.max(2,Math.abs(m.npv)/Math.max(Math.abs(m.npv),Math.abs(mb.npv),1)*100)}%;background:${m.npv<0?'repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px);outline:1px solid var(--ink);outline-offset:-1px':'var(--ink)'}"></i></div><b>${money(m.npv)}</b></div><div class="comp" style="grid-template-columns:5em minmax(0,1fr) 6em"><span>Site B</span><div class="bar"><i style="width:${Math.max(2,Math.abs(mb.npv)/Math.max(Math.abs(m.npv),Math.abs(mb.npv),1)*100)}%;background:${mb.npv<0?'repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px);outline:1px solid var(--ink);outline-offset:-1px':'var(--ink)'}"></i></div><b>${money(mb.npv)}</b></div><p class="small">Bar length shows the size of the NPV in US dollars; a striped bar and a minus sign mean a loss.</p><p>${better?`Site B comes out ahead by ${money(mb.npv-m.npv)} even though its land costs ${money(EB.lease)}/acre a year versus ${money(EV.lease)}, because its grid connection is cheaper.`:`Site A comes out ahead by ${money(m.npv-mb.npv)}.`}</p>`;
 }
 
 // ---------- AI ----------
@@ -944,7 +972,7 @@ async function init(){
  $$('#techSeg button').forEach(b=>b.onclick=()=>{S.tech=b.dataset.t;$$('#techSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));weightsUI();paint();if(S.sel)renderDetail();renderWatch()});
  $('#wreset').onclick=()=>{W=Object.fromEntries(FACT.map(f=>[f.k,f.d]));store.set('weights',W);weightsUI();paint();if(S.sel)renderDetail()};
  $('#stateFilter').onchange=e=>{S.state=e.target.value;paint()};
- $$('#layers input').forEach(i=>i.onchange=layersDraw);
+ $$('#layers input').forEach(i=>i.onchange=layersDraw);$$('#layers .lk').forEach(e=>e.outerHTML=shapeIcon(e.dataset.s,e.dataset.f||'none',e.dataset.k||'none'));
  $('#toplist').onclick=e=>{const li=e.target.closest('li');if(li)select(li.dataset.f)};
  $('#toplist').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter')select(li.dataset.f)};
  for(const id of['#wdTech','#wdState','#wdSort'])$(id).onchange=()=>{WDN=40;renderWD()};$('#wdQ').oninput=()=>{WDN=40;renderWD()};

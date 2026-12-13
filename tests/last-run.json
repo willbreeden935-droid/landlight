@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T15:46:58.001Z",
+ "when": "2026-12-13T15:49:24.979Z",
  "results": [
   {
    "name": "[1360px] view #home shows",
@@ -210,6 +210,21 @@
    "name": "raising the power price raises NPV",
    "pass": true,
    "detail": "−$44.3M → $29.3M"
+  },
+  {
+   "name": "break-even price sits between the two tested prices",
+   "pass": true,
+   "detail": "$70/MWh"
+  },
+  {
+   "name": "Monte Carlo histogram draws",
+   "pass": true,
+   "detail": "26 bars"
+  },
+  {
+   "name": "a loan adds owner return and loan coverage",
+   "pass": true,
+   "detail": ""
   },
   {
    "name": "[1360px] no script errors",
