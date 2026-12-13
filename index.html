@@ -953,7 +953,7 @@ function fcVal(){
  $('#fcType').innerHTML='<thead><tr><th>Technology</th><th>Test requests</th><th>Actually built within 6 years</th><th>Model average</th></tr></thead><tbody>'+FC.by_type_test.map(r=>`<tr><td>${esc(r.tg)}</td><td>${fmt(r.n)}</td><td>${fmt(r.observed*100,1)}%</td><td>${fmt(r.predicted*100,1)}%</td></tr>`).join('')+'</tbody>';
  $('#fcLim').innerHTML=[
   `Completion rates fell between the training years (${Math.round(m.train_base_rate*100)}%) and the test years (${Math.round(lr.base_rate*100)}%). Requests filed after 2019 face different rules and much bigger queues, so estimates for new projects are extrapolations.`,
-  `${fmt(m.dropped_operational_without_date)} operating projects had no recorded start date and were left out, which pulls estimates down somewhat.`,
+  `${fmt(m.operation_date_from_proposed_date)} operating projects had no recorded start date, so their proposed online date was used instead. ${fmt(m.dropped_operational_without_date)} had neither date and were left out (mostly NYISO), which pulls estimates for those regions down.`,
   ...lr.calibration.filter(c=>Math.abs(c.pred-c.obs)>.05).map(c=>`Calibration is off for one group: test-year requests the model rated ${Math.round(c.pred*100)}% were built ${Math.round(c.obs*100)}% of the time (${c.n} requests).`),
   'It uses no information about land, permits, the developer, study results or upgrade costs.',
   'Only requests that entered a queue are covered; projects that never filed are not.'].map(x=>`<li>${esc(x)}</li>`).join('');

@@ -14,6 +14,8 @@ history features count only requests that were resolved before that date.
 Validation: time split. Train on queue years 2005-2015, test on 2016-2019.
 
 Usage: python3 -I pipeline/model.py LBNL_PARQUET OUT_JSON
+Where an operational request has no operation date, its proposed online date is used.
+
 """
 import json
 import sys
@@ -68,11 +70,17 @@ q["hybrid"] = q.type_clean.str.contains(r"\+", na=False).astype(int)
 
 # ---------- labels ----------
 win_end = q.q_date + pd.DateOffset(years=H)
-q["y"] = ((q.q_status == "operational") & (q.on_date <= win_end)).astype(int)
-unknown_op = (q.q_status == "operational") & q.on_date.isna()
+# Where an operational request has no recorded operation date, use its proposed online
+# date instead (for requests with both dates the median gap is 0 years). Count these.
+q["op_date"] = q.on_date.fillna(q.prop_date.where(q.q_status == "operational"))
+imputed = (q.q_status == "operational") & q.on_date.isna() & q.prop_date.notna()
+q["y"] = ((q.q_status == "operational") & (q.op_date <= win_end)).astype(int)
+unknown_op = (q.q_status == "operational") & q.op_date.isna()
 cohort = (q.q_year >= 2005) & (q.q_year <= 2019)
 data = q[cohort & ~unknown_op].copy()
 dropped_unknown = int((cohort & unknown_op).sum())
+imputed_n = int((cohort & imputed).sum())
+dropped_by_region = q[cohort & unknown_op].region.value_counts().to_dict()
 
 cat = ["region", "tg", "svc"]
 num = ["log_mw", "hybrid", "cty_prior_rate", "cty_prior_n_log", "cty_filed_log"]
@@ -112,7 +120,7 @@ grp = data[te].assign(p=pl).groupby("tg").agg(n=("y", "size"), observed=("y", "m
 model = {"intercept": float(lr.intercept_[0]), "coef": dict(zip(X.columns, map(float, lr.coef_[0]))),
          "num_mean": mu.to_dict(), "num_sd": sd.to_dict(), "cats": {c: sorted(data[c].unique().tolist()) for c in cat}}
 meta = {"horizon_years": H, "train_years": "2005-2015", "test_years": "2016-2019", "n_train": int(tr.sum()), "n_test": int(te.sum()),
-        "dropped_operational_without_date": dropped_unknown, "train_base_rate": float(y[tr].mean()),
+        "dropped_operational_without_date": dropped_unknown, "operation_date_from_proposed_date": imputed_n, "dropped_by_region": dropped_by_region, "train_base_rate": float(y[tr].mean()),
         "source": "LBNL Queued Up, data through end of 2025"}
 # County history as of the end of the data, for scoring new requests in the app
 evc = events.groupby("fips").ok.agg(["size", "sum"])

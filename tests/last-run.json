@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T15:49:24.979Z",
+ "when": "2026-12-13T15:50:31.673Z",
  "results": [
   {
    "name": "[1360px] view #home shows",
@@ -189,12 +189,12 @@
   {
    "name": "forecast gives a percentage",
    "pass": true,
-   "detail": "9%"
+   "detail": "11%"
   },
   {
    "name": "changing technology changes the forecast",
    "pass": true,
-   "detail": "Solar 9% → Gas 32%"
+   "detail": "Solar 11% → Gas 38%"
   },
   {
    "name": "calibration chart draws",
