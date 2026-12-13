@@ -1,0 +1,245 @@
+{
+ "when": "2026-12-13T15:34:41.422Z",
+ "results": [
+  {
+   "name": "[1360px] view #home shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #home has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #map shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #map has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #revisit shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #revisit has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #changes shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #changes has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #economics shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #economics has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #rules shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #rules has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #ask shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #ask has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #method shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #method has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "map draws county shapes",
+   "pass": true,
+   "detail": "3142 paths"
+  },
+  {
+   "name": "top list for solar",
+   "pass": true,
+   "detail": "Parmer County, TX"
+  },
+  {
+   "name": "top list for wind",
+   "pass": true,
+   "detail": "Parmer County, TX"
+  },
+  {
+   "name": "top list for storage",
+   "pass": true,
+   "detail": "Parmer County, TX"
+  },
+  {
+   "name": "top list for geothermal",
+   "pass": true,
+   "detail": "Storey County, NV"
+  },
+  {
+   "name": "top list for bio",
+   "pass": true,
+   "detail": "Surry County, VA"
+  },
+  {
+   "name": "top list for hydro",
+   "pass": true,
+   "detail": "Klickitat County, WA"
+  },
+  {
+   "name": "county detail opens with a score",
+   "pass": true,
+   "detail": "75"
+  },
+  {
+   "name": "switching tech after selecting a county keeps the top list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cancelled projects table fills",
+   "pass": true,
+   "detail": "40 rows"
+  },
+  {
+   "name": "state filter limits rows to that state",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "change feed fills",
+   "pass": true,
+   "detail": "40 items"
+  },
+  {
+   "name": "economics computes an NPV",
+   "pass": true,
+   "detail": "−$44.3M"
+  },
+  {
+   "name": "raising the power price raises NPV",
+   "pass": true,
+   "detail": "−$44.3M → $29.3M"
+  },
+  {
+   "name": "[1360px] no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #home shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #home has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #map shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #map has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #revisit shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #revisit has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #changes shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #changes has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #economics shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #economics has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #rules shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #rules has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #ask shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #ask has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #method shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #method has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] no script errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
