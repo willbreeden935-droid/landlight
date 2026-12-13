@@ -5,17 +5,16 @@ Status words: **Functional** (works on real data), **Partial**, **Simulated** (i
 ## Phase 1: audit (done)
 AUDIT.md, smoke test (48/48 passing), this roadmap, competitive analysis.
 
-## Phase 2: flagship (in progress)
+## Phase 2: flagship (done on `dev`, awaiting approval to go live)
 1. **Project Resurrection Engine, pilot: Indiana + MISO + PJM.**
-   - Input: LBNL Queued Up (data through 2025). Blocked until the file is downloaded by hand (the site refuses automated downloads).
-   - Fallback already available: EIA-860M dropped projects (906), labelled as such.
+   - Done: 526 withdrawn Indiana requests from LBNL Queued Up (data through 2025). Next: extend to all MISO and PJM states, then ERCOT.
    - Each candidate: original details, withdrawal date, reason or "Unknown", what changed since (EIA retirements and new builds nearby, ATB cost trend), remaining barriers, data confidence, due-diligence checklist. Ranked by evidence, never by "guaranteed viability".
-2. **Project Success Forecast.** Logistic regression and gradient boosting on LBNL outcomes, time-based split (train on earlier queue entry years), censoring handled, calibration curve, Brier score. MODEL_CARD.md.
-3. **Accessibility pass.** Shapes, patterns and text labels on every map layer and chart.
+2. **Project Success Forecast.** Done (AUC 0.65; see MODEL_CARD.md). Logistic regression and gradient boosting on LBNL outcomes, time-based split (train on earlier queue entry years), censoring handled, calibration curve, Brier score. MODEL_CARD.md.
+3. **Accessibility pass.** Done for map layers and finance charts. Shapes, patterns and text labels on every map layer and chart.
 
 ## Phase 3: depth
 - Scoring fixes: per-technology default weights; technology-filtered project counts.
-- Finance: construction period, debt, degradation, break-even price, Monte Carlo; optional (not default) incentives.
+- Finance: done (construction period, loan, degradation, break-even, Monte Carlo). Next: taxes and depreciation.
 - Navigation restructured into the 10 required sections.
 - Layers: HIFLD transmission and substations, FEMA NFHL, NWI wetlands, PAD-US, 2020 Census.
 - Parcel pilot for one Indiana county using public county GIS only (no owner contact data).
@@ -27,6 +26,5 @@ AUDIT.md, smoke test (48/48 passing), this roadmap, competitive analysis.
 - ERCOT pilot.
 
 ## Needs from will
-- Download the LBNL file into Downloads (unblocks Phase 2).
 - Optional free keys later: NREL, EIA, USDA NASS (see API_SETUP.md).
 - Approval before any change goes to the live site.
