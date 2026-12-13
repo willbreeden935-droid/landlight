@@ -7,7 +7,7 @@ const res=[];const ok=(name,pass,detail='')=>{res.push({name,pass,detail});conso
 (async()=>{const b=await p.launch({executablePath:process.argv[2]||'/usr/bin/google-chrome',args:['--no-sandbox']});
 for(const w of [1360,390]){const pg=await b.newPage();await pg.setViewport({width:w,height:900});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.goto('http://localhost:8770/#home',{waitUntil:'networkidle0'});await new Promise(r=>setTimeout(r,1500));
- for(const v of ['home','map','resurrect','revisit','changes','forecast','economics','rules','ask','method']){await pg.evaluate(v=>location.hash=v,v);await new Promise(r=>setTimeout(r,v==='resurrect'||v==='forecast'?1200:300));
+ for(const v of ['home','map','resurrect','parcels','revisit','changes','forecast','economics','rules','ask','method']){await pg.evaluate(v=>location.hash=v,v);await new Promise(r=>setTimeout(r,v==='resurrect'||v==='forecast'?1200:300));
   const vis=await pg.evaluate(v=>document.querySelector('#v-'+v).classList.contains('on'),v);
   const over=await pg.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   ok(`[${w}px] view #${v} shows`,vis);ok(`[${w}px] view #${v} has no sideways scroll`,over<=1,`overflow ${over}px`)}
@@ -26,6 +26,10 @@ for(const w of [1360,390]){const pg=await b.newPage();await pg.setViewport({widt
   ok('revive list fills (Indiana pilot)',rz.n>0,`${rz.n} rows; first: ${rz.top}`);ok('Indiana county map draws 92 counties',rz.map===92,`${rz.map}`);ok('withdrawal reason shown as Unknown',rz.reason);
   await pg.evaluate(()=>{const s=document.querySelector('#rzTech');s.value='wind';s.dispatchEvent(new Event('change'))});const allW=await pg.evaluate(()=>[...document.querySelectorAll('#rzList li[data-id]>span:nth-child(2)>b')].every(b=>/Wind/.test(b.textContent)));ok('technology filter keeps only wind',allW);
   await pg.evaluate(()=>document.querySelectorAll('#rzList li[data-id]')[1]?.click());const sel=await pg.evaluate(()=>document.querySelector('#rzD h2')?.textContent===document.querySelector('#rzD h2')?.textContent&&document.querySelectorAll('#rzList li.sel').length===1);ok('clicking a row selects it',sel);
+  await pg.evaluate(()=>location.hash='parcels');await new Promise(r=>setTimeout(r,600));
+  const pc=await pg.evaluate(()=>({cov:document.querySelectorAll('#pcCov tbody tr').length,badge:document.querySelector('#pcCovB').innerText,co:!!document.querySelector('#pmapG .co'),sale:/Sale status: Unknown/.test(document.querySelector('#pcCard').innerText)}));
+  ok('land page: coverage table lists 17 states plus the rest',pc.cov===18,`${pc.cov} rows`);ok('land page: county outline drawn and coverage badge shown',pc.co&&!!pc.badge,pc.badge);ok('land page: sale status says Unknown',pc.sale);
+  await pg.evaluate(()=>{const s=document.querySelector('#pcSt');s.value='PA';s.dispatchEvent(new Event('change'))});const pa=await pg.evaluate(()=>document.querySelector('#pcCovB').innerText);ok('state without a service says so',/No free statewide/.test(pa),pa);
   await pg.evaluate(()=>location.hash='forecast');await new Promise(r=>setTimeout(r,800));const f1=await pg.evaluate(()=>document.querySelector('.fcbig')?.textContent);
   await pg.evaluate(()=>{const s=document.querySelector('#fcTg');s.value='Gas';s.dispatchEvent(new Event('change'))});const f2=await pg.evaluate(()=>document.querySelector('.fcbig')?.textContent);
   ok('forecast gives a percentage',/%$/.test(f1||''),f1);ok('changing technology changes the forecast',f1!==f2,`Solar ${f1} → Gas ${f2}`);

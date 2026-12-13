@@ -12,6 +12,31 @@ Every dataset Landlight uses, with what it feeds, resolution, refresh and licenc
 | US Census 2010 DP1 (via PUDL) | Population density | County | 2010 | Decennial (upgrade to 2020 pending) | Public domain | PUDL public S3 |
 | US Atlas counties-albers-10m | Map shapes | 1:10m | 2017 boundaries | Static | ISC / public domain | npm `us-atlas` |
 
+## Parcel services (queried live from the visitor's browser, nothing stored)
+Land and owners page. Each lookup asks the state's official public service for one spot or for the largest parcels in a county. Owner names are shown as the public record lists them; mailing addresses and contact fields are never displayed.
+
+| State | Service | Owner names |
+|---|---|---|
+| Arkansas | gis.arkansas.gov Planning_Cadastre layer 6 (Assessor Mapping Program) | Yes |
+| Colorado | gis.colorado.gov Colorado_Public_Parcels | Yes |
+| Florida | Florida GIO, Florida_Statewide_Cadastral (Dept. of Revenue tax roll) | Yes |
+| Hawaii | geodata.hawaii.gov ParcelsZoning layer 25 | No (links to county qPublic) |
+| Idaho | State of Idaho, Public_Idaho_Parcels_ layer 7 | Yes |
+| Indiana | IndianaMap, Parcel_Boundaries_of_Indiana_Current | No |
+| Minnesota | MnGeo open parcels (opt-in counties only) | Yes |
+| Montana | gisservice.mt.gov msdi_cadastral_map_v1 layer 1 | Yes |
+| Nebraska | gis.ne.gov StatewideParcelsExternal | No (ownership type only) |
+| New Jersey | maps.nj.gov Framework/Cadastral layer 0 (MOD-IV) | Yes |
+| North Carolina | NC OneMap NC1Map_Parcels | Yes |
+| North Dakota | NDGISHUB_Parcels | No (ownership type only) |
+| Ohio | Ohio DNR odnr_landbase_v2 layer 4 | Yes |
+| Utah | UGRC UtahStatewideParcels | No (links to county record) |
+| Vermont | VCGI parcels with grand list | Yes |
+| Virginia | VGIN VA_Parcels | No |
+| Wisconsin | Wisconsin DOA statewide parcels (V12, 2026) | Yes |
+
+Other 33 states and DC: no free statewide service found. The page links to LandWatch (listings) and Regrid (third-party parcel map) for each county. "For sale" is always shown as Unknown: no free, lawful nationwide source of listing status exists.
+
 ## Derived files in the repository
 | File | Built by | Contents |
 |---|---|---|
@@ -22,4 +47,4 @@ Every dataset Landlight uses, with what it feeds, resolution, refresh and licenc
 The raw LBNL workbook is not committed; only derived, cited fields are.
 
 ## Not yet included (required by the master plan)
-Parcels (county GIS / Regrid), HIFLD transmission lines and substations, FEMA NFHL flood zones, USFWS NWI wetlands, USGS PAD-US protected areas, USGS 3DEP slope, USDA NASS land values, ISO queue feeds (live), FERC eLibrary, Federal Register, county ordinances, 2020 Census.
+Parcels in the 33 states without a free statewide service, HIFLD transmission lines and substations, FEMA NFHL flood zones, USFWS NWI wetlands, USGS PAD-US protected areas, USGS 3DEP slope, USDA NASS land values, ISO queue feeds (live), FERC eLibrary, Federal Register, county ordinances, 2020 Census.

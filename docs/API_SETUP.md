@@ -11,7 +11,7 @@ Landlight runs today with **no keys**: everything is public files. Keys are only
 | `ANTHROPIC_API_KEY` | AI assistant and permitting reader on the public site (needs a small backend) | Anthropic Console | Paid per use; **ask will before enabling** |
 
 ## Optional paid integrations (not used; need will's approval)
-Regrid parcel data, LandGate or Paces data feeds, Enverus queue analytics, commercial hosting-capacity data. Pricing is not public for most of these; get quotes before deciding.
+Regrid nationwide parcel and owner data (the only practical way to cover all 50 states; Regrid also runs a free program for some academic and nonprofit users, which may be worth asking about), LandGate or Paces data feeds, Enverus queue analytics, commercial hosting-capacity data. Pricing is not public for most of these; get quotes before deciding.
 
 ## Data that needs no key
 PUDL S3 (EIA, VCE, ATB, Census), LBNL Queued Up (manual download), FEMA NFHL, USFWS NWI, PAD-US, HIFLD open data, OpenStreetMap / Overpass, Federal Register API.

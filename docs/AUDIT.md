@@ -51,12 +51,12 @@ Scope: the live site at https://willbreeden935-droid.github.io/landlight/ (branc
 | 1. Scores dominated by non-resource factors | Open |
 | 2. Project counts mix technologies | Open |
 | 3. No queue data | **Fixed** (LBNL Queued Up loaded) |
-| 4. Missing layers | Open |
+| 4. Missing layers | **Partly fixed**: live parcels in 17 states; environmental and transmission layers still open |
 | 5. Proxies for geothermal / bio / hydro | Open (labelled) |
 | 6. Colorblind issues | **Fixed** for map layers and finance charts |
 | 7. 2010 Census | Open |
 | 8. Simplified finance | **Improved** (build time, loan, degradation, break-even, Monte Carlo; no taxes yet) |
 | 9. No probability model | **Fixed** (MODEL_CARD.md) |
-| 10. Navigation | **Partly fixed** (10 numbered sections; no Parcel Explorer or Interconnection Intelligence page yet) |
+| 10. Navigation | **Partly fixed** (11 numbered sections incl. Land and owners; no Interconnection Intelligence page yet) |
 | 11. No backend / alerts | Open |
 | 12. Value labels | **Improved** on new pages (Observed, Model estimate, Simulated) |

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T16:04:32.924Z",
+ "when": "2026-12-13T16:11:21.145Z",
  "results": [
   {
    "name": "[1360px] view #home shows",
@@ -28,6 +28,16 @@
   },
   {
    "name": "[1360px] view #resurrect has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #parcels shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #parcels has no sideways scroll",
    "pass": true,
    "detail": "overflow 0px"
   },
@@ -187,6 +197,26 @@
    "detail": ""
   },
   {
+   "name": "land page: coverage table lists 17 states plus the rest",
+   "pass": true,
+   "detail": "18 rows"
+  },
+  {
+   "name": "land page: county outline drawn and coverage badge shown",
+   "pass": true,
+   "detail": "◐ Parcels yes, owner names: no"
+  },
+  {
+   "name": "land page: sale status says Unknown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "state without a service says so",
+   "pass": true,
+   "detail": "○ No free statewide parcel service"
+  },
+  {
    "name": "forecast gives a percentage",
    "pass": true,
    "detail": "11%"
@@ -258,6 +288,16 @@
   },
   {
    "name": "[390px] view #resurrect has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #parcels shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #parcels has no sideways scroll",
    "pass": true,
    "detail": "overflow 0px"
   },

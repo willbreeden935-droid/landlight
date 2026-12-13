@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (later, dev branch)
+- **New: Land and owners page** (Parcel Explorer). Click any spot in a county to see the parcel boundary, owner of record, size, value and land use, straight from the state's official public parcel service. 17 states covered (owner names in 11). Largest-parcel search per county. Sale status always "Unknown" with LandWatch and Regrid links. Mailing addresses and contact details are never shown.
+- Links to the land page from county details and from each revive candidate.
+- Smoke test: 75 of 75.
+
 ## 2026-12-13 (dev branch, not yet live)
 - **New: Revive withdrawn projects** (Project Resurrection Engine), Indiana pilot on LBNL queue data through 2025: 526 withdrawn solar, wind and battery requests, before/after county panels, cited evidence points, barriers, confidence and due-diligence lists, Indiana county map with counts.
 - **New: Odds of success** model page: logistic regression trained on 2005–2015 requests, tested on 2016–2019 (AUC 0.65, Brier 0.099 vs 0.108 baseline), calibration chart, limits. Each revive candidate shows a model estimate.
