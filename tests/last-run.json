@@ -1,5 +1,5 @@
 {
- "when": "2026-12-13T15:34:41.422Z",
+ "when": "2026-12-13T15:46:58.001Z",
  "results": [
   {
    "name": "[1360px] view #home shows",
@@ -22,6 +22,16 @@
    "detail": "overflow 0px"
   },
   {
+   "name": "[1360px] view #resurrect shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #resurrect has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
    "name": "[1360px] view #revisit shows",
    "pass": true,
    "detail": ""
@@ -38,6 +48,16 @@
   },
   {
    "name": "[1360px] view #changes has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[1360px] view #forecast shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[1360px] view #forecast has no sideways scroll",
    "pass": true,
    "detail": "overflow 0px"
   },
@@ -142,6 +162,46 @@
    "detail": "40 items"
   },
   {
+   "name": "revive list fills (Indiana pilot)",
+   "pass": true,
+   "detail": "30 rows; first:  Solar+Battery · 800 MW"
+  },
+  {
+   "name": "Indiana county map draws 92 counties",
+   "pass": true,
+   "detail": "92"
+  },
+  {
+   "name": "withdrawal reason shown as Unknown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "technology filter keeps only wind",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "clicking a row selects it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "forecast gives a percentage",
+   "pass": true,
+   "detail": "9%"
+  },
+  {
+   "name": "changing technology changes the forecast",
+   "pass": true,
+   "detail": "Solar 9% → Gas 32%"
+  },
+  {
+   "name": "calibration chart draws",
+   "pass": true,
+   "detail": "8 groups"
+  },
+  {
    "name": "economics computes an NPV",
    "pass": true,
    "detail": "−$44.3M"
@@ -177,6 +237,16 @@
    "detail": "overflow 0px"
   },
   {
+   "name": "[390px] view #resurrect shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #resurrect has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
    "name": "[390px] view #revisit shows",
    "pass": true,
    "detail": ""
@@ -193,6 +263,16 @@
   },
   {
    "name": "[390px] view #changes has no sideways scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "[390px] view #forecast shows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[390px] view #forecast has no sideways scroll",
    "pass": true,
    "detail": "overflow 0px"
   },

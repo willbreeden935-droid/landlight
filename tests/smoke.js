@@ -7,7 +7,7 @@ const res=[];const ok=(name,pass,detail='')=>{res.push({name,pass,detail});conso
 (async()=>{const b=await p.launch({executablePath:process.argv[2]||'/usr/bin/google-chrome',args:['--no-sandbox']});
 for(const w of [1360,390]){const pg=await b.newPage();await pg.setViewport({width:w,height:900});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.goto('http://localhost:8770/#home',{waitUntil:'networkidle0'});await new Promise(r=>setTimeout(r,1500));
- for(const v of ['home','map','revisit','changes','economics','rules','ask','method']){await pg.evaluate(v=>location.hash=v,v);await new Promise(r=>setTimeout(r,300));
+ for(const v of ['home','map','resurrect','revisit','changes','forecast','economics','rules','ask','method']){await pg.evaluate(v=>location.hash=v,v);await new Promise(r=>setTimeout(r,v==='resurrect'||v==='forecast'?1200:300));
   const vis=await pg.evaluate(v=>document.querySelector('#v-'+v).classList.contains('on'),v);
   const over=await pg.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   ok(`[${w}px] view #${v} shows`,vis);ok(`[${w}px] view #${v} has no sideways scroll`,over<=1,`overflow ${over}px`)}
@@ -21,6 +21,15 @@ for(const w of [1360,390]){const pg=await b.newPage();await pg.setViewport({widt
   await pg.evaluate(()=>location.hash='revisit');const rows=await pg.evaluate(()=>document.querySelectorAll('#wdT tbody tr').length);ok('cancelled projects table fills',rows>0,`${rows} rows`);
   await pg.evaluate(()=>{const s=document.querySelector('#wdState');s.value='IN';s.dispatchEvent(new Event('change'))});const rIN=await pg.evaluate(()=>[...document.querySelectorAll('#wdT tbody tr td:nth-child(2)')].every(td=>/, IN$/.test(td.textContent)));ok('state filter limits rows to that state',rIN);
   await pg.evaluate(()=>location.hash='changes');const ev=await pg.evaluate(()=>document.querySelectorAll('#evList .ev').length);ok('change feed fills',ev>0,`${ev} items`);
+  await pg.evaluate(()=>location.hash='resurrect');await new Promise(r=>setTimeout(r,1200));
+  const rz=await pg.evaluate(()=>({n:document.querySelectorAll('#rzList li[data-id]').length,map:document.querySelectorAll('#rzMap g').length,reason:/Unknown\./.test(document.querySelector('#rzD')?.innerText||''),top:document.querySelector('#rzList li b')?.textContent}));
+  ok('revive list fills (Indiana pilot)',rz.n>0,`${rz.n} rows; first: ${rz.top}`);ok('Indiana county map draws 92 counties',rz.map===92,`${rz.map}`);ok('withdrawal reason shown as Unknown',rz.reason);
+  await pg.evaluate(()=>{const s=document.querySelector('#rzTech');s.value='wind';s.dispatchEvent(new Event('change'))});const allW=await pg.evaluate(()=>[...document.querySelectorAll('#rzList li[data-id]>span:nth-child(2)>b')].every(b=>/Wind/.test(b.textContent)));ok('technology filter keeps only wind',allW);
+  await pg.evaluate(()=>document.querySelectorAll('#rzList li[data-id]')[1]?.click());const sel=await pg.evaluate(()=>document.querySelector('#rzD h2')?.textContent===document.querySelector('#rzD h2')?.textContent&&document.querySelectorAll('#rzList li.sel').length===1);ok('clicking a row selects it',sel);
+  await pg.evaluate(()=>location.hash='forecast');await new Promise(r=>setTimeout(r,800));const f1=await pg.evaluate(()=>document.querySelector('.fcbig')?.textContent);
+  await pg.evaluate(()=>{const s=document.querySelector('#fcTg');s.value='Gas';s.dispatchEvent(new Event('change'))});const f2=await pg.evaluate(()=>document.querySelector('.fcbig')?.textContent);
+  ok('forecast gives a percentage',/%$/.test(f1||''),f1);ok('changing technology changes the forecast',f1!==f2,`Solar ${f1} → Gas ${f2}`);
+  const cal=await pg.evaluate(()=>document.querySelectorAll('#fcCal circle').length);ok('calibration chart draws',cal>3,`${cal} groups`);
   await pg.evaluate(()=>location.hash='economics');const npv=await pg.evaluate(()=>document.querySelector('#ecoK .v')?.textContent);ok('economics computes an NPV',/\$/.test(npv||''),npv);
   await pg.evaluate(()=>{const i=document.querySelector('#ecoF input[data-k=ppa]');i.value='80';i.dispatchEvent(new Event('input'))});const npv2=await pg.evaluate(()=>document.querySelector('#ecoK .v')?.textContent);ok('raising the power price raises NPV',npv2!==npv,`${npv} → ${npv2}`);
  }

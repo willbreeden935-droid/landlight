@@ -175,6 +175,58 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}
  .legend{position:static;max-width:none;border-radius:0;box-shadow:none}.mapctl button{width:40px;min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:12px;height:12px;fill:currentColor;vertical-align:-1px;flex:none}
+.rzwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;margin-top:14px}
+@media(max-width:900px){.rzwrap{grid-template-columns:minmax(0,1fr)}}
+.rzside{display:flex;flex-direction:column;gap:14px}
+#rzList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:72vh;overflow:auto}
+#rzList li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer}
+#rzList li.sel{border:2px solid var(--ink);padding:9px 11px}
+#rzList li:focus-visible{outline:3px solid var(--teal)}
+.rk{font-family:var(--mono);color:var(--soft);font-size:13px}
+.pts{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono)}
+.pb{display:inline-grid;grid-template-columns:repeat(5,7px);gap:2px}
+.pb i{width:7px;height:7px;border:1px solid var(--ink);border-radius:1px;box-sizing:border-box}
+.pb i.on{background:var(--ink)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:6px 0 14px}
+.kv dt{color:var(--soft);font-size:14px}.kv dd{margin:0;overflow-wrap:anywhere}
+.ob{font:700 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--soft);vertical-align:middle;margin-left:6px}
+#rzD h3{margin:18px 0 4px;font-size:17px}
+#rzD h2{margin:4px 0 8px;display:flex;gap:8px;align-items:center}
+.ba{margin:10px 0}.ba .bl{font-weight:700;font-size:14px;margin-bottom:4px}
+.brow{display:grid;grid-template-columns:104px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13.5px;margin:3px 0}
+.bar{height:14px;background:var(--panel2);border-radius:4px;overflow:hidden;display:block}
+.bar i{display:block;height:100%;box-sizing:border-box}
+.bar i.hatch{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 6px);border:1px solid var(--ink)}
+.bar i.solid{background:var(--ink)}
+.bv{font-family:var(--mono);text-align:end}
+.evl{list-style:none;padding:0;margin:6px 0}
+.evl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.ep{font-family:var(--mono);font-weight:700;border:1.5px solid var(--ink);border-radius:8px;text-align:center;padding:2px 0;height:fit-content}
+.src{font-size:12.5px;color:var(--soft);margin-top:2px}
+.bl2 li,.dd li{margin:4px 0}
+#rzMap{width:100%;max-width:280px;height:auto;display:block;margin:6px auto}
+.rzc path{stroke:var(--panel);stroke-width:.35;cursor:pointer}
+.rzc text{font-size:3.1px;text-anchor:middle;font-family:var(--mono);pointer-events:none;font-weight:700}
+.rzc.l0 path{fill:var(--panel2)}.rzc.l0 text{fill:var(--soft)}
+.rzc.l1 path{fill:#dbe7c4}.rzc.l2 path{fill:#9cbf68}.rzc.l1 text,.rzc.l2 text{fill:#16201b}
+.rzc.l3 path{fill:#2d5a2b}.rzc.l3 text{fill:#fff}
+.rzc.on path{stroke:var(--ink);stroke-width:1}
+.rzleg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);justify-content:center}
+.rzleg i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.fcbig{font:600 52px/1 var(--mono);letter-spacing:-.03em;margin:8px 0 4px}
+.fcbar{position:relative;height:22px;background:var(--panel2);border-radius:6px;margin:10px 0 4px}
+.fcbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:6px}
+.fcbar b{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--copper)}
+#fcCal{width:100%;max-width:420px;height:auto;display:block}
+#fcCal text{font-size:11px;fill:var(--soft);font-family:var(--mono)}
+.fcm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.fcm div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fcm b{display:block;font:600 22px/1.2 var(--mono)}
+.fcm span{font-size:13px;color:var(--soft)}
+.rzfc{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -184,19 +236,19 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="llc"><circle cx="15" cy="11.5" r="7"/></clipPath></defs><path d="M15 1.5C9.2 1.5 5 5.9 5 11.5c0 7.3 10 17 10 17s10-9.7 10-17C25 5.9 20.8 1.5 15 1.5z" fill="#b9d47e"/><g clip-path="url(#llc)"><rect x="7" y="4" width="16" height="16" fill="#fdf3d6"/><circle cx="15" cy="13" r="3.6" fill="#f2a83b"/><path d="M7 14.5q4-2.6 8 0t8 0V20H7z" fill="#3d6b2c"/><path d="M7 16.8q4-1.8 8 0t8 0V20H7z" fill="#12261d"/></g></svg><span>Land<i>light</i></span></a>
 <nav id="nav">
 <div class="g">Explore</div>
-<a href="#home"><span>0</span>Start here</a><a href="#map"><span>1</span>Find sites</a><a href="#revisit"><span>2</span>Cancelled projects</a>
+<a href="#home"><span>0</span>Start here</a><a href="#map"><span>1</span>Find sites</a><a href="#resurrect"><span>2</span>Revive withdrawn projects</a><a href="#revisit"><span>3</span>Cancelled projects</a>
 <div class="g">Watch</div>
-<a href="#changes"><span>3</span>What changed</a>
+<a href="#changes"><span>4</span>What changed</a>
 <div class="g">Decide</div>
-<a href="#economics"><span>4</span>Run the numbers</a><a href="#rules"><span>5</span>Local rules reader</a><a href="#ask"><span>6</span>Ask Landlight</a>
+<a href="#forecast"><span>5</span>Odds of success</a><a href="#economics"><span>6</span>Run the numbers</a><a href="#rules"><span>7</span>Local rules reader</a><a href="#ask"><span>8</span>Ask Landlight</a>
 <div class="g">Trust</div>
-<a href="#method"><span>7</span>How it works</a>
+<a href="#method"><span>9</span>How it works</a>
 </nav>
 <button id="install" class="hide">Install app</button>
 <div class="aside-foot">Data through <span class="asof2">…</span><br>3,143 US counties · public data</div>
 </aside>
 <div>
-<div class="topbar"><div class="in"><a class="brand" href="#home" style="color:#f3f1e6">Land<i>light</i></a><a class="l" href="#home">Start</a><a class="l" href="#map">Find sites</a><a class="l" href="#revisit">Cancelled</a><a class="l" href="#changes">Changes</a><a class="l" href="#economics">Numbers</a><a class="l" href="#rules">Local rules</a><a class="l" href="#ask">Ask</a><a class="l" href="#method">How it works</a></div></div>
+<div class="topbar"><div class="in"><a class="brand" href="#home" style="color:#f3f1e6">Land<i>light</i></a><a class="l" href="#home">Start</a><a class="l" href="#map">Find sites</a><a class="l" href="#resurrect">Revive</a><a class="l" href="#revisit">Cancelled</a><a class="l" href="#changes">Changes</a><a class="l" href="#forecast">Odds</a><a class="l" href="#economics">Numbers</a><a class="l" href="#rules">Local rules</a><a class="l" href="#ask">Ask</a><a class="l" href="#method">How it works</a></div></div>
 <main>
 <div id="loading">Loading national data… <span id="prog"></span></div>
 
@@ -207,7 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <span class="pill"><i></i>Renewable site intelligence for the United States</span>
 <h1>Find the land <em>the grid is ready for.</em></h1>
 <p>Landlight ranks every US county for solar, wind, batteries, geothermal, bioenergy and hydropower, then shows you what changed: fossil plants retiring, projects that failed where conditions have shifted, and fresh activity in the pipeline.</p>
-<div class="ctas"><a class="a1" href="#map">Open the map</a><a class="a2" href="#revisit">See cancelled projects</a></div>
+<div class="ctas"><a class="a1" href="#map">Open the map</a><a class="a2" href="#resurrect">Revive withdrawn projects</a></div>
 </div>
 </div>
 <div class="stats" id="hstats">
@@ -229,7 +281,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <h2>Everything in <em>one place</em></h2>
 <div class="feats" style="margin-top:18px">
 <a class="feat" href="#map"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 28l7-14 6 9 4-5 4 10z" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Opportunity map</h3><p>Rank counties for six clean technologies and toggle plants, retirements and projects.</p></a>
-<a class="feat" href="#revisit"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M13 21a8 8 0 1 0 3-6.2M13 11v5h5" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Second-look projects</h3><p>Projects that dropped off the federal list, and what has changed near them since.</p></a>
+<a class="feat" href="#resurrect"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 29h18M15 29V19l6-5 6 5v10M21 14V9m-3 2 3-2 3 2" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Revive withdrawn projects</h3><p>Indiana pilot: every withdrawn solar, wind and battery grid request, with what changed in its county since.</p></a><a class="feat" href="#forecast"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M11 30a10 10 0 1 1 20 0" fill="none" stroke="var(--moss)" stroke-width="2.2"/><path d="M21 30l6-8" stroke="var(--moss)" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Odds of success</h3><p>A tested model of how often grid requests like yours actually get built, with its accuracy shown.</p></a><a class="feat" href="#revisit"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M13 21a8 8 0 1 0 3-6.2M13 11v5h5" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Second-look projects</h3><p>Projects that dropped off the federal list, and what has changed near them since.</p></a>
 <a class="feat" href="#changes"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M10 25h6l3-9 4 15 3-6h6" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Change alerts</h3><p>A monthly feed and a watchlist of counties you care about.</p></a>
 <a class="feat" href="#economics"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M12 30V20M19 30V14M26 30V22M33 30V11" stroke="var(--moss)" stroke-width="3" stroke-linecap="round"/></svg><h3>Project economics</h3><p>NPV, IRR and cost per MWh with NREL defaults, and a cheap-land vs good-grid comparison.</p></a>
 <a class="feat" href="#rules"><svg viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="var(--sage)"/><path d="M14 11h11l5 5v15H14z M18 20h8M18 25h8" fill="none" stroke="var(--moss)" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Local rules reader</h3><p>Paste county minutes or an ordinance and get the facts that matter, with status.</p></a>
@@ -363,6 +415,54 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 </div>
 </section>
 
+<section class="view" id="v-resurrect">
+<div class="vh"><h1>Revive <em>withdrawn projects</em></h1>
+<p class="lead">Thousands of clean energy projects asked to connect to the grid and then withdrew. Some failed for reasons that have since changed. For each withdrawn solar, wind and battery request in <b>Indiana</b> (the pilot state, covering parts of MISO and PJM), Landlight compares the county then and now and lists the evidence that conditions shifted.</p></div>
+<div class="note">Withdrawal reasons are not public in this data, so every reason shows as <b>Unknown</b>. Evidence points count supporting signals; they are not a chance of success. Nothing here means land is available or a landowner wants to lease or sell.</div>
+<div class="kpis" id="rzK"></div>
+<div class="filters">
+<label>Technology<select id="rzTech"><option value="">Solar, wind and batteries</option><option value="solar">Solar (incl. solar + battery)</option><option value="wind">Wind (incl. wind + battery)</option><option value="storage">Battery storage</option></select></label>
+<label>Grid operator queue<select id="rzReg"><option value="">All</option><option value="MISO">MISO</option><option value="PJM">PJM</option><option value="LGE-KU">LG&amp;E and KU</option></select></label>
+<label>At least<select id="rzMin"><option value="0">Any evidence</option><option value="1">1+ points</option><option value="3" selected>3+ points</option><option value="5">5+ points</option></select></label>
+<label style="flex:1">Search<input type="search" id="rzQ" placeholder="County, queue ID or substation"></label>
+</div>
+<div class="rzwrap">
+<div class="rzside">
+<div class="card"><h3 style="margin:0">Where they are</h3><p class="small" style="margin:4px 0">Number in each county = withdrawn requests matching your filters. Click a county to filter; click again to clear.</p>
+<svg id="rzMap" role="img" aria-label="Map of Indiana counties with counts of withdrawn requests"></svg>
+<div class="rzleg"><span><i style="background:var(--panel2)"></i>0</span><span><i style="background:#dbe7c4"></i>1–2</span><span><i style="background:#9cbf68"></i>3–5</span><span><i style="background:#2d5a2b"></i>6+</span></div>
+<p class="small" id="rzCty" style="text-align:center;margin:6px 0 0"></p></div>
+<ol id="rzList"></ol><p class="small" id="rzMore"></p>
+</div>
+<div id="rzD"></div>
+</div>
+<p class="small">Sources: Lawrence Berkeley National Laboratory, <a href="https://emp.lbl.gov/queues">Queued Up</a> interconnection queue data through 2025 (Rand et al., public dataset; cited, not endorsed); EIA-860M monthly generator report via <a href="https://catalyst.coop/pudl/">PUDL</a>. County-level only: the queue data gives a county and grid connection point, not coordinates.</p>
+</section>
+
+<section class="view" id="v-forecast">
+<div class="vh"><h1>Odds a project <em>gets built</em></h1>
+<p class="lead">Most projects that ask to connect to the grid never get built. This model learned from interconnection requests filed 2005–2015 and was then tested on requests filed 2016–2019 that it never saw. Describe a project to see how often similar requests reached operation within six years.</p></div>
+<div class="note">A model estimate (forecast), not a promise. It knows region, technology, size, service type and the county's track record. It does not know the site, the developer, permits, land, or study results, which often decide the outcome.</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Describe a project</h3>
+<div class="filters">
+<label>Grid region<select id="fcReg"></select></label>
+<label>Technology<select id="fcTg"></select></label>
+<label>Size (MW)<input type="number" id="fcMw" value="150" min="1" max="5000" inputmode="numeric"></label>
+<label>Service type<select id="fcSvc"><option value="NRIS">Network (NRIS)</option><option value="ERIS">Energy only (ERIS)</option><option value="Other/unknown">Other or unknown</option></select></label>
+<label>State<select id="fcSt"></select></label>
+<label>County<select id="fcCty"></select></label>
+</div>
+<div id="fcOut" aria-live="polite"></div></div>
+<div class="card"><h3>How well does it work?</h3><div id="fcVal"></div>
+<svg id="fcCal" viewBox="0 0 420 330" role="img" aria-label="Calibration chart: predicted versus observed completion rate on test years"></svg>
+<p class="small">Each mark is a group of test-year requests with similar predictions. On the dashed line, predictions match what happened. Circles = logistic regression (used in this calculator), triangles = gradient boosting (comparison).</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>By technology, test years 2016–2019</h3><div class="scroll"><table class="stack" id="fcType"></table></div></div>
+<div class="card" style="margin-top:18px"><h3>Limits</h3><ul class="clean" id="fcLim"></ul></div>
+<p class="small">Source: model trained by Landlight on Lawrence Berkeley National Laboratory <a href="https://emp.lbl.gov/queues">Queued Up</a> data through 2025. Full details in MODEL_CARD.md in the project repository.</p>
+</section>
+
 <section class="view" id="v-method">
 <div class="vh"><h1>How Landlight <em>works</em></h1>
 <p class="lead">Landlight looks for places that may be becoming attractive for clean power because something changed: a fossil plant is retiring, a cancelled project's obstacle may have moved, or the local pipeline is thin. It combines public data, scores counties in the open, and tells you what it doesn't know.</p></div>
@@ -385,14 +485,14 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <tr><td>Less crowded</td><td>Capacity of projects currently planned in the county (EIA-860M). More planned capacity means more competition for land and grid.</td><td>Preference</td></tr>
 <tr><td>Second look</td><td>Capacity of planned projects in the county that dropped off EIA-860M without being built. Shows past developer interest. The original obstacle may or may not have changed.</td><td>Preference</td></tr>
 </tbody></table></div>
-<p>Each factor is turned into a 0–100 percentile across counties, then combined using your weights. For geothermal, bioenergy and hydro, the combined score is then multiplied by 0.25 + 0.75 × the resource percentile, because those projects can't happen far from a proven resource however good the other factors are. Scores are relative rankings, not probabilities of success. No model in Landlight has yet been trained or calibrated on historical project outcomes, so none is presented as a probability.</p>
+<p>Each factor is turned into a 0–100 percentile across counties, then combined using your weights. For geothermal, bioenergy and hydro, the combined score is then multiplied by 0.25 + 0.75 × the resource percentile, because those projects can't happen far from a proven resource however good the other factors are. Scores are relative rankings, not probabilities of success. These county scores are not probabilities. The separate Odds of success page uses a model trained and tested on historical queue outcomes, and shows its accuracy.</p>
 <h2 style="margin-top:28px">What Landlight does not know yet</h2>
 <ul class="clean">
 <li>Parcel boundaries, ownership and land prices. No parcel data is loaded, so nothing is shown below county level.</li>
 <li>Substations, transmission lines and hosting capacity. Existing large plants stand in as a rough proxy.</li>
 <li>Wetlands, flood zones, protected areas, critical habitat, slope and cropland quality.</li>
 <li>Zoning, moratoria and setbacks. The Local rules reader helps you capture them one document at a time.</li>
-<li>Full interconnection queues (Berkeley Lab "Queued Up", ISO queues). EIA-860M covers only projects far enough along to be reported, so smaller and early-stage withdrawals are missing.</li>
+<li>Queue data outside Indiana in the Revive view. The Berkeley Lab queue file covers the whole country, but the before-and-after analysis is a pilot for Indiana only so far. Withdrawal reasons are not public in any of it.</li>
 <li>Alaska, Hawaii and territories lack resource data here and are left grey for solar and wind.</li>
 <li>Geothermal: no heat-flow, temperature-at-depth or enhanced-geothermal (EGS) potential maps yet (SMU heat flow, NREL/USGS assessments). The score uses nearness to operating geothermal plants, so it favors proven areas in the West.</li>
 <li>Bioenergy: no feedstock tonnage yet (DOE Billion-Ton county data, USDA crop residues, EPA landfill and manure data). The score uses existing bioenergy plants as a sign of supply chains.</li>
@@ -714,9 +814,126 @@ $('#rGo').onclick=async()=>{
  }catch(e){$('#rStat').textContent=e.code==='rate_limited'?'Please wait a moment and try again.':'Could not read that: '+(e.message||'error')}
 };
 
+
+// ---------- Project Resurrection Engine ----------
+let RZ=null,FC=null,RZsel=null,RZcounty='',RZN=30;
+const FAMN={solar:'Solar',wind:'Wind',storage:'Battery storage'};
+function famIcon(f){return f==='solar'?'<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5"/></svg>':f==='wind'?'<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 11.5 11H.5z"/></svg>':'<svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9"/></svg>'}
+function ptsBar(n){let s='';for(let i=0;i<10;i++)s+=`<i class="${i<n?'on':''}"></i>`;return `<span class="pts" title="${n} evidence points (max 10)"><span class="pb" aria-hidden="true">${s}</span><b>${n}</b><span class="sr">evidence points</span></span>`}
+async function rzLoad(){
+ if(RZ){return}
+ $('#rzList').innerHTML='<li class="small">Loading queue data…</li>';
+ try{[RZ,FC]=await Promise.all([fetch('resurrect.json').then(r=>r.json()),FC?FC:fetch('model.json').then(r=>r.json())])}catch(e){$('#rzList').innerHTML='<li class="small">Could not load the queue data. Please reload.</li>';return}
+ rzMap();rzRender();
+}
+function rzFilt(useCounty=true){const t=$('#rzTech').value,r=$('#rzReg').value,m=+$('#rzMin').value,q=$('#rzQ').value.toLowerCase();
+ return RZ.projects.filter(p=>(!t||p.fam===t)&&(!r||p.entity===r)&&p.pts>=m&&(!useCounty||!RZcounty||p.fips===RZcounty)&&(!q||`${p.county} ${p.q_id} ${p.poi||''} ${p.name||''}`.toLowerCase().includes(q)))}
+function rzRender(){
+ const L=rzFilt(),mw=L.reduce((a,p)=>a+(p.mw||0),0);
+ if(!RZsel||!L.some(p=>p.id===RZsel))RZsel=L[0]?.id||null;
+ $('#rzK').innerHTML=[[fmt(L.length),'withdrawn requests shown'],[fmt(mw/1000,1)+' GW','combined size requested'],[fmt(L.filter(p=>p.ev.some(e=>e.k==='built')).length),'in counties where the same technology was built after'],[fmt(L.filter(p=>p.wd_date).length/Math.max(1,L.length)*100)+'%','have a recorded withdrawal date']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+ $('#rzList').innerHTML=L.slice(0,RZN).map((p,i)=>`<li data-id="${esc(p.id)}" tabindex="0" class="${p.id===RZsel?'sel':''}" aria-current="${p.id===RZsel}"><span class="rk">${i+1}</span><span><b>${famIcon(p.fam)} ${esc(p.type)} · ${p.mw==null?'size unknown':fmt(p.mw)+' MW'}</b><br><span class="small">${p.county?esc(p.county)+' County':'County unknown'} · ${esc(p.entity)} ${esc(p.q_id)} · withdrawn ${p.wd_date?p.wd_date.slice(0,7):'(date unknown)'}</span></span>${ptsBar(p.pts)}</li>`).join('')||'<li class="small">No requests match these filters.</li>';
+ $('#rzMore').innerHTML=L.length>RZN?`Showing ${RZN} of ${fmt(L.length)}. <button id="rzMoreB">Show 30 more</button>`:'';const mb=$('#rzMoreB');if(mb)mb.onclick=()=>{RZN+=30;rzRender()};
+ $('#rzCty').innerHTML=RZcounty?`Showing ${esc(byF[RZcounty]?.county||RZcounty)} only. <button id="rzClr">Show all counties</button>`:'';const cb=$('#rzClr');if(cb)cb.onclick=()=>{RZcounty='';rzRender()};
+ rzMapPaint();rzDetail();
+}
+function rzMap(){
+ const path=d3.geoPath(),fs=feats.filter(f=>String(f.id).startsWith('18'));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const f of fs){const b=path.bounds(f);x0=Math.min(x0,b[0][0]);y0=Math.min(y0,b[0][1]);x1=Math.max(x1,b[1][0]);y1=Math.max(y1,b[1][1])}
+ const svg=$('#rzMap');svg.setAttribute('viewBox',`${x0-1} ${y0-1} ${x1-x0+2} ${y1-y0+2}`);
+ svg.innerHTML=fs.map(f=>{const c=path.centroid(f);return `<g data-f="${f.id}" class="rzc l0"><title></title><path d="${path(f)}"/><text x="${c[0].toFixed(1)}" y="${(c[1]+1.1).toFixed(1)}"></text></g>`}).join('');
+ svg.onclick=e=>{const g=e.target.closest('g[data-f]');if(!g)return;RZcounty=RZcounty===g.dataset.f?'':g.dataset.f;RZN=30;RZsel=null;rzRender()};
+}
+function rzMapPaint(){
+ const n={};for(const p of rzFilt(false))n[p.fips]=(n[p.fips]||0)+1;
+ for(const g of $$('#rzMap g')){const k=n[g.dataset.f]||0;g.setAttribute('class','rzc '+(k>=6?'l3':k>=3?'l2':k>=1?'l1':'l0')+(g.dataset.f===RZcounty?' on':''));g.querySelector('text').textContent=k||'';g.querySelector('title').textContent=`${byF[g.dataset.f]?.county||g.dataset.f}: ${k} withdrawn request${k===1?'':'s'}`}
+}
+function rzDD(p){
+ const o=[`Read ${p.county?esc(p.county)+' County':'County unknown'}'s current zoning and ${p.fam==='wind'?'wind':p.fam==='solar'?'solar':'battery'} siting rules. Landlight has not checked them.`,
+ `Look up ${esc(p.entity)} queue position ${esc(p.q_id)} on the grid operator's site to confirm its status and read any posted study results.`];
+ if(p.poi)o.push(`Review recent interconnection studies at <b>${esc(p.poi)}</b> for upgrade costs and remaining room on the grid.`);
+ if(p.ev.some(e=>e.k==='retire'))o.push('Ask the grid operator whether the retiring plant’s grid connection could be reused (some operators offer surplus or replacement service).');
+ if(p.ev.some(e=>e.k==='refile'))o.push('Check whether the later similar request is this same project filed again.');
+ o.push('Screen for flood zones (FEMA), wetlands (US Fish and Wildlife Service) and protected land before any land work.');
+ o.push('Find parcels through the county GIS or assessor site. Do not assume any landowner wants to lease or sell.');
+ return o;
+}
+function rzConf(p){const k=[],u=[];(p.wd_date?k:u).push('withdrawal date');(p.poi?k:u).push('grid connection point');(byF[p.fips]?k:u).push('county');
+ return (k.length?`Recorded: ${k.join(', ')}. `:'')+(u.length?`Missing: ${u.join(', ')}. `:'')+'High = all three recorded, Medium = two, Low = one or none.'}
+function fcProb(o){const M=FC.model;let z=M.intercept;const add=k=>{z+=M.coef[k]||0};add('region_'+o.region);add('tg_'+o.tg);add('svc_'+o.svc);
+ const h=M.county_hist[o.fips]||[0,0,0];const num={log_mw:Math.log1p(Math.max(0,o.mw)),hybrid:o.tg.includes('+')?1:0,cty_prior_rate:(h[1]+1)/(h[0]+5),cty_prior_n_log:Math.log1p(h[0]),cty_filed_log:Math.log1p(h[2])};
+ for(const k in num){if(!o.fips&&k.startsWith('cty_'))continue;z+=(M.coef[k]||0)*(num[k]-M.num_mean[k])/M.num_sd[k]}return 1/(1+Math.exp(-z))}
+function svcOf(s){s=String(s||'').toUpperCase();return s.includes('NRIS')?'NRIS':s.includes('ERIS')?'ERIS':'Other/unknown'}
+function tgOf(t){return FC.model.cats.tg.includes(t)?t:'Other'}
+function rzDetail(){
+ const p=RZ.projects.find(x=>x.id===RZsel),el=$('#rzD');if(!p){el.innerHTML='';return}
+ const asof=RZ.meta.eia860m_asof.slice(0,7);
+ const ba=(lab,b,a)=>{const mx=Math.max(b??0,a??0,1);return `<div class="ba"><div class="bl">${lab}</div><div class="brow"><span>At withdrawal</span><span class="bar"><i class="hatch" style="width:${b==null?0:b/mx*100}%"></i></span><span class="bv">${b==null?'unknown':fmt(b)+' MW'}</span></div><div class="brow"><span>Now</span><span class="bar"><i class="solid" style="width:${a/mx*100}%"></i></span><span class="bv">${fmt(a)} MW</span></div></div>`};
+ const reg=p.entity==='LGE-KU'?'Southeast':p.region,pr=FC&&p.mw?fcProb({region:reg,tg:tgOf(p.type),svc:svcOf(p.service),mw:p.mw,fips:p.fips}):null;
+ el.innerHTML=`<div class="card">
+<span class="small">${esc(p.entity)} queue · ${esc(p.region)} · data confidence <b>${p.conf}</b></span>
+<h2>${famIcon(p.fam)} ${esc(p.name||('Request '+p.q_id))}</h2>${ptsBar(p.pts)}
+<h3>1 · Original request<span class="ob">Observed</span></h3>
+<dl class="kv"><dt>Technology</dt><dd>${esc(p.type)}</dd><dt>Size</dt><dd>${p.mw==null?'Unknown':fmt(p.mw,1)+' MW'}</dd><dt>County</dt><dd>${p.county?esc(p.county)+', Indiana':'Unknown (Indiana)'}</dd><dt>Grid connection point</dt><dd>${esc(p.poi||'Unknown')}</dd><dt>Entered queue</dt><dd>${p.q_date||'Unknown'}</dd><dt>Service requested</dt><dd>${esc(p.service||'Unknown')}</dd><dt>Developer</dt><dd>${esc(p.dev||'Not recorded')}</dd><dt>Furthest stage recorded</dt><dd>${esc(p.stage)}</dd></dl>
+<h3>2 · Withdrawal<span class="ob">Observed</span></h3>
+<dl class="kv"><dt>Date</dt><dd>${p.wd_date||'Unknown'}</dd><dt>Documented reason</dt><dd><b>Unknown.</b> The Berkeley Lab data does not record why requests were withdrawn.</dd></dl>
+<h3>3 · Before and after in ${p.county?esc(p.county)+' County':'County unknown'}<span class="ob">Observed</span></h3>
+${ba(FAMN[p.fam]+' operating in the county',p.before.op_mw,p.after.op_mw)}${ba(FAMN[p.fam]+' waiting in the grid queue in the county',p.before.queue_mw,p.after.queue_mw)}
+<p class="small">Hatched bar = on the withdrawal date${p.wd_date?'':' (unknown, so the queue entry date is used)'}. Solid bar = now (EIA-860M ${asof}; queue data through 2025). Units: MW of capacity.</p>
+<h3>4 · Evidence that conditions changed</h3>
+${p.ev.length?'<ul class="evl">'+p.ev.map(e=>`<li><span class="ep" title="evidence points">+${e.pts}</span><div>${esc(e.t)}${e.items?.length?`<div class="small">${e.items.map(esc).join(' · ')}</div>`:''}${e.note?`<div class="small"><i>${esc(e.note)}</i></div>`:''}<div class="src">Source: ${esc(e.src)} · Observed</div></div></li>`).join('')+'</ul>':'<p class="small">No change found in the data Landlight checks.</p>'}
+<h3>5 · Remaining barriers</h3><ul class="bl2">${p.bar.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+${pr==null?'':`<div class="rzfc"><b>If filed again today with the same details:</b> about <b>${Math.round(pr*100)}%</b> of similar requests reached operation within 6 years <span class="ob">Model estimate</span><br><span class="small">From the <a href="#forecast">Odds of success</a> model. It does not know why this project withdrew.</span></div>`}
+<h3>6 · Data confidence: ${p.conf}</h3><p class="small">${rzConf(p)}</p>
+<h3>7 · Recommended due diligence</h3><ol class="dd">${rzDD(p).map(x=>`<li>${x}</li>`).join('')}</ol>
+<p class="small">Evidence points: built nearby since +3, later requests advanced +2, activity at the same connection point +2, fossil retirements +2, possible re-filing +1. They count signals; they are not a probability.</p></div>`;
+}
+
+// ---------- Project Success Forecast ----------
+async function fcLoad(){
+ if(!FC){try{FC=await fetch('model.json').then(r=>r.json())}catch(e){$('#fcOut').textContent='Could not load the model. Please reload.';return}}
+ if($('#fcReg').options.length)return;
+ const M=FC.model,RN={CAISO:'CAISO (California)',ERCOT:'ERCOT (Texas)','ISO-NE':'ISO-NE (New England)',MISO:'MISO (Midwest)',NYISO:'NYISO (New York)',PJM:'PJM (Mid-Atlantic, Ohio Valley)',SPP:'SPP (Central plains)',Southeast:'Southeast (non-ISO utilities)',West:'West (non-ISO utilities)'};
+ $('#fcReg').innerHTML=M.cats.region.map(r=>`<option value="${r}"${r==='MISO'?' selected':''}>${RN[r]||r}</option>`).join('');
+ $('#fcTg').innerHTML=M.cats.tg.map(t=>`<option${t==='Solar'?' selected':''}>${t}</option>`).join('');
+ $('#fcSt').innerHTML=Object.keys(SN).sort((a,b)=>SN[a].localeCompare(SN[b])).map(k=>`<option value="${k}"${k==='IN'?' selected':''}>${SN[k]}</option>`).join('');
+ const fillC=()=>{const st=$('#fcSt').value;$('#fcCty').innerHTML='<option value="">Not sure / any county</option>'+COUNTIES.filter(c=>c.abbr===st).sort((a,b)=>a.county.localeCompare(b.county)).map(c=>`<option value="${c.fips}">${esc(c.county)}</option>`).join('')};
+ fillC();$('#fcSt').onchange=()=>{fillC();fcCalc()};
+ for(const id of['#fcReg','#fcTg','#fcSvc','#fcCty'])$(id).onchange=fcCalc;$('#fcMw').oninput=fcCalc;
+ fcVal();fcCalc();
+}
+function fcCalc(){
+ const o={region:$('#fcReg').value,tg:$('#fcTg').value,svc:$('#fcSvc').value,mw:+$('#fcMw').value||0,fips:$('#fcCty').value};
+ const p=fcProb(o),base=FC.results.logistic.base_rate,h=FC.model.county_hist[o.fips];
+ $('#fcOut').innerHTML=`<div class="fcbig">${Math.round(p*100)}%</div><div>of requests like this reached commercial operation within 6 years <span class="ob">Model estimate</span></div>
+ <div class="fcbar" role="img" aria-label="Estimate ${Math.round(p*100)} percent; average ${Math.round(base*100)} percent"><i style="width:${p*100}%"></i><b style="left:${base*100}%"></b></div>
+ <p class="small">Solid bar = this estimate. Dashed line = average for all requests in the test years (${Math.round(base*100)}%). About ${Math.round(p*100)} in 100 similar requests got built in time; the rest withdrew or were still waiting.</p>
+ <p class="small">County track record used: ${o.fips?(h?`${fmt(h[2])} requests filed, ${fmt(h[0])} resolved, ${fmt(h[1])} reached operation (through 2025).`:'no requests on record in this county.'):'none chosen, so an average county is assumed.'}</p>`;
+}
+function fcVal(){
+ const R=FC.results,lr=R.logistic,gb=R.gradient_boosting,m=FC.meta;
+ $('#fcVal').innerHTML=`<div class="fcm"><div><b>${lr.auc.toFixed(2)}</b><span>Ranking skill (AUC; 0.5 = coin flip, 1 = perfect)</span></div><div><b>${lr.brier.toFixed(3)}</b><span>Error (Brier score) vs ${lr.brier_baseline.toFixed(3)} for guessing the average. Lower is better.</span></div><div><b>${fmt(m.n_test)}</b><span>test requests (filed ${m.test_years})</span></div></div>
+ <p class="small">Only ${Math.round(lr.base_rate*100)}% of test-year requests reached operation within 6 years, down from ${Math.round(m.train_base_rate*100)}% in the training years. At a 50% cut-off the model flags few projects: precision ${Math.round(lr['precision_at_0.5']*100)}%, recall ${Math.round(lr['recall_at_0.5']*100)}%. Gradient boosting scored AUC ${gb.auc.toFixed(2)}, Brier ${gb.brier.toFixed(3)}.</p>`;
+ // calibration chart
+ const X=v=>50+v*350,Y=v=>290-v*270,o=[];
+ for(let t=0;t<=1.001;t+=.2){o.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(1)}" stroke="var(--line)"/><line x1="${X(0)}" x2="${X(1)}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${X(t)}" y="${Y(0)+16}" text-anchor="middle">${Math.round(t*100)}%</text><text x="${X(0)-6}" y="${Y(t)+4}" text-anchor="end">${Math.round(t*100)}%</text>`)}
+ o.push(`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--soft)" stroke-dasharray="5 4"/>`);
+ for(const c of lr.calibration)o.push(`<circle cx="${X(c.pred)}" cy="${Y(c.obs)}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"><title>Logistic, predicted ${Math.round(c.pred*100)}%, observed ${Math.round(c.obs*100)}%, ${c.n} requests</title></circle>`);
+ for(const c of gb.calibration){const x=X(c.pred),y=Y(c.obs);o.push(`<path d="M${x} ${y-7}L${x+6} ${y+4}H${x-6}Z" fill="var(--copper)"><title>Gradient boosting, predicted ${Math.round(c.pred*100)}%, observed ${Math.round(c.obs*100)}%, ${c.n} requests</title></path>`)}
+ o.push(`<text x="${X(.5)}" y="326" text-anchor="middle">Predicted chance</text><text transform="translate(12 ${Y(.5)}) rotate(-90)" text-anchor="middle">Share actually built</text>`);
+ $('#fcCal').innerHTML=o.join('');
+ $('#fcType').innerHTML='<thead><tr><th>Technology</th><th>Test requests</th><th>Actually built within 6 years</th><th>Model average</th></tr></thead><tbody>'+FC.by_type_test.map(r=>`<tr><td>${esc(r.tg)}</td><td>${fmt(r.n)}</td><td>${fmt(r.observed*100,1)}%</td><td>${fmt(r.predicted*100,1)}%</td></tr>`).join('')+'</tbody>';
+ $('#fcLim').innerHTML=[
+  `Completion rates fell between the training years (${Math.round(m.train_base_rate*100)}%) and the test years (${Math.round(lr.base_rate*100)}%). Requests filed after 2019 face different rules and much bigger queues, so estimates for new projects are extrapolations.`,
+  `${fmt(m.dropped_operational_without_date)} operating projects had no recorded start date and were left out, which pulls estimates down somewhat.`,
+  ...lr.calibration.filter(c=>Math.abs(c.pred-c.obs)>.05).map(c=>`Calibration is off for one group: test-year requests the model rated ${Math.round(c.pred*100)}% were built ${Math.round(c.obs*100)}% of the time (${c.n} requests).`),
+  'It uses no information about land, permits, the developer, study results or upgrade costs.',
+  'Only requests that entered a queue are covered; projects that never filed are not.'].map(x=>`<li>${esc(x)}</li>`).join('');
+}
+
 // routing
-const VIEWS=['home','map','revisit','changes','economics','rules','ask','method'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a,.topbar a.l').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));if(v==='changes'){renderEv();renderWatch()}if(VIEWS.includes(h))scrollTo(0,0)}
+const VIEWS=['home','map','resurrect','revisit','changes','forecast','economics','rules','ask','method'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a,.topbar a.l').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));if(v==='changes'){renderEv();renderWatch()}if(v==='resurrect'&&D)rzLoad();if(v==='forecast'&&D)fcLoad();if(VIEWS.includes(h))scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 async function init(){
@@ -731,6 +948,9 @@ async function init(){
  $('#toplist').onclick=e=>{const li=e.target.closest('li');if(li)select(li.dataset.f)};
  $('#toplist').onkeydown=e=>{const li=e.target.closest('li');if(li&&e.key==='Enter')select(li.dataset.f)};
  for(const id of['#wdTech','#wdState','#wdSort'])$(id).onchange=()=>{WDN=40;renderWD()};$('#wdQ').oninput=()=>{WDN=40;renderWD()};
+ for(const id of['#rzTech','#rzReg','#rzMin'])$(id).onchange=()=>{RZN=30;rzRender()};$('#rzQ').oninput=()=>{RZN=30;rzRender()};
+ const rzPick=e=>{const li=e.target.closest('li[data-id]');if(li){RZsel=li.dataset.id;$$('#rzList li').forEach(x=>{x.classList.toggle('sel',x===li);x.setAttribute('aria-current',x===li)});rzDetail();if(innerWidth<900)$('#rzD').scrollIntoView({behavior:'smooth'})}};
+ $('#rzList').onclick=rzPick;$('#rzList').onkeydown=e=>{if(e.key==='Enter')rzPick(e)};
  $('#wdT').onclick=e=>{const tr=e.target.closest('tr[data-f]');if(tr&&byF[tr.dataset.f]){location.hash='map';const l=$('#layers input[data-l=wd]');if(!l.checked){l.checked=true;layersDraw()}select(tr.dataset.f)}};
  for(const id of['#evType','#evState','#evWatch'])$(id).onchange=renderEv;
  $('#watch').onclick=e=>{const a=e.target.closest('a[data-f]');if(a)select(a.dataset.f)};
@@ -741,6 +961,7 @@ async function init(){
   ['EIA-860 & 860M via PUDL (Catalyst Cooperative)','Existing plants ≥20 MW, planned retirements, retirements since 2019, planned and dropped projects, monthly change history','Generator / plant point','Monthly (860M), annual (860)','Public domain (EIA); PUDL CC-BY-4.0','https://catalyst.coop/pudl/'],
   ['Vibrant Clean Energy RARE profiles via PUDL','County average hourly capacity factor for utility solar and onshore wind, '+D.meta.vce_year,'County','Annual','CC-BY-4.0','https://catalystcoop-pudl.readthedocs.io/'],
   ['NREL Annual Technology Baseline 2025 via PUDL','Build, grid connection and operating cost defaults for solar, wind and 4-hour batteries','National','Annual','CC-BY-4.0','https://atb.nrel.gov/'],
+  ['Lawrence Berkeley National Laboratory, Queued Up (data through 2025)','Every interconnection request in US queues: status, dates, county, connection point, size, technology. Used for Revive withdrawn projects and Odds of success','Request, county','Annual','Public LBNL dataset (DOE contract); cite Rand et al., Queued Up','https://emp.lbl.gov/queues'],
   ['US Census 2010 (DP1) via PUDL','County population, land area and internal point','County','Decennial','Public domain','https://www.census.gov/'],
   ['US Atlas (Census cartographic boundaries)','County and state outlines for the map','1:10m','Static','ISC / public domain','https://github.com/topojson/us-atlas']].map(r=>`<tr><td><a href="${r[5]}">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
  paint();layersDraw();renderWD();renderSaved();renderWatch();ecoDefaults();route();
