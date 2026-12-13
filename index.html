@@ -227,6 +227,21 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 .fcm b{display:block;font:600 22px/1.2 var(--mono)}
 .fcm span{font-size:13px;color:var(--soft)}
 .rzfc{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+
+.pcwrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start;margin-top:14px}
+@media(max-width:900px){.pcwrap{grid-template-columns:minmax(0,1fr)}}
+#pmap{width:100%;height:auto;aspect-ratio:4/3;display:block;background:var(--panel2);border-radius:14px;cursor:crosshair;touch-action:manipulation}
+#pmap .co{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+#pmap .pc{fill:transparent;stroke:var(--soft);stroke-width:.7;cursor:pointer}
+#pmap .pc.big{fill:url(#pchatch)}
+#pmap .pc.sel{fill:color-mix(in srgb,var(--copper) 35%,transparent);stroke:var(--ink);stroke-width:2.4}
+#pmap .pin{fill:var(--copper);stroke:#fff;stroke-width:1.5}
+.cov{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px}
+.cov.no{border-style:dashed}
+#pcBig{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+#pcBig li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14.5px}
+#pcBig li:focus-visible{outline:3px solid var(--teal)}
+#pcCov td,#pcCov th{font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -236,19 +251,19 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="llc"><circle cx="15" cy="11.5" r="7"/></clipPath></defs><path d="M15 1.5C9.2 1.5 5 5.9 5 11.5c0 7.3 10 17 10 17s10-9.7 10-17C25 5.9 20.8 1.5 15 1.5z" fill="#b9d47e"/><g clip-path="url(#llc)"><rect x="7" y="4" width="16" height="16" fill="#fdf3d6"/><circle cx="15" cy="13" r="3.6" fill="#f2a83b"/><path d="M7 14.5q4-2.6 8 0t8 0V20H7z" fill="#3d6b2c"/><path d="M7 16.8q4-1.8 8 0t8 0V20H7z" fill="#12261d"/></g></svg><span>Land<i>light</i></span></a>
 <nav id="nav">
 <div class="g">Explore</div>
-<a href="#home"><span>0</span>Start here</a><a href="#map"><span>1</span>Find sites</a><a href="#resurrect"><span>2</span>Revive withdrawn projects</a><a href="#revisit"><span>3</span>Cancelled projects</a>
+<a href="#home"><span>0</span>Start here</a><a href="#map"><span>1</span>Find sites</a><a href="#resurrect"><span>2</span>Revive withdrawn projects</a><a href="#parcels"><span>3</span>Land and owners</a><a href="#revisit"><span>4</span>Cancelled projects</a>
 <div class="g">Watch</div>
-<a href="#changes"><span>4</span>What changed</a>
+<a href="#changes"><span>5</span>What changed</a>
 <div class="g">Decide</div>
-<a href="#forecast"><span>5</span>Odds of success</a><a href="#economics"><span>6</span>Run the numbers</a><a href="#rules"><span>7</span>Local rules reader</a><a href="#ask"><span>8</span>Ask Landlight</a>
+<a href="#forecast"><span>6</span>Odds of success</a><a href="#economics"><span>7</span>Run the numbers</a><a href="#rules"><span>8</span>Local rules reader</a><a href="#ask"><span>9</span>Ask Landlight</a>
 <div class="g">Trust</div>
-<a href="#method"><span>9</span>How it works</a>
+<a href="#method"><span>10</span>How it works</a>
 </nav>
 <button id="install" class="hide">Install app</button>
 <div class="aside-foot">Data through <span class="asof2">…</span><br>3,143 US counties · public data</div>
 </aside>
 <div>
-<div class="topbar"><div class="in"><a class="brand" href="#home" style="color:#f3f1e6">Land<i>light</i></a><a class="l" href="#home">Start</a><a class="l" href="#map">Find sites</a><a class="l" href="#resurrect">Revive</a><a class="l" href="#revisit">Cancelled</a><a class="l" href="#changes">Changes</a><a class="l" href="#forecast">Odds</a><a class="l" href="#economics">Numbers</a><a class="l" href="#rules">Local rules</a><a class="l" href="#ask">Ask</a><a class="l" href="#method">How it works</a></div></div>
+<div class="topbar"><div class="in"><a class="brand" href="#home" style="color:#f3f1e6">Land<i>light</i></a><a class="l" href="#home">Start</a><a class="l" href="#map">Find sites</a><a class="l" href="#resurrect">Revive</a><a class="l" href="#parcels">Land</a><a class="l" href="#revisit">Cancelled</a><a class="l" href="#changes">Changes</a><a class="l" href="#forecast">Odds</a><a class="l" href="#economics">Numbers</a><a class="l" href="#rules">Local rules</a><a class="l" href="#ask">Ask</a><a class="l" href="#method">How it works</a></div></div>
 <main>
 <div id="loading">Loading national data… <span id="prog"></span></div>
 
@@ -290,7 +305,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 </div>
 <div class="ld faq">
 <h2>Questions people <em>ask</em></h2>
-<details><summary>Can I buy or lease a site Landlight shows?</summary><div class="a">Landlight works at county level and doesn't know who owns land or whether it is for sale. Use it to decide where to look, then check parcels, ownership and local rules.</div></details>
+<details><summary>Can I buy or lease a site Landlight shows?</summary><div class="a">In 17 states Landlight can show the parcel and, in 11 of them, the owner of record, straight from the state's public parcel service (see Land and owners). It never knows whether land is for sale: no free public feed says that, so it links to listing sites. Always confirm with the county and never assume an owner wants to sell.</div></details>
 <details><summary>Does near a power plant mean the grid has room?</summary><div class="a">No. It suggests transmission is nearby. Only the utility or grid operator's interconnection study can say whether capacity is available and what upgrades cost.</div></details>
 <details><summary>Where does the data come from?</summary><div class="a">Federal EIA power plant reports (via the open PUDL project), Vibrant Clean Energy county solar and wind profiles, NREL's cost baseline and the US Census. See <a href="#method">How it works</a>.</div></details>
 <details><summary>Is the score a probability of success?</summary><div class="a">No. It's a ranking of counties against each other on the factors you weight. No model has been calibrated on project outcomes yet.</div></details>
@@ -334,6 +349,30 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 </div>
 </div>
 </div>
+</section>
+
+<section class="view" id="v-parcels">
+<div class="vh"><h1>Land and <em>owners</em></h1>
+<p class="lead">Pick a county and click anywhere in it. Landlight asks the state's official parcel service for that spot and shows the parcel boundary, owner of record, size, assessed value and land use, exactly as the public record lists them. Not every state publishes this for free, and some leave out owner names. The coverage for your state is shown below.</p></div>
+<div class="note">Owner names come from public property records and can be out of date. Landlight does not show mailing addresses, phone numbers or emails, and never suggests that an owner wants to sell or lease. <b>Sale status is unknown:</b> no free public feed says which land is for sale, so Landlight links to listing sites instead.</div>
+<div class="filters">
+<label>State<select id="pcSt"></select></label>
+<label>County<select id="pcCty"></select></label>
+<label><span>&nbsp;</span><span id="pcCovB"></span></label>
+</div>
+<div class="pcwrap">
+<div>
+<svg id="pmap" viewBox="0 0 100 75" role="img" aria-label="County map. Click a spot to look up the parcel there."><defs><pattern id="pchatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.2" height="4" fill="var(--soft)"/></pattern></defs><g id="pmapG"></g></svg>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button id="pcOut">Whole county</button><span class="small" id="pcHint">Click the map to look up a parcel.</span></div>
+</div>
+<div><div class="card" id="pcCard"><h3 style="margin:0">Parcel record</h3><p class="small">Nothing selected yet.</p></div>
+<div class="card" style="margin-top:14px" id="pcBigC"><h3 style="margin:0">Largest parcels in and around this county</h3>
+<div class="filters" style="margin:8px 0"><label>At least (acres)<input type="number" id="pcMin" value="200" min="5" step="5"></label><label><span>&nbsp;</span><button id="pcFind" class="pri">Find</button></label></div>
+<p class="small" id="pcBigS">Big parcels matter for solar and wind, which need hundreds of acres. Striped shapes on the map are results.</p><ol id="pcBig"></ol></div></div>
+</div>
+<h2 style="margin-top:28px">Coverage by state</h2>
+<p class="small">Official statewide parcel services Landlight can query for free. States not listed have no free statewide service that Landlight found; parcels there are kept county by county.</p>
+<div class="scroll"><table class="stack" id="pcCov"></table></div>
 </section>
 
 <section class="view" id="v-revisit">
@@ -489,7 +528,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 16px;text-a
 <p>Each factor is turned into a 0–100 percentile across counties, then combined using your weights. For geothermal, bioenergy and hydro, the combined score is then multiplied by 0.25 + 0.75 × the resource percentile, because those projects can't happen far from a proven resource however good the other factors are. Scores are relative rankings, not probabilities of success. These county scores are not probabilities. The separate Odds of success page uses a model trained and tested on historical queue outcomes, and shows its accuracy.</p>
 <h2 style="margin-top:28px">What Landlight does not know yet</h2>
 <ul class="clean">
-<li>Parcel boundaries, ownership and land prices. No parcel data is loaded, so nothing is shown below county level.</li>
+<li>Parcels outside the 17 states with a free statewide service, owner names outside 11 states, and whether any land is for sale (no free public source exists).</li>
 <li>Substations, transmission lines and hosting capacity. Existing large plants stand in as a rough proxy.</li>
 <li>Wetlands, flood zones, protected areas, critical habitat, slope and cropland quality.</li>
 <li>Zoning, moratoria and setbacks. The Local rules reader helps you capture them one document at a time.</li>
@@ -683,8 +722,9 @@ function renderDetail(){
  ${risk.length?`<h3>Watch out for</h3><ul class="clean">${risk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <h3>Not checked yet</h3><p class="small">${gap}parcels and prices, substations and grid capacity, zoning and moratoria, wetlands, flood zones, habitat, farmland quality. Confidence: <b>${conf}</b> (county-level screen).</p>
  <h3>Next steps</h3><ul class="clean"><li>Look up the county's zoning rules for ${{storage:'battery storage',solar:'solar farms',wind:'wind farms',geothermal:'geothermal plants',bio:'bioenergy plants',hydro:'hydropower'}[t]} and any moratorium; paste them into the <a href="#rules">Local rules reader</a>.</li><li>Ask the local utility or grid operator about hosting capacity near the substations serving ${n.big?esc(n.big[0][1]):'the area'}.</li><li>Screen candidate parcels against FEMA flood maps, the National Wetlands Inventory and PAD-US protected areas.</li>${c.wd_mw>0?'<li>Review the <a href="#revisit">cancelled projects</a> here and find out why they stopped.</li>':''}<li>Talk with local residents and officials early about concerns.</li></ul>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="runNums">Run the numbers here</button><button id="askHere">Ask about this county</button></div>`;
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="runNums">Run the numbers here</button><button id="askHere">Ask about this county</button><button id="pcHere">Land and owners here</button></div>`;
  $('#star').onclick=()=>{let w=store.get('watch',[]);w=w.includes(c.fips)?w.filter(x=>x!==c.fips):[...w,c.fips];store.set('watch',w);renderDetail();renderWatch()};
+ $('#pcHere').onclick=()=>{PC.fips=c.fips;location.hash='parcels';pcInit()};
  $('#runNums').onclick=()=>{ECO.tech=t;ECO.fips=c.fips;ecoDefaults();location.hash='economics'};
  $('#askHere').onclick=()=>{location.hash='ask';ask(`Tell me about ${c.county}, ${c.abbr} for ${TN[t].toLowerCase()} development. What looks promising, what are the risks, and what should I check next?`)};
 }
@@ -913,7 +953,7 @@ ${p.ev.length?'<ul class="evl">'+p.ev.map(e=>`<li><span class="ep" title="eviden
 <h3>5 · Remaining barriers</h3><ul class="bl2">${p.bar.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
 ${pr==null?'':`<div class="rzfc"><b>If filed again today with the same details:</b> about <b>${Math.round(pr*100)}%</b> of similar requests reached operation within 6 years <span class="ob">Model estimate</span><br><span class="small">From the <a href="#forecast">Odds of success</a> model. It does not know why this project withdrew.</span></div>`}
 <h3>6 · Data confidence: ${p.conf}</h3><p class="small">${rzConf(p)}</p>
-<h3>7 · Recommended due diligence</h3><ol class="dd">${rzDD(p).map(x=>`<li>${x}</li>`).join('')}</ol>
+${p.fips&&byF[p.fips]?`<p><button data-pcgo="${p.fips}">See land and owners in ${esc(p.county)} County</button></p>`:''}<h3>7 · Recommended due diligence</h3><ol class="dd">${rzDD(p).map(x=>`<li>${x}</li>`).join('')}</ol>
 <p class="small">Evidence points: built nearby since +3, later requests advanced +2, activity at the same connection point +2, fossil retirements +2, possible re-filing +1. They count signals; they are not a probability.</p></div>`;
 }
 
@@ -959,10 +999,98 @@ function fcVal(){
   'Only requests that entered a queue are covered; projects that never filed are not.'].map(x=>`<li>${esc(x)}</li>`).join('');
 }
 
+// ---------- Land and owners (live parcel lookups) ----------
+const PR={
+ AR:{n:'Arkansas GIS Office (County Assessor Mapping Program)',u:'https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6',id:'parcelid',own:'ownername',val:['totalvalue','Total assessed value'],use:'parceltype',cty:'county'},
+ CO:{n:'Colorado OIT, Colorado Public Parcels',u:'https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0',id:'parcel_id',own:'owner',ac:'landAcres',val:['apprValTot','Appraised value'],use:'landUseDsc',cty:'countyName',link:'URL',sd:'saleDate',sp:'salePrice'},
+ FL:{n:'Florida Dept. of Revenue tax roll via Florida GIO',u:'https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0',id:'PARCEL_ID',own:'OWN_NAME',acf:a=>a.LND_SQFOOT?a.LND_SQFOOT/43560:null,val:['JV','Just (market) value'],use:'DOR_UC',usePre:'State use code ',sp:'SALE_PRC1',syf:a=>a.SALE_YR1?String(a.SALE_YR1)+(a.SALE_MO1?'-'+String(a.SALE_MO1).padStart(2,'0'):''):null},
+ HI:{n:'Hawaii Statewide GIS Program (TMK parcels)',u:'https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/25',id:'tmk_txt',ac:'gisacres',cty:'county',link:'qpub_link'},
+ ID:{n:'State of Idaho, Public Idaho Parcels',u:'https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Public_Idaho_Parcels_/FeatureServer/7',id:'PARCEL_ID',own:'OWNER1',ac:'ASR_ACRES',val:['VAL_TOTAL','Total assessed value'],use:'ASR_CATS',cty:'County',link:'WEBSITE'},
+ IN:{n:'IndianaMap, Parcel Boundaries of Indiana (Current)',u:'https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0',id:'state_parcel_id',use:'dlgf_prop_class_code',usePre:'Property class ',cty:'tax_county'},
+ MN:{n:'Minnesota Geospatial Commons, open parcels (participating counties only)',u:'https://utility.arcgis.com/usrsvcs/servers/1627519e8d3f42bcb55532d48e9a61e5/rest/services/OpenParcels/plan_parcels_open/MapServer/0',id:'county_pin',own:'owner_name',ac:'acres_poly',val:['emv_total','Estimated market value'],use:'useclass1',cty:'co_name',sd:'sale_date',sp:'sale_value'},
+ MT:{n:'Montana State Library, cadastral parcels',u:'https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1',id:'PARCELID',own:'OwnerName',ac:'GISAcres',val:['TotalValue','Total value'],use:'PropType',cty:'CountyName'},
+ NE:{n:'Nebraska statewide parcels',u:'https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0',id:'Parcel_ID',ac:'GIS_Acres',val:['Total_Assessed_Value','Total assessed value'],use:'Property_Parcel_Type',otype:'Ownership_Type',link:'Parcel_URL',sd:'Sales_Date',sp:'Sales_Value'},
+ NJ:{n:'NJ Office of GIS, Parcels and MOD-IV tax list',u:'https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0',id:'PAMS_PIN',own:'OWNER_NAME',ac:'CALC_ACRE',val:['NET_VALUE','Net taxable value'],use:'PROP_CLASS',usePre:'Property class ',cty:'COUNTY',sd:'DEED_DATE',sp:'SALE_PRICE'},
+ NC:{n:'NC OneMap statewide parcels',u:'https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1',id:'parno',own:'ownname',ac:'gisacres',val:['parval','Total parcel value'],use:'parusedesc',cty:'cntyname',sd:'saledate'},
+ ND:{n:'North Dakota GIS Hub parcels',u:'https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_Parcels/FeatureServer/0',id:'UniqueGISID',ac:'CalculatedAcres',use:'FeatureType',otype:'Ownership',cty:'CountyName'},
+ OH:{n:'Ohio Dept. of Natural Resources statewide parcels',u:'https://gis.ohiodnr.gov/arcgis/rest/services/OIT_Services/odnr_landbase_v2/MapServer/4',id:'STATEWIDE_PIN',own:'OWNER1',ac:'CALC_ACRES',cty:'COUNTY',link:'AUD_LINK'},
+ UT:{n:'Utah Geospatial Resource Center statewide parcels',u:'https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahStatewideParcels/FeatureServer/0',id:'PARCEL_ID',otype:'OWN_TYPE',cty:'County',link:'CoParcel_URL'},
+ VA:{n:'Virginia Geographic Information Network parcels',u:'https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/FeatureServer/0',id:'PARCELID',cty:'LOCALITY'},
+ VT:{n:'Vermont Center for Geographic Information parcels',u:'https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/1',id:'SPAN',own:'OWNER1',ac:'ACRESGL',val:['REAL_FLV','Listed value'],use:'DESCPROP',cty:'TNAME'},
+ WI:{n:'Wisconsin Dept. of Administration statewide parcels',u:'https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0',id:'PARCELID',own:'OWNERNME1',ac:'GISACRES',val:['CNTASSDVALUE','Total assessed value'],use:'PROPCLASS',usePre:'Property class ',cty:'CONAME'}
+};
+const PC={st:'IN',fips:'18147',feat:null,vb:null,sel:null,big:[],busy:false};
+const slug=s=>String(s||'').toLowerCase().replace(/\./g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ctyBase=c=>String(c.county).replace(/ (County|Parish|Borough|Census Area|City and Borough|Municipality)$/,'');
+function pcLinks(c){const st=SN[c.abbr],b=ctyBase(c);
+ const lw=`https://www.landwatch.com/${slug(st)}-land-for-sale/${slug(b.replace(/^St\.? /,'Saint '))}-county`;
+ const rg=`https://app.regrid.com/us/${c.abbr.toLowerCase()}/${slug(b)}`;
+ return `<a href="${lw}" target="_blank" rel="noopener">Land listings in ${esc(b)} County (LandWatch)</a> · <a href="${rg}" target="_blank" rel="noopener">Parcel map (Regrid, third party)</a>`}
+async function arc(u,params,ms=20000){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+ try{const r=await fetch(u+'/query?'+new URLSearchParams({f:'json',...params}),{signal:ctl.signal});const j=await r.json();if(j.error)throw new Error(j.error.message||'service error');return j}finally{clearTimeout(t)}}
+function pcFeat(){return feats.find(f=>f.id===PC.fips)}
+function pcCountyBox(){const b=d3.geoPath().bounds(pcFeat());const a=proj.invert([b[0][0],b[1][1]]),z=proj.invert([b[1][0],b[0][1]]);return a&&z?[a[0],a[1],z[0],z[1]]:null}
+function pcSetVB(x,y,w,h){const ar=75/100;if(h/w>ar){const nw=h/ar;x-=(nw-w)/2;w=nw}else{const nh=w*ar;y-=(nh-h)/2;h=nh}PC.vb=[x,y,w,h];$('#pmap').setAttribute('viewBox',PC.vb.map(v=>v.toFixed(4)).join(' '))}
+function pcDrawCounty(){const f=pcFeat();if(!f)return;const path=d3.geoPath(),b=path.bounds(f),pad=(b[1][0]-b[0][0])*.04;
+ $('#pmapG').innerHTML=`<path class="co" vector-effect="non-scaling-stroke" d="${path(f)}"/><g id="pcG"></g><g id="pcPin"></g>`;pcSetVB(b[0][0]-pad,b[0][1]-pad,b[1][0]-b[0][0]+2*pad,b[1][1]-b[0][1]+2*pad)}
+function ringsD(g){if(!g?.rings)return '';return g.rings.map(r=>{let d='';for(let i=0;i<r.length;i++){const p=proj(r[i]);if(!p)continue;d+=(d?'L':'M')+p[0].toFixed(4)+' '+p[1].toFixed(4)}return d+'Z'}).join('')}
+function acresOf(g){if(!g?.rings)return null;let A=0;for(const r of g.rings){const lat0=r[0][1]*Math.PI/180,kx=111320*Math.cos(lat0),ky=110540;let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]*kx)*(r[i][1]*ky)-(r[i][0]*kx)*(r[j][1]*ky);A-=a/2}return Math.abs(A)/4046.86}
+function fmtDate(v){if(v==null||v==='')return null;if(typeof v==='number'&&v>1e10)return new Date(v).toISOString().slice(0,10);return String(v).slice(0,10)}
+function pcCovBadge(){const r=PR[PC.st];$('#pcCovB').innerHTML=r?`<span class="cov">${r.own?'● Owner names: yes':'◐ Parcels yes, owner names: no'}</span>`:`<span class="cov no">○ No free statewide parcel service</span>`;
+ $('#pcBigC').classList.toggle('hide',!r||!(r.ac||r.acf));}
+function pcFillC(){const st=$('#pcSt').value;PC.st=st;const L=COUNTIES.filter(c=>c.abbr===st).sort((a,b)=>a.county.localeCompare(b.county));
+ if(!L.some(c=>c.fips===PC.fips))PC.fips=L[0]?.fips;$('#pcCty').innerHTML=L.map(c=>`<option value="${c.fips}"${c.fips===PC.fips?' selected':''}>${esc(c.county)}</option>`).join('');pcCovBadge();pcCounty()}
+function pcCounty(){PC.sel=null;PC.big=[];$('#pcBig').innerHTML='';pcDrawCounty();const c=byF[PC.fips],r=PR[PC.st];
+ $('#pcHint').textContent=r?'Click the map to look up a parcel.':'No free statewide parcel service for this state. Use the links on the right.';
+ $('#pcCard').innerHTML=`<h3 style="margin:0">${esc(c?.county||'')}, ${esc(SN[PC.st]||'')}</h3>`+(r?`<p class="small">Click a spot in the county to see the parcel there. Source: ${esc(r.n)}, queried live.</p>`:`<p>Landlight has not found a free statewide parcel service for ${esc(SN[PC.st])}. Most counties publish parcels and owners on their own assessor or GIS site.</p>`)+`<p class="small"><b>Sale status: Unknown.</b> ${c?pcLinks(c):''}</p>`}
+async function pcClick(e){const r=PR[PC.st];if(!r||PC.busy)return;const svg=$('#pmap'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform($('#pmapG').getScreenCTM().inverse());
+ const ll=proj.invert([q.x,q.y]);if(!ll)return;PC.busy=true;$('#pcPin').innerHTML=`<circle class="pin" cx="${q.x}" cy="${q.y}" r="${PC.vb[2]/90}" vector-effect="non-scaling-stroke"/>`;$('#pcHint').textContent='Asking the state parcel service…';
+ try{const j=await arc(r.u,{geometry:`${ll[0]},${ll[1]}`,geometryType:'esriGeometryPoint',inSR:4326,spatialRel:'esriSpatialRelIntersects',outFields:'*',returnGeometry:true,outSR:4326});
+  const f=j.features?.[0];if(!f){$('#pcHint').textContent='No parcel recorded at that spot (it may be a road, water, or a county that has not shared data). Try another spot.';return}
+  PC.sel=f;pcCard(f,r);const d=.01,cx=ll[0],cy=ll[1];
+  // neighbours for context
+  arc(r.u,{geometry:`${cx-d*1.3},${cy-d},${cx+d*1.3},${cy+d}`,geometryType:'esriGeometryEnvelope',inSR:4326,spatialRel:'esriSpatialRelIntersects',outFields:r.id,returnGeometry:true,outSR:4326,maxAllowableOffset:0.00002,resultRecordCount:400}).then(n=>{pcDrawParcels(n.features||[],f)}).catch(()=>pcDrawParcels([],f));
+  const a=proj([cx-d*1.3,cy+d]),b=proj([cx+d*1.3,cy-d]);if(a&&b)pcSetVB(a[0],a[1],b[0]-a[0],b[1]-a[1]);
+  $('#pcHint').textContent='Click another spot, or a neighbouring parcel outline.';
+ }catch(err){$('#pcHint').textContent='The state parcel service did not answer ('+err.message+'). Try again in a moment.'}finally{PC.busy=false}}
+function pcDrawParcels(L,sel){const big=new Set(PC.big.map(f=>String(f.attributes[PR[PC.st].id])));const r=PR[PC.st];
+ $('#pcG').innerHTML=L.filter(f=>!sel||f.attributes[r.id]!==sel.attributes[r.id]).map(f=>`<path class="pc${big.has(String(f.attributes[r.id]))?' big':''}" vector-effect="non-scaling-stroke" fill-rule="evenodd" d="${ringsD(f.geometry)}"/>`).join('')+(sel?`<path class="pc sel" vector-effect="non-scaling-stroke" fill-rule="evenodd" d="${ringsD(sel.geometry)}"/>`:'')+PC.big.filter(f=>!L.some(x=>x.attributes[r.id]===f.attributes[r.id])).map(f=>`<path class="pc big" vector-effect="non-scaling-stroke" fill-rule="evenodd" d="${ringsD(f.geometry)}"/>`).join('')}
+function ownKind(o){if(!o)return '';const s=String(o).toUpperCase();if(/\b(STATE OF|UNITED STATES|USA|COUNTY|CITY OF|TOWN OF|VILLAGE OF|TOWNSHIP|SCHOOL|DISTRICT|DEPT|DEPARTMENT|AUTHORITY|COMMISSION)\b/.test(s))return 'Public body';if(/\b(LLC|L L C|INC|CORP|CORPORATION|CO\b|COMPANY|LP|LLP|LTD|PARTNERSHIP|BANK|ASSOCIATION|CHURCH|FOUNDATION)\b/.test(s))return 'Company or organisation';if(/\bTRUST|TRUSTEE|ESTATE\b/.test(s))return 'Trust or estate';if(/\bFARM|FARMS|LAND\b/.test(s))return 'Farm or land business (likely)';return 'Person or family (likely)'}
+function pcCard(f,r){const a=f.attributes,c=byF[PC.fips],v=k=>k&&a[k]!=null&&String(a[k]).trim()!==''?a[k]:null;
+ const acR=r.acf?r.acf(a):v(r.ac),acC=acresOf(f.geometry),own=v(r.own),link=v(r.link),sp=v(r.sp),sd=r.syf?r.syf(a):fmtDate(v(r.sd));
+ const rows=[['Parcel ID',esc(v(r.id)??'Not given')],['County or town',esc(v(r.cty)??c?.county??'')],
+  ['Owner of record',own&&!/NOT AVAILABLE/i.test(own)?`<b>${esc(own)}</b><br><span class="small">${ownKind(own)} · guessed from the name, not from the record</span>`:(r.own?'Not available for this parcel':'Not published in this state’s free statewide data. See the county record.')+(v(r.otype)?`<br><span class="small">Ownership type in record: ${esc(v(r.otype))}</span>`:'')],
+  ['Size',acR!=null?`${fmt(+acR,1)} acres <span class="ob">Record</span>`:(acC!=null?`${fmt(acC,1)} acres <span class="ob">Calculated from map shape</span>`:'Unknown')],
+  ...(r.val&&v(r.val[0])!=null?[[r.val[1],'$'+fmt(+v(r.val[0]))+' <span class="ob">Record</span>']]:[]),
+  ...(v(r.use)!=null?[['Land use or class',esc((r.usePre||'')+v(r.use))]]:[]),
+  ...(sp||sd?[['Last recorded sale',[sd?esc(sd):'',sp&&+sp>0?'$'+fmt(+sp):''].filter(Boolean).join(' · ')||'Not recorded']]:[]),
+  ['For sale now?','<b>Unknown.</b> No free public data says which land is for sale. '+(c?pcLinks(c):'')]];
+ $('#pcCard').innerHTML=`<h3 style="margin:0">Parcel record <span class="ob">Observed, public record</span></h3><dl class="kv" style="margin-top:10px">${rows.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl>
+ <p class="small">${link?`<a href="${esc(String(link).startsWith('http')?link:'https://'+link)}" target="_blank" rel="noopener">Open the official county record</a> · `:''}Source: ${esc(r.n)}, queried live just now. Records can lag behind sales by months. Mailing addresses and contact details are hidden on purpose.</p>
+ <p class="small">Before any outreach: check zoning, flood zones and wetlands, and use proper channels. Never assume an owner wants to sell or lease.</p>`}
+async function pcFind(){const r=PR[PC.st],k=r.ac;if(!r||!k){return}const box=pcCountyBox();if(!box)return;const min=+$('#pcMin').value||200;$('#pcBigS').textContent='Searching…';
+ try{const j=await arc(r.u,{where:`${k} >= ${min}`,geometry:box.join(','),geometryType:'esriGeometryEnvelope',inSR:4326,spatialRel:'esriSpatialRelIntersects',outFields:[r.id,k,r.own,r.use,r.cty].filter(Boolean).join(','),orderByFields:`${k} DESC`,resultRecordCount:40,returnGeometry:true,outSR:4326,maxAllowableOffset:0.0001},25000);
+  PC.big=j.features||[];$('#pcBigS').textContent=PC.big.length?`${PC.big.length} parcel${PC.big.length===1?'':'s'} of ${fmt(min)}+ acres (largest first, up to 40). Click one to open its record.`:`No parcels of ${fmt(min)}+ acres found here. Try a smaller size.`;
+  $('#pcBig').innerHTML=PC.big.map((f,i)=>{const a=f.attributes;return `<li data-i="${i}" tabindex="0"><span><b>${fmt(+a[k],0)} acres</b> · ${esc(a[r.cty]??'')}<br><span class="small">${r.own?esc(a[r.own]??'Owner not given'):'Owner not in statewide data'}${r.use&&a[r.use]!=null?' · '+esc((r.usePre||'')+a[r.use]):''}</span></span><span class="small">${esc(a[r.id]??'')}</span></li>`}).join('');
+  pcDrawCounty();pcDrawParcels([],null);
+ }catch(err){$('#pcBigS').textContent='The state service did not answer ('+err.message+'). Try again.'}}
+async function pcOpenBig(i){const f=PC.big[i],r=PR[PC.st];if(!f)return;const id=f.attributes[r.id];
+ try{const j=await arc(r.u,{where:`${r.id} = '${String(id).replace(/'/g,"''")}'`,outFields:'*',returnGeometry:true,outSR:4326});const g=j.features?.[0]||f;PC.sel=g;pcCard(g,r);pcDrawParcels([],g);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const ring of g.geometry?.rings||[])for(const p of ring){const q=proj(p);if(!q)continue;x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}
+  if(x0<1e9){const w=x1-x0,h=y1-y0;pcSetVB(x0-w*.6,y0-h*.6,w*2.2,h*2.2)}if(innerWidth<900)$('#pcCard').scrollIntoView({behavior:'smooth'})}catch(err){$('#pcBigS').textContent='Could not open that parcel ('+err.message+').'}}
+function pcInit(){
+ if(!$('#pcSt').options.length){$('#pcSt').innerHTML=Object.keys(SN).sort((a,b)=>SN[a].localeCompare(SN[b])).map(k=>`<option value="${k}">${SN[k]}</option>`).join('');
+  $('#pcSt').onchange=pcFillC;$('#pcCty').onchange=e=>{PC.fips=e.target.value;pcCounty()};$('#pmap').addEventListener('click',pcClick);$('#pcOut').onclick=()=>{pcDrawCounty();if(PC.sel)pcDrawParcels([],PC.sel)};
+  $('#pcFind').onclick=pcFind;const pick=e=>{const li=e.target.closest('li[data-i]');if(li)pcOpenBig(+li.dataset.i)};$('#pcBig').onclick=pick;$('#pcBig').onkeydown=e=>{if(e.key==='Enter')pick(e)};
+  $('#pcCov').innerHTML='<thead><tr><th>State</th><th>Parcels</th><th>Owner names</th><th>Size, value, land use</th><th>Source</th></tr></thead><tbody>'+Object.entries(PR).sort((a,b)=>SN[a[0]].localeCompare(SN[b[0]])).map(([k,r])=>`<tr><td>${SN[k]}</td><td>Yes</td><td>${r.own?'Yes':'No'}</td><td>${[(r.ac||r.acf)?'size':'size (calculated)',r.val?'value':'',r.use?'land use':''].filter(Boolean).join(', ')}</td><td>${esc(r.n)}</td></tr>`).join('')+`<tr><td>All other states and DC (${51-Object.keys(PR).length})</td><td colspan="4">No free statewide service found. Landlight links to county listings and a third-party parcel map instead.</td></tr></tbody>`}
+ const c=byF[PC.fips];if(c)PC.st=c.abbr;$('#pcSt').value=PC.st;pcFillC();
+}
+
 // routing
-const VIEWS=['home','map','resurrect','revisit','changes','forecast','economics','rules','ask','method'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a,.topbar a.l').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));if(v==='changes'){renderEv();renderWatch()}if(v==='resurrect'&&D)rzLoad();if(v==='forecast'&&D)fcLoad();if(VIEWS.includes(h))scrollTo(0,0)}
+const VIEWS=['home','map','resurrect','parcels','revisit','changes','forecast','economics','rules','ask','method'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav a,.topbar a.l').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));if(v==='changes'){renderEv();renderWatch()}if(v==='resurrect'&&D)rzLoad();if(v==='forecast'&&D)fcLoad();if(v==='parcels'&&D)pcInit();if(VIEWS.includes(h))scrollTo(0,0)}
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pcgo]');if(b){PC.fips=b.dataset.pcgo;location.hash='parcels'}});
 
 async function init(){
  try{[topo,D]=await Promise.all([getJSON('counties.json','map'),getJSON('data.json','data')])}catch(e){$('#loading').textContent='Could not load data. Please reload.';return}
